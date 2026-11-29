@@ -1,0 +1,1061 @@
+{
+ "units": [
+  {
+   "id": "1",
+   "letter": "S",
+   "title": {
+    "tl": "Ligtas Muna",
+    "en": "Safety First"
+   },
+   "badge": {
+    "tl": "Bantay-Pera",
+    "en": "Money Guardian"
+   },
+   "lessons": [
+    {
+     "id": "1-1",
+     "title": {
+      "tl": "Ang SEXY na tanong: bago ka maglabas ng pera",
+      "en": "The SEXY questions to ask before you put money anywhere"
+     },
+     "video": "kKzvZjchQS8",
+     "source": "https://vincerapisura.com/invest-like-a-pro-hanapin-ang-purpose-mo-gamit-ang-sexy-framework-ni-sir-vince/",
+     "points": [
+      "Start with your purpose: retirement, a child's school, a house.",
+      "S, Secure: avoid scams; you can sleep knowing the money is still there.",
+      "E, Encashable: you can turn it into cash when your timeline needs it.",
+      "X, X-factor: the good (or harm) your money does to people and nature.",
+      "Y, Yield: what it earns. Ask this last.",
+      "If it is not secure, not encashable and does no good, a big yield does not save it."
+     ],
+     "practice": [
+      {
+       "q": "Which question should you ask first?",
+       "options": [
+        "How much will I earn?",
+        "Is my money safe here?",
+        "Are my friends in it?"
+       ],
+       "correct": 1,
+       "why": "Secure comes first; earnings mean nothing if the money disappears."
+      },
+      {
+       "q": "What does \"Encashable\" mean?",
+       "options": [
+        "You can turn it into cash when you need it",
+        "You can only pay in cash",
+        "It gives cash prizes"
+       ],
+       "correct": 0,
+       "why": "It is about getting your money back in time for your goal."
+      },
+      {
+       "q": "What is the X-factor?",
+       "options": [
+        "A secret way to earn more",
+        "The effect your money has on people and nature",
+        "The fee you pay to join"
+       ],
+       "correct": 1,
+       "why": "Sir Vince says we should not earn from others' suffering or harm to nature."
+      },
+      {
+       "q": "Bea needs money for tuition next year. What should guide her choice first?",
+       "options": [
+        "Her purpose and when she needs it",
+        "Whatever is trending",
+        "The highest advertised rate"
+       ],
+       "correct": 0,
+       "why": "Sir Vince's rule is purpose first."
+      }
+     ]
+    },
+    {
+     "id": "1-2",
+     "title": {
+      "tl": "Scam ba 'to?",
+      "en": "Is this a scam?"
+     },
+     "video": "QXEoTS4XG9c",
+     "source": "https://vincerapisura.com/lagpas-12-a-year-baka-scam-yan-umiwas-sa-fake-investments-ngayong-krisis/",
+     "points": [
+      "Sir Vince's rule of thumb: a promise of more than 12% a year is a warning sign.",
+      "\"5% or 10% a month\" means walk away.",
+      "Earning mainly from recruiting people is not a real business.",
+      "Ask exactly how the money is earned and who pays for it.",
+      "Never borrow to put money into something you do not understand.",
+      "Do not tap links in texts or share one-time passwords (OTPs), even if the message looks like your bank or e-wallet."
+     ],
+     "practice": [
+      {
+       "q": "\"Kikita ka ng 8% kada buwan.\" What should you do?",
+       "options": [
+        "Put in a small amount to test",
+        "Walk away",
+        "Borrow so you can earn more"
+       ],
+       "correct": 1,
+       "why": "Sir Vince says monthly offers like this are a sign to run."
+      },
+      {
+       "q": "Which is a red flag?",
+       "options": [
+        "They explain the risks in writing",
+        "You earn mostly by inviting others",
+        "They tell you returns are not guaranteed"
+       ],
+       "correct": 1,
+       "why": "Recruitment alone is not a business."
+      },
+      {
+       "q": "A text says money was sent to you and asks you to tap a link. What do you do?",
+       "options": [
+        "Tap and check",
+        "Reply with your OTP",
+        "Do not tap; check inside the official app yourself"
+       ],
+       "correct": 2,
+       "why": "Fake links are used to take over accounts."
+      },
+      {
+       "q": "Your officemate already got a payout from a \"double your money\" group. Does this prove it is safe?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "correct": 1,
+       "why": "Early payouts can come from newer members' money."
+      }
+     ]
+    },
+    {
+     "id": "1-3",
+     "title": {
+      "tl": "Itabi muna bago gastusin",
+      "en": "Set money aside before you spend it"
+     },
+     "video": "tqqh4Z5siME",
+     "source": "https://vincerapisura.com/ang-5-10-85-budgeting-rule-diskarte-ngayong-oil-crisis/",
+     "points": [
+      "If you earn ₱25,000 a month or less, try 5-10-85: 5% insurance, 10% savings, 85% expenses.",
+      "If you earn more, aim to save and protect a bigger share.",
+      "Cannot do 10% yet? Start smaller and raise it every few months.",
+      "Make saving automatic on payday or remittance day.",
+      "Consistency matters more than size at the start."
+     ],
+     "practice": [
+      {
+       "q": "On ₱20,000 a month, how much is the 10% savings?",
+       "options": [
+        "₱200",
+        "₱2,000",
+        "₱5,000"
+       ],
+       "correct": 1,
+       "why": "10% of 20,000 is 2,000."
+      },
+      {
+       "q": "You cannot save ₱2,000 yet. Best move?",
+       "options": [
+        "Wait until you earn more",
+        "Start with ₱500 and increase later",
+        "Borrow ₱2,000 to save it"
+       ],
+       "correct": 1,
+       "why": "A small, steady habit is easier to keep."
+      },
+      {
+       "q": "What helps you not forget?",
+       "options": [
+        "An automatic transfer on payday",
+        "Saving whatever is left at month end"
+       ],
+       "correct": 0,
+       "why": "Money set aside first does not get spent first."
+      }
+     ]
+    },
+    {
+     "id": "1-4",
+     "title": {
+      "tl": "Emergency fund muna",
+      "en": "Emergency fund first"
+     },
+     "video": "crp5M7FAqEY",
+     "source": "https://vincerapisura.com/emergency-fund-vs-happy-fund-alamin-ang-pinagkaiba-ngayong-krisis/",
+     "points": [
+      "Target: 9 months of your expenses.",
+      "It is for real emergencies: sickness, accident, death in the family, job loss.",
+      "Travel and treats come from a separate \"happy fund\".",
+      "If you use it, refill it.",
+      "The best time to prepare is before the crisis.",
+      "Keep it easy to withdraw."
+     ],
+     "practice": [
+      {
+       "q": "Monthly expenses are ₱12,000. What is the 9-month target?",
+       "options": [
+        "₱36,000",
+        "₱108,000",
+        "₱12,000"
+       ],
+       "correct": 1,
+       "why": "12,000 × 9 = 108,000."
+      },
+      {
+       "q": "Which is a good use of the emergency fund?",
+       "options": [
+        "A sale on phones",
+        "A family member's hospital bill",
+        "A beach trip"
+       ],
+       "correct": 1,
+       "why": "It is for sudden, serious needs."
+      },
+      {
+       "q": "You used part of it. What next?",
+       "options": [
+        "Refill it",
+        "Leave it; it already did its job"
+       ],
+       "correct": 0,
+       "why": "The next emergency will not wait."
+      },
+      {
+       "q": "Where should vacation money come from?",
+       "options": [
+        "Emergency fund",
+        "A loan",
+        "A separate happy fund"
+       ],
+       "correct": 2,
+       "why": "Keep the emergency fund untouched and avoid debt for wants."
+      }
+     ]
+    },
+    {
+     "id": "1-5",
+     "title": {
+      "tl": "Proteksyon: insurance, SSS, PhilHealth, Pag-IBIG",
+      "en": "Protection: your safety net"
+     },
+     "video": "gNb67V0kFho",
+     "source": "https://vincerapisura.com/bakit-bawal-itigil-ang-sss-at-philhealth-ngayong-krisis/",
+     "points": [
+      "PhilHealth, SSS and Pag-IBIG are social safety nets.",
+      "PhilHealth pools contributions so the healthy help the sick.",
+      "SSS builds toward retirement; Pag-IBIG supports housing.",
+      "Keep paying even when money is tight, if you can; self-employed with lower income may lower the SSS contribution bracket rather than stop.",
+      "Insurance matters most if others depend on your income.",
+      "Never give up basic needs just to pay."
+     ],
+     "practice": [
+      {
+       "q": "You are self-employed and income dropped. What does Sir Vince advise for SSS?",
+       "options": [
+        "Stop completely",
+        "Lower your contribution bracket but keep paying",
+        "Borrow to pay the top bracket"
+       ],
+       "correct": 1,
+       "why": "Keeping it going protects your future."
+      },
+      {
+       "q": "Who needs life insurance most?",
+       "options": [
+        "Someone whose family depends on their income",
+        "Only rich people"
+       ],
+       "correct": 0,
+       "why": "It replaces income your family would lose."
+      },
+      {
+       "q": "What is PhilHealth like, in Sir Vince's words?",
+       "options": [
+        "A lottery",
+        "Group savings that help members who get sick",
+        "A loan"
+       ],
+       "correct": 1,
+       "why": "Everyone contributes; those who need care benefit."
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "In SEXY, which letter is about avoiding scams?",
+     "options": [
+      "S",
+      "E",
+      "Y"
+     ],
+     "correct": 0,
+     "why": "S is Secure."
+    },
+    {
+     "q": "\"15% a year, sure na sure!\" How should you react?",
+     "options": [
+      "Join fast",
+      "Be suspicious and ask how it earns",
+      "Recruit friends"
+     ],
+     "correct": 1,
+     "why": "It is above the 12% warning line and promises certainty."
+    },
+    {
+     "q": "The 85 in 5-10-85 is for:",
+     "options": [
+      "Expenses",
+      "Savings",
+      "Insurance"
+     ],
+     "correct": 0,
+     "why": "5% insurance, 10% savings, 85% expenses."
+    },
+    {
+     "q": "The emergency fund target is about:",
+     "options": [
+      "1 week",
+      "9 months of expenses",
+      "9 years"
+     ],
+     "correct": 1,
+     "why": "It buys time to recover."
+    },
+    {
+     "q": "Which is part of your safety net?",
+     "options": [
+      "PhilHealth",
+      "Lotto",
+      "A \"double your money\" chat group"
+     ],
+     "correct": 0,
+     "why": "It helps pay for health needs."
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "letter": "E",
+   "title": {
+    "tl": "Kailan Mo Kailangan?",
+    "en": "When Will You Need It?"
+   },
+   "badge": {
+    "tl": "Handang Bulsa",
+    "en": "Ready Pocket"
+   },
+   "lessons": [
+    {
+     "id": "2-1",
+     "title": {
+      "tl": "Pangarap na may presyo at petsa",
+      "en": "Goals with a price and a date"
+     },
+     "video": "CLexJLwPBYs",
+     "source": "https://vincerapisura.com/paano-gumawa-financial-goals-plan-investment-ofw/",
+     "points": [
+      "Ask what makes you and your family happy.",
+      "Give each dream a budget (how much).",
+      "Give it a timing (when).",
+      "Money is the tool, not the goal.",
+      "The date tells you how easy to withdraw your money must be."
+     ],
+     "practice": [
+      {
+       "q": "Which is the clearest goal?",
+       "options": [
+        "\"Yumaman\"",
+        "\"₱60,000 for tuition by June 2028\"",
+        "\"Mag-ipon\""
+       ],
+       "correct": 1,
+       "why": "It has an amount and a date."
+      },
+      {
+       "q": "Why does the date matter?",
+       "options": [
+        "It tells you when the money must be available",
+        "It decides your age"
+       ],
+       "correct": 0,
+       "why": "Money needed soon should be easy to get."
+      },
+      {
+       "q": "Before choosing where to put money, decide:",
+       "options": [
+        "Your purpose",
+        "Which ad looks nicest"
+       ],
+       "correct": 0,
+       "why": "Purpose first."
+      }
+     ]
+    },
+    {
+     "id": "2-2",
+     "title": {
+      "tl": "Saan ilalagay ang ipon?",
+      "en": "Where to keep money you might need"
+     },
+     "video": "Nq3Fesfsosc",
+     "source": "https://vincerapisura.com/emergency-savings-showdown-saan-maganda-mag-ipon/",
+     "points": [
+      "Emergency money must be easy to get.",
+      "Split it so not everything is locked.",
+      "Sir Vince's example: one third in a bank or digital bank with quick access, one third in Pag-IBIG MP2, one third in a rural bank or co-op time deposit.",
+      "\"Can withdraw early\" may still cost something. MP2 runs 5 years; leaving early can cost part of the dividend.",
+      "Check the deposit insurance and rules of each place."
+     ],
+     "practice": [
+      {
+       "q": "Where should the first part of your emergency fund be?",
+       "options": [
+        "In a lot you plan to sell someday",
+        "In an account you can withdraw from quickly",
+        "Lent to a friend"
+       ],
+       "correct": 1,
+       "why": "Emergencies need cash fast."
+      },
+      {
+       "q": "What is a \"holding period\"?",
+       "options": [
+        "How long your money should stay before you can take it out without a cost",
+        "How long the bank queue is"
+       ],
+       "correct": 0,
+       "why": "Leaving early can mean a fee or lower earnings."
+      },
+      {
+       "q": "Why split the fund across places?",
+       "options": [
+        "So part is quick to reach while part waits",
+        "So you forget about it"
+       ],
+       "correct": 0,
+       "why": "It balances access and growth."
+      }
+     ]
+    },
+    {
+     "id": "2-3",
+     "title": {
+      "tl": "Ipon muna o invest muna?",
+      "en": "Save first or invest first?"
+     },
+     "video": "6T36ZphcZFI",
+     "source": "https://vincerapisura.com/ligtas-na-investment-pag-ibig-mp2-at-sss-pension-booster-ngayong-krisis/",
+     "points": [
+      "Savings habit first, investing habit second.",
+      "Build the emergency fund before locking money away.",
+      "Invest only extra money you will not need soon.",
+      "Being prepared lets you act when chances come.",
+      "Do not get rich from other people's hardship."
+     ],
+     "practice": [
+      {
+       "q": "You have no emergency savings. What comes first?",
+       "options": [
+        "Build the emergency fund",
+        "Invest everything",
+        "Borrow to invest"
+       ],
+       "correct": 0,
+       "why": "Otherwise an emergency forces you to pull out early."
+      },
+      {
+       "q": "What money is best for investing?",
+       "options": [
+        "Next month's rent",
+        "Extra money you will not need soon",
+        "Borrowed money"
+       ],
+       "correct": 1,
+       "why": "You can leave it for the full term."
+      },
+      {
+       "q": "Is it all right to decide you are not ready yet?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "correct": 0,
+       "why": "Learning first is a step too."
+      }
+     ]
+    },
+    {
+     "id": "2-4",
+     "title": {
+      "tl": "Utang na hindi sumasakal",
+      "en": "Debt that does not choke your cash"
+     },
+     "video": "4_8WLxa9SwM",
+     "source": "https://vincerapisura.com/ang-30-rule-of-borrowing-diskarte-sa-utang-ngayong-krisis/",
+     "points": [
+      "Borrow only for things that bring in income.",
+      "Monthly debt payments: at most 30% of income.",
+      "Do not borrow to pay another debt (\"tapal-tapal\").",
+      "Struggling? Talk to your lender honestly and negotiate.",
+      "Do not borrow for travel or luxuries."
+     ],
+     "practice": [
+      {
+       "q": "Income ₱30,000. Most you should pay toward debts monthly?",
+       "options": [
+        "₱9,000",
+        "₱15,000",
+        "₱21,000"
+       ],
+       "correct": 0,
+       "why": "30% of 30,000."
+      },
+      {
+       "q": "Which is more reasonable to borrow for?",
+       "options": [
+        "A vacation",
+        "Stock that you can sell in your store",
+        "A new phone for show"
+       ],
+       "correct": 1,
+       "why": "It can earn the money to repay."
+      },
+      {
+       "q": "You cannot pay this month. Best first step?",
+       "options": [
+        "Hide from the lender",
+        "Take a new loan",
+        "Talk to the lender and ask for new terms"
+       ],
+       "correct": 2,
+       "why": "Honest talk can get you an extension or waived penalties."
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "\"Encashable\" asks:",
+     "options": [
+      "How fast can I get my money back?",
+      "How much will I earn?",
+      "Who else joined?"
+     ],
+     "correct": 0,
+     "why": "It is about access."
+    },
+    {
+     "q": "A good goal has:",
+     "options": [
+      "Only a dream",
+      "An amount and a date",
+      "A lucky number"
+     ],
+     "correct": 1,
+     "why": "Then you can plan."
+    },
+    {
+     "q": "Money for next week's medicine belongs in:",
+     "options": [
+      "A 2-year term",
+      "Quick-access savings",
+      "A 5-year account"
+     ],
+     "correct": 1,
+     "why": "You need it now."
+    },
+    {
+     "q": "Before investing, have:",
+     "options": [
+      "An emergency fund",
+      "A new loan",
+      "Many recruits"
+     ],
+     "correct": 0,
+     "why": "So you will not need to withdraw early."
+    },
+    {
+     "q": "The 30% rule limits:",
+     "options": [
+      "Your savings",
+      "Monthly debt payments",
+      "Your income"
+     ],
+     "correct": 1,
+     "why": "It keeps cash free for needs."
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "letter": "X",
+   "title": {
+    "tl": "Saan Napupunta ang Pera Mo?",
+    "en": "Where Does Your Money Go?"
+   },
+   "badge": {
+    "tl": "Kasama sa Pag-angat",
+    "en": "Partner in Progress"
+   },
+   "lessons": [
+    {
+     "id": "3-1",
+     "title": {
+      "tl": "Pera na may saysay",
+      "en": "Money with a purpose beyond yourself"
+     },
+     "video": "mwtleYBpgZs",
+     "source": "https://vincerapisura.com/ano-nga-ba-ang-mga-katangian-ng-magandang-investment/",
+     "points": [
+      "Investing means putting in money, effort and time, hoping for good results, knowing losses can happen.",
+      "A socially responsible investment also looks for good effects on people and nature.",
+      "It is not only for the rich: it can be learned and done together.",
+      "Three broad kinds: lending, owning, running your own business.",
+      "Involve your family in learning."
+     ],
+     "practice": [
+      {
+       "q": "A socially responsible investment considers:",
+       "options": [
+        "Only how much you earn",
+        "Effects on people and nature, along with earnings"
+       ],
+       "correct": 1,
+       "why": "Sir Vince says we should not get rich from others' hardship."
+      },
+      {
+       "q": "Can an investment lose money?",
+       "options": [
+        "Yes",
+        "No, never"
+       ],
+       "correct": 0,
+       "why": "Every investment carries some risk."
+      },
+      {
+       "q": "Which is an example of a lending investment?",
+       "options": [
+        "Time deposit",
+        "Owning a sari-sari store"
+       ],
+       "correct": 0,
+       "why": "You lend your money and earn interest."
+      }
+     ]
+    },
+    {
+     "id": "3-2",
+     "title": {
+      "tl": "Kilalanin ang nanoenterprise",
+      "en": "Meet the nanoenterprise"
+     },
+     "video": "uQQt2fKlmZA",
+     "source": "https://sedpi.com/en/empowering-the-marginalized-sedpis-innovative-path-in-nanoenterprise-development/",
+     "points": [
+      "A nanoenterprise is a very small livelihood: assets about ₱3,000 to ₱150,000, usually no employees, mostly unregistered.",
+      "SEDPI cites about 8.1 million of them in the Philippines (2022).",
+      "Most SEDPI nanoenterprise partners are women, mostly rural, in retail and farming.",
+      "Repeated shocks (typhoons, floods, inflation) set them back.",
+      "Loans alone are not enough; they also need savings, insurance and help in disasters."
+     ],
+     "practice": [
+      {
+       "q": "Which fits \"nanoenterprise\"?",
+       "options": [
+        "A mall chain",
+        "A one-person ulam stall run from home",
+        "A bank"
+       ],
+       "correct": 1,
+       "why": "Tiny assets, usually just the owner and family."
+      },
+      {
+       "q": "Study finding: what do these women need besides loans?",
+       "options": [
+        "Bigger loans only",
+        "Safety nets like savings and insurance"
+       ],
+       "correct": 1,
+       "why": "Debt alone did not protect livelihoods from repeated crises."
+      },
+      {
+       "q": "About how many nanoenterprises does SEDPI cite (2022)?",
+       "options": [
+        "8.1 million",
+        "81,000"
+       ],
+       "correct": 0,
+       "why": "They are a large part of the economy."
+      }
+     ]
+    },
+    {
+     "id": "3-3",
+     "title": {
+      "tl": "KaNegosyo: kasosyo, hindi lang pautang",
+      "en": "KaNegosyo: partnership, not just lending"
+     },
+     "video": "3tuHx6yZlEM",
+     "source": "https://sedpi.com/en/sedpi-kanegosyo-opens-17th-branch-expanding-support-for-nanoenterprises/",
+     "points": [
+      "KaNegosyo gives joint venture capital: SEDPI and the nanoentrepreneur are business partners.",
+      "No interest; a service charge pays for running the program.",
+      "No penalty when delay is due to illness, death or calamity; no extra charges after maturity.",
+      "KaTambayayong is damayan: mutual help with few papers.",
+      "KaSosyo members' pooled money supports this work (with other social enterprises and organisations).",
+      "It is not risk-free: if a partner venture loses, investors can lose too."
+     ],
+     "practice": [
+      {
+       "q": "In KaNegosyo, partners are treated as:",
+       "options": [
+        "Business partners",
+        "Debtors to be penalised"
+       ],
+       "correct": 0,
+       "why": "It is a joint venture model."
+      },
+      {
+       "q": "What does KaNegosyo charge?",
+       "options": [
+        "Compounding interest",
+        "A service charge, no interest"
+       ],
+       "correct": 1,
+       "why": "The charge covers program operations."
+      },
+      {
+       "q": "What is KaTambayayong?",
+       "options": [
+        "A mutual-help (damayan) program",
+        "A raffle"
+       ],
+       "correct": 0,
+       "why": "Members help each other in hard times."
+      },
+      {
+       "q": "If a joint venture loses money, investors:",
+       "options": [
+        "Can lose part of their money",
+        "Are always fully repaid"
+       ],
+       "correct": 0,
+       "why": "Profits, risks and losses are shared."
+      }
+     ]
+    },
+    {
+     "id": "3-4",
+     "title": {
+      "tl": "Ano ang co-op?",
+      "en": "What is a cooperative?"
+     },
+     "video": "EXtsB5ldSYM",
+     "source": "https://vincerapisura.com/coop-dividend-diaries-paano-ba-gumagana-ang-annual-dividend-payout/",
+     "points": [
+      "A co-op is owned and run by its members for their shared benefit.",
+      "Members put in share capital.",
+      "Co-op dividends are declared yearly, after audit; the rate is not fixed in advance.",
+      "In SEDPI Coop, joining takes an orientation, a membership fee and share capital.",
+      "Membership comes with responsibilities: read updates, ask questions."
+     ],
+     "practice": [
+      {
+       "q": "Who owns a co-op?",
+       "options": [
+        "Its members",
+        "One investor"
+       ],
+       "correct": 0,
+       "why": "Members own and benefit together."
+      },
+      {
+       "q": "When is a co-op dividend rate known?",
+       "options": [
+        "Fixed before you join",
+        "After the year is reviewed and audited"
+       ],
+       "correct": 1,
+       "why": "It depends on actual results."
+      },
+      {
+       "q": "A good question to ask before joining:",
+       "options": [
+        "\"Is it registered and does it publish audited reports?\"",
+        "\"Can I get rich in a month?\""
+       ],
+       "correct": 0,
+       "why": "It checks the S in SEXY."
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "The X-factor is about:",
+     "options": [
+      "Impact on people and nature",
+      "Speed of withdrawal",
+      "Fees"
+     ],
+     "correct": 0,
+     "why": "It asks who your money affects."
+    },
+    {
+     "q": "A nanoenterprise usually:",
+     "options": [
+      "Has 100 staff",
+      "Is run by the owner, often unregistered",
+      "Is listed on the stock market"
+     ],
+     "correct": 1,
+     "why": "It is the smallest kind of business."
+    },
+    {
+     "q": "KaNegosyo capital is:",
+     "options": [
+      "Joint venture capital",
+      "A credit card",
+      "A lottery"
+     ],
+     "correct": 0,
+     "why": "SEDPI calls it investing, not lending."
+    },
+    {
+     "q": "A co-op belongs to:",
+     "options": [
+      "The government",
+      "Its members",
+      "A bank"
+     ],
+     "correct": 1,
+     "why": "Member ownership defines it."
+    },
+    {
+     "q": "True or false: helping others means your money cannot be lost.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "why": "Good purpose does not remove risk."
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "letter": "Y",
+   "title": {
+    "tl": "Kita, Pinakahuli",
+    "en": "Returns, Last"
+   },
+   "badge": {
+    "tl": "Matalinong Hakbang",
+    "en": "Wise Step"
+   },
+   "lessons": [
+    {
+     "id": "4-1",
+     "title": {
+      "tl": "Inflation: bakit lumiliit ang pera",
+      "en": "Inflation: why money buys less"
+     },
+     "video": "XW65nICpLic",
+     "source": "https://vincerapisura.com/paano-gawing-kaibigan-ang-inflation-ngayong-krisis/",
+     "points": [
+      "Inflation means prices rise, so each peso buys less.",
+      "Consumers and employees feel it most when pay does not keep up.",
+      "Business owners can sometimes adjust their prices.",
+      "Have more than one source of income if you can.",
+      "Some savings and investments aim to keep up with inflation, but none is sure to.",
+      "Safety and access still come first."
+     ],
+     "practice": [
+      {
+       "q": "Inflation means:",
+       "options": [
+        "Prices go up and money buys less",
+        "Your salary doubles"
+       ],
+       "correct": 0,
+       "why": "It reduces purchasing power."
+      },
+      {
+       "q": "Which can help you cope?",
+       "options": [
+        "Adding a second source of income",
+        "Borrowing to shop before prices rise"
+       ],
+       "correct": 0,
+       "why": "More income helps; consumption debt hurts."
+      },
+      {
+       "q": "Should fear of inflation make you skip the emergency fund?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "correct": 1,
+       "why": "Access in emergencies comes before earnings."
+      }
+     ]
+    },
+    {
+     "id": "4-2",
+     "title": {
+      "tl": "Walang siguradong kita: basahin ang terms",
+      "en": "No sure earnings: read the terms"
+     },
+     "video": "YofBDikvbCk",
+     "source": "https://vincerapisura.com/sedpi-coop-joint-venture-savings-socially-responsible-investments-terms-and-conditions/",
+     "points": [
+      "A joint venture shares profits, risks and losses. You can lose capital.",
+      "Returns are not guaranteed.",
+      "KaSosyo JVS starts at ₱10,000; additions are in multiples of ₱10,000.",
+      "2-year holding period; 3% exit fee if withdrawn earlier.",
+      "Withdrawal processing takes 14 days: it is not a bank.",
+      "Projects accept money first come, first served, until full."
+     ],
+     "practice": [
+      {
+       "q": "In a joint venture, who shares losses?",
+       "options": [
+        "Nobody",
+        "The partners, including you"
+       ],
+       "correct": 1,
+       "why": "Profits and losses are shared."
+      },
+      {
+       "q": "You withdraw ₱10,000 within the 2-year holding period. Exit fee?",
+       "options": [
+        "₱0",
+        "₱300",
+        "₱3,000"
+       ],
+       "correct": 1,
+       "why": "The fee is 3%."
+      },
+      {
+       "q": "How long can withdrawal processing take?",
+       "options": [
+        "14 days",
+        "Instantly at any ATM"
+       ],
+       "correct": 0,
+       "why": "Plan ahead and keep emergency money elsewhere."
+      },
+      {
+       "q": "An offer says \"guaranteed\" about a joint venture. You should:",
+       "options": [
+        "Question it",
+        "Celebrate"
+       ],
+       "correct": 0,
+       "why": "Shared-risk ventures cannot promise results."
+      }
+     ]
+    },
+    {
+     "id": "4-3",
+     "title": {
+      "tl": "Paghambingin gamit ang SEXY",
+      "en": "Compare your options with SEXY"
+     },
+     "video": "hGcNoOHEHi8",
+     "source": "https://vincerapisura.com/emergency-savings-showdown-saan-maganda-mag-ipon/",
+     "points": [
+      "Score each option on S, E, X, then Y.",
+      "No option wins everything.",
+      "Government-backed options for beginners include Pag-IBIG MP2 (from ₱500) and the SSS pension booster (from ₱200), per the April 2026 article; check current rules.",
+      "Banks, co-ops and social investments each trade off differently.",
+      "Match the option to your goal and date.",
+      "Choosing \"not yet\" is allowed."
+     ],
+     "practice": [
+      {
+       "q": "In what order do you compare?",
+       "options": [
+        "Y, then S",
+        "S, E, X, then Y"
+       ],
+       "correct": 1,
+       "why": "Earnings come last."
+      },
+      {
+       "q": "Ana needs her money in 3 months. A 2-year holding period is:",
+       "options": [
+        "A good fit",
+        "A poor fit"
+       ],
+       "correct": 1,
+       "why": "She would pay a fee or wait."
+      },
+      {
+       "q": "Is there one best option for everyone?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "correct": 1,
+       "why": "It depends on purpose and timing."
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Yield is checked:",
+     "options": [
+      "First",
+      "Last",
+      "Never"
+     ],
+     "correct": 1,
+     "why": "After safety, access and impact."
+    },
+    {
+     "q": "Inflation:",
+     "options": [
+      "Raises prices",
+      "Removes risk",
+      "Is a government savings account"
+     ],
+     "correct": 0,
+     "why": "Money buys less."
+    },
+    {
+     "q": "KaSosyo's minimum JVS placement is:",
+     "options": [
+      "₱1,100",
+      "₱10,000",
+      "₱100,000"
+     ],
+     "correct": 1,
+     "why": "₱1,100 is the cost to join; the JVS starts at ₱10,000."
+    },
+    {
+     "q": "Joint venture returns are:",
+     "options": [
+      "Guaranteed",
+      "Not guaranteed"
+     ],
+     "correct": 1,
+     "why": "Results are shared, good or bad."
+    },
+    {
+     "q": "After learning, you:",
+     "options": [
+      "Must invest now",
+      "May join, or keep learning for free"
+     ],
+     "correct": 1,
+     "why": "Decide when you feel ready."
+    }
+   ]
+  }
+ ]
+}

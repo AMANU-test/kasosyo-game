@@ -13,11 +13,13 @@ npm run screenshots  # exports every screen at 390×844 @2x into screenshots/tag
 | Frame | Route | Screen |
 |---|---|---|
 | A | `/` | Landing |
-| B | `/hakbang` | Unang Hakbang hub |
-| C | `/hakbang/lesson/:id` (`scam`, `emergency`, `impact`, `lago`; `?card=0–2`) | Lesson |
+| B | `/hakbang` | Home: reel carousel, unit cards, program buttons, badges, Tree of Wisdom |
+| C | `/aralin`, `/aralin/:id` (e.g. `1-2`), `/aralin/quiz/:unit` | Course map, lesson (video, key points, practice), unit quiz |
+| — | `/about/usapang`, `/about/kanegosyo`, `/about/kasosyo` | Program pages |
 | D | `/sumali?step=1–4`, `/sumali/done` | Sign-up wizard |
 | E | `/invest` (`?goal=near\|medium\|far`) | First JVS |
 | F–H | `/app`, `/app/kwento`, `/app/maturity` | Investor dashboard |
+| — | `/app/ako` | Me: settings (language, Messenger reminders, pitch demo switch, reset) |
 | I | `/nudges` | Messenger follow-ups |
 | J | `/compare` | Before / after |
 | — | `/gallery` | Every screen in phone frames (for the deck) |
@@ -28,15 +30,15 @@ The gallery's frame list lives in `src/data/screens.json`. The screenshot script
 
 All colours and fonts are CSS variables in `src/index.css` (`@theme`). The palette was sampled from SEDPI's Usapang Pera material: coral `#EE474E`, teal `#31838E` and yellow `#FFCE42`. The `-strong` shades are slightly deeper so white text on them stays readable.
 
-## Placeholders
+## Content still to confirm
 
-Anything SEDPI still has to confirm is shown in `[BRACKETS]`: payment channels, partner stories and photos, impact numbers, return figures, orientation scripts and the full T&C text. They all live in the `tbc` group of `content/site.json` and read "[… — SEDPI to confirm]"; search for `SEDPI to confirm`.
+The pages read as finished copy. Details SEDPI still has to confirm live in the `tbc` group of `content/site.json`. The course is `content/syllabus.json`, built from research of Sir Vince's and SEDPI's public material (Nov 29); it is a draft until SEDPI approves it.
 
 ## Language
 
-Every header has a Taglish / English toggle. The choice is remembered, and in `/gallery` it switches every frame at once.
+Language is set on the Me page (gear icon in every header). The choice is remembered, and in `/gallery` it switches every frame at once.
 
-All wording, lessons included, lives in `content/site.json` in the project folder one level up (grouped by screen, each entry a `{ "tl", "en" }` pair). `npm run dev` and `npm run build` copy it into `src/content/site.json` first; commit that copy, since GitHub builds from it. Components call `t('landing.take_the_first_step')`, and a key that isn't in the file fails the build. The only wording left in code is a few lines built from live numbers, such as "Step 2 of 4". `src/data/lessons.ts` keeps just each lesson's icons, quiz answer and length.
+All wording, lessons included, lives in `content/site.json` in the project folder one level up (grouped by screen, each entry a `{ "tl", "en" }` pair). `npm run dev` and `npm run build` copy it into `src/content/site.json` first; commit that copy, since GitHub builds from it. Components call `t('landing.take_the_first_step')`, and a key that isn't in the file fails the build. The only wording left in code is a few lines built from live numbers, such as "Step 2 of 4". The course text is in `content/syllabus.json` (English, with Taglish titles).
 
 ## Hero video
 

@@ -11,6 +11,9 @@ The photos marked ✓ come from sedpi.com. To fill an empty slot, drop a JPG wit
 | `branch.jpg` | KaNegosyo Maco branch, Davao | ✓ from sedpi.com |
 | `branch-opening.jpg` | Opening of the Maco branch | ✓ from sedpi.com |
 | `vince-forum.jpg` | Sir Vince at a SEDPI forum | ✓ from sedpi.com |
+| `vince-ofw.jpg` | Sir Vince teaching OFWs | from sedpi.com (2016); get SEDPI's OK |
+| `panel.jpg` | Research forum at Ateneo | from sedpi.com (2025); get SEDPI's OK |
+| `kanegosyo-staff.jpg` | KaNegosyo team members | from vincerapisura.com (2024); faces visible, get SEDPI's OK |
 | `hero-video.jpg` | Video thumbnail | needed |
 | `cda-certificate.jpg` | SEDPI Coop CDA certificate of registration | needed |
 | `member-story.jpg` | Young KaSosyo member (with consent) | needed |

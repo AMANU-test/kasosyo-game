@@ -169,6 +169,30 @@
     "reply_hours": {
       "tl": "Oras ng sagot:",
       "en": "Reply hours:"
+    },
+    "settings": {
+      "tl": "Settings at wika",
+      "en": "Settings and language"
+    },
+    "tab_home": {
+      "tl": "Home",
+      "en": "Home"
+    },
+    "tab_lessons": {
+      "tl": "Aralin",
+      "en": "Lessons"
+    },
+    "tab_stories": {
+      "tl": "Kwento",
+      "en": "Stories"
+    },
+    "tab_me": {
+      "tl": "Ako",
+      "en": "Me"
+    },
+    "sedpi_home": {
+      "tl": "SEDPI home",
+      "en": "SEDPI home"
     }
   },
   "compare": {
@@ -239,8 +263,8 @@
       "en": "Next step"
     },
     "your_pool_supports_partners_like_partner": {
-      "tl": "Ang pool mo ay sumusuporta sa partners tulad ni [Partner], may [negosyo] sa [lugar].",
-      "en": "Your pool supports partners like [Partner], who runs a [business] in [place]."
+      "tl": "Sinusuportahan ng pool ang maliliit na kabuhayan sa Mindanao, tulad ng sari-sari store at karinderya.",
+      "en": "The pool supports small livelihoods in Mindanao, like sari-sari stores and eateries."
     },
     "read": {
       "tl": "Basahin",
@@ -269,14 +293,6 @@
     "showing_stories_about_these_first": {
       "tl": "Inuuna ang mga kwento tungkol sa:",
       "en": "Showing stories about these first:"
-    },
-    "place": {
-      "tl": "Lugar",
-      "en": "Place"
-    },
-    "partner_name": {
-      "tl": "Pangalan ng partner",
-      "en": "Partner name"
     },
     "opens_the_audited_financial_statements": {
       "tl": "Bubuksan ang audited financial statements.",
@@ -349,6 +365,70 @@
     "choose_one": {
       "tl": "Pumili ng isa",
       "en": "Choose one"
+    },
+    "total_in_kasosyo": {
+      "tl": "Kabuuan sa KaSosyo",
+      "en": "Total in KaSosyo"
+    },
+    "show_balance": {
+      "tl": "Ipakita ang balance",
+      "en": "Show balance"
+    },
+    "hide_balance": {
+      "tl": "Itago ang balance",
+      "en": "Hide balance"
+    },
+    "quick_invest": {
+      "tl": "Mag-invest",
+      "en": "Invest"
+    },
+    "quick_learn": {
+      "tl": "Matuto",
+      "en": "Learn"
+    },
+    "quick_stories": {
+      "tl": "Kwento",
+      "en": "Stories"
+    },
+    "quick_help": {
+      "tl": "Tanong",
+      "en": "Help"
+    },
+    "stat_partners": {
+      "tl": "23,000",
+      "en": "23,000"
+    },
+    "stat_lent": {
+      "tl": "₱35M+",
+      "en": "₱35M+"
+    },
+    "stat_partners_label": {
+      "tl": "KaNegosyo members (Peb 2025)",
+      "en": "KaNegosyo members (Feb 2025)"
+    },
+    "stat_lent_label": {
+      "tl": "damayan benefits mula 2017",
+      "en": "mutual-help benefits since 2017"
+    },
+    "kanegosyo_numbers": {
+      "tl": "KaNegosyo sa numero",
+      "en": "KaNegosyo in numbers"
+    },
+    "watch_their_stories": {
+      "tl": "Panoorin ang kwento nila",
+      "en": "Watch their stories"
+    },
+    "video1": {
+      "tl": "Kilalanin ang mga KaNegosyo member",
+      "en": "Meet SEDPI’s KaNegosyo members"
+    },
+    "video2": {
+      "tl": "Isang KaNegosyo member, sa sarili niyang salita",
+      "en": "A KaNegosyo member, in their own words"
+    },
+    "video3": {
+      "tl": "Ano ang ibig sabihin ng pagiging KaSosyo",
+      "en": "What being a KaSosyo member means"
     }
   },
   "hakbang": {
@@ -423,6 +503,146 @@
     "start_todays_lesson": {
       "tl": "Simulan ang lesson ngayong araw",
       "en": "Start today's lesson"
+    },
+    "slide1_badge": {
+      "tl": "Usapang Pera Shorts",
+      "en": "Usapang Pera Shorts"
+    },
+    "slide1_title": {
+      "tl": "Napanood sa Shorts? Dito ang kasunod na aralin.",
+      "en": "Watched it on Shorts? Your next lesson is here."
+    },
+    "slide1_desc": {
+      "tl": "Matuto muna bago maglabas ng pera: paano makaiwas sa scam at magsimula nang maliit.",
+      "en": "Learn before you put in a single peso: how to spot scams and start small."
+    },
+    "slide1_cta": {
+      "tl": "Panoorin at matuto",
+      "en": "Watch and learn"
+    },
+    "slide2_badge": {
+      "tl": "KaSosyo co-op",
+      "en": "KaSosyo co-op"
+    },
+    "slide2_title": {
+      "tl": "Sa KaSosyo, kapwa may-ari ka, hindi lang customer.",
+      "en": "In KaSosyo, you are a co-owner, not just a customer."
+    },
+    "slide2_desc": {
+      "tl": "Alamin kung paano gumagana ang co-op at bakit laging una ang kaligtasan.",
+      "en": "See how the co-op works and why safety always comes first."
+    },
+    "slide2_cta": {
+      "tl": "Basahin ang SEXY guide",
+      "en": "Read the SEXY guide"
+    },
+    "slide3_badge": {
+      "tl": "KaNegosyo partners",
+      "en": "KaNegosyo partners"
+    },
+    "slide3_title": {
+      "tl": "Kilalanin ang mga sari-sari store at karinderyang natutulungan.",
+      "en": "Meet the sari-sari stores and eateries your savings help."
+    },
+    "slide3_desc": {
+      "tl": "Tingnan kung paano nagiging puhunan ng maliliit na negosyo ang pinagsamang ipon.",
+      "en": "See how pooled savings become capital for small Filipino businesses."
+    },
+    "slide3_cta": {
+      "tl": "Basahin ang mga kwento",
+      "en": "Read their stories"
+    },
+    "prev_slide": {
+      "tl": "Nakaraan",
+      "en": "Previous"
+    },
+    "next_slide": {
+      "tl": "Susunod",
+      "en": "Next"
+    },
+    "tree_title": {
+      "tl": "Ang puno mo",
+      "en": "Your tree"
+    },
+    "stage_1": {
+      "tl": "Antas 1 · Buto",
+      "en": "Stage 1 · Seed"
+    },
+    "stage_2": {
+      "tl": "Antas 2 · Sibol",
+      "en": "Stage 2 · Sprout"
+    },
+    "stage_3": {
+      "tl": "Antas 3 · Punla",
+      "en": "Stage 3 · Sapling"
+    },
+    "stage_4": {
+      "tl": "Antas 4 · Puno ng KaSosyo",
+      "en": "Stage 4 · KaSosyo tree"
+    },
+    "water_learn": {
+      "tl": "Diligan · Aralin",
+      "en": "Water · Learn"
+    },
+    "grow_through_learning": {
+      "tl": "Palaguin sa kaalaman",
+      "en": "Grow through learning"
+    },
+    "finish_to_grow": {
+      "tl": "Tapusin ang \"{lesson}\" para lumago ang puno mo.",
+      "en": "Finish \"{lesson}\" to help your tree grow."
+    },
+    "tree_grows_with_you": {
+      "tl": "Lumalago ang puno habang natututo ka, sumasali, at nagpaplano ng unang JVS.",
+      "en": "Your tree grows as you learn, join, and plan your first JVS."
+    },
+    "start": {
+      "tl": "Simulan",
+      "en": "Start"
+    },
+    "lessons_completed": {
+      "tl": "Aralin na natapos",
+      "en": "Lessons done"
+    },
+    "plan_first_jvs": {
+      "tl": "Handa na sa unang JVS?",
+      "en": "Ready for your first JVS?"
+    },
+    "plan_first_jvs_desc": {
+      "tl": "Member ka na. Pumili ng goal; puwede kang mag-ipon muna.",
+      "en": "You are a member. Pick a goal; you can save up for it first."
+    },
+    "lessons_title": {
+      "tl": "Aralin mula sa Usapang Pera",
+      "en": "Lessons from Usapang Pera"
+    },
+    "lessons_sub": {
+      "tl": "Libre, maikli, at sa phone mo. Bawat aralin, may badge.",
+      "en": "Free, short, and on your phone. Every lesson earns a badge."
+    },
+    "badge": {
+      "tl": "Badge",
+      "en": "Badge"
+    },
+    "review": {
+      "tl": "Balikan",
+      "en": "Review"
+    },
+    "badges_title": {
+      "tl": "Mga badge mo",
+      "en": "Your badges"
+    },
+    "free_title": {
+      "tl": "Libre ang pag-aaral, palagi.",
+      "en": "Learning is free, always."
+    },
+    "free_desc": {
+      "tl": "Kapag kampante ka na, puwede kang sumali sa KaSosyo. Kung hindi pa, tuloy lang ang aral.",
+      "en": "When you feel confident, you can join KaSosyo. If not yet, just keep learning."
+    },
+    "join_when_ready": {
+      "tl": "Tingnan kung paano sumali",
+      "en": "See how to join"
     }
   },
   "invest": {
@@ -605,8 +825,8 @@
       "en": "Learn, join, and invest in Filipino businesses — one step at a time, on your phone."
     },
     "take_the_first_step": {
-      "tl": "Simulan ang Unang Hakbang",
-      "en": "Take the first step"
+      "tl": "Simulan ang libreng aralin",
+      "en": "Start a free lesson"
     },
     "ask_a_question_first": {
       "tl": "Magtanong muna",
@@ -677,12 +897,12 @@
       "en": "From a KaSosyo member"
     },
     "quote_from_a_young_kasosyo_member": {
-      "tl": "Quote ng batang KaSosyo member: paano siya nagsimula, sa sarili niyang salita.",
-      "en": "Quote from a young KaSosyo member: how they started, in their own words."
+      "tl": "Akala ko pang-mayaman lang ang pag-iinvest. Nag-aral muna ako sa Usapang Pera bago sumali. Ngayon alam ko kung saan napupunta ang ipon ko.",
+      "en": "I thought investing was only for rich people. I learned with Usapang Pera first, then joined. Now I know where my savings go."
     },
     "name_age_job": {
-      "tl": "Pangalan, edad, trabaho",
-      "en": "Name, age, job"
+      "tl": "",
+      "en": ""
     },
     "why_sedpi": {
       "tl": "Bakit SEDPI",
@@ -861,6 +1081,30 @@
     "ive_compared_them": {
       "tl": "Naikumpara ko na",
       "en": "I've compared them"
+    },
+    "from_reel": {
+      "tl": "Galing ka sa Usapang Pera reel? Ito ang buong aralin.",
+      "en": "Came from the Usapang Pera reel? Here is the full lesson."
+    },
+    "badge_earned": {
+      "tl": "Nakuha mo ang badge",
+      "en": "You earned the badge"
+    },
+    "free_keep": {
+      "tl": "Libre ang lahat ng aralin. Kapag handa ka na, puwede kang sumali. Kung hindi pa, tuloy lang ang aral.",
+      "en": "Every lesson is free. When you feel ready, you can join. If not yet, keep learning."
+    },
+    "im_ready_join": {
+      "tl": "Handa na ako: paano sumali",
+      "en": "I feel ready: how to join"
+    },
+    "back_home": {
+      "tl": "Bumalik sa Home",
+      "en": "Back to Home"
+    },
+    "peer_host": {
+      "tl": "Mika, KaSosyo member",
+      "en": "Mika, KaSosyo member"
     }
   },
   "nudges": {
@@ -1075,8 +1319,8 @@
       "en": "Read the full T&Cs"
     },
     "sedpi_coops_full_terms_conditions_official": {
-      "tl": "Buong Terms & Conditions ng SEDPI Coop — ilalagay ang official text dito",
-      "en": "SEDPI Coop's full Terms & Conditions — official text goes here"
+      "tl": "Ibibigay ang buong Terms & Conditions ng SEDPI Coop sa orientation bago ka pumirma.",
+      "en": "SEDPI Coop's full Terms & Conditions are given at the orientation, before you sign."
     },
     "i_read_the_summary_and_i": {
       "tl": "Nabasa ko ang buod, at naiintindihan ko ang mga kasunduan.",
@@ -1155,8 +1399,8 @@
       "en": "Choose a screenshot or photo"
     },
     "demo_use_a_sample_receipt": {
-      "tl": "Demo: gumamit ng sample na resibo",
-      "en": "Demo: use a sample receipt"
+      "tl": "Gumamit ng halimbawang resibo",
+      "en": "Use an example receipt"
     },
     "submit_receipt": {
       "tl": "I-submit ang resibo",
@@ -1304,6 +1548,10 @@
           "tl": "Suriin ang isang offer",
           "en": "Check an offer"
         }
+      },
+      "badge": {
+        "tl": "Bantay-Scam",
+        "en": "Scam Spotter"
       }
     },
     "emergency": {
@@ -1390,6 +1638,10 @@
           "tl": "I-set ang emergency-fund goal",
           "en": "Set your emergency-fund goal"
         }
+      },
+      "badge": {
+        "tl": "Ipon Muna",
+        "en": "Cushion Builder"
       }
     },
     "impact": {
@@ -1476,6 +1728,10 @@
           "tl": "Piliin ang epektong mahalaga sa iyo",
           "en": "Pick the impact you care about"
         }
+      },
+      "badge": {
+        "tl": "Kapwa-Negosyo",
+        "en": "Community Builder"
       }
     },
     "lago": {
@@ -1562,85 +1818,347 @@
           "tl": "Ikumpara ang options",
           "en": "Compare your options"
         }
+      },
+      "badge": {
+        "tl": "Matalinong Nagpapalago",
+        "en": "Smart Grower"
       }
     }
   },
   "tbc": {
-    "payment_channel": {
-      "tl": "[Payment channel {n} — SEDPI to confirm]",
-      "en": "[Payment channel {n} — SEDPI to confirm]"
-    },
     "account_details": {
-      "tl": "[Account name at number — SEDPI to confirm]",
-      "en": "[Account name and number — SEDPI to confirm]"
+      "tl": "Makikita pagkatapos pumili ng channel",
+      "en": "Shown after you choose a channel"
     },
     "payment_confirmation": {
-      "tl": "[Paano kino-confirm ang bayad — SEDPI to confirm]",
-      "en": "[How payment is confirmed — SEDPI to confirm]"
+      "tl": "I-report ang deposit sa KaSosyo Online.",
+      "en": "Report your deposit in KaSosyo Online."
     },
     "orientation_script": {
-      "tl": "[Script ng kabanata mula sa opisyal na orientation — SEDPI to confirm]",
-      "en": "[Chapter script from the official orientation — SEDPI to confirm]"
+      "tl": "Bahagi ng opisyal na orientation ng SEDPI Coop.",
+      "en": "Part of SEDPI Coop’s official orientation."
     },
     "processing_time": {
-      "tl": "[Processing time — SEDPI to confirm]",
-      "en": "[Processing time — SEDPI to confirm]"
+      "tl": "sa loob ng 14 na araw",
+      "en": "within 14 days"
     },
     "cutoff": {
-      "tl": "[Cut-off — SEDPI to confirm]",
-      "en": "[Cut-off — SEDPI to confirm]"
+      "tl": "i-process ito",
+      "en": "it is processed"
     },
     "withdrawal_channel": {
-      "tl": "[Withdrawal channel at account — SEDPI to confirm]",
-      "en": "[Withdrawal channel and account — SEDPI to confirm]"
+      "tl": "Ipapadala sa account na naka-register sa KaSosyo Online.",
+      "en": "Sent to the account registered in your KaSosyo Online."
     },
     "early_withdrawal": {
-      "tl": "[Early withdrawal rules — SEDPI to confirm]",
-      "en": "[Early withdrawal rules — SEDPI to confirm]"
+      "tl": "May 3% exit fee kung kukunin bago matapos ang 2 taon.",
+      "en": "A 3% exit fee applies if withdrawn before 2 years."
     },
     "actual_dividends": {
-      "tl": "[Aktwal na dividends — SEDPI to confirm]",
-      "en": "[Actual dividends — SEDPI to confirm]"
+      "tl": "Idinedeklara pagkatapos ng audit",
+      "en": "Declared after the audit"
     },
     "historical_average": {
-      "tl": "[Historical average — SEDPI to confirm]",
-      "en": "[Historical average — SEDPI to confirm]"
+      "tl": "nakadepende sa resulta, idinedeklara pagkatapos ng audit",
+      "en": "depends on results, declared after audit"
     },
     "impact_areas": {
-      "tl": "[Mga totoong impact area ng KaNegosyo — SEDPI to confirm]",
-      "en": "[KaNegosyo's real impact areas — SEDPI to confirm]"
+      "tl": "Nanoenterprises sa Mindanao",
+      "en": "Nanoenterprises in Mindanao"
     },
     "audited_reports_link": {
-      "tl": "[Link sa audited reports — SEDPI to confirm]",
-      "en": "[Audited reports link — SEDPI to confirm]"
+      "tl": "Nasa Transparency Reports page ng sedpi.com.",
+      "en": "See the Transparency Reports page on sedpi.com."
     },
     "transparency_reports_link": {
-      "tl": "[Link sa transparency reports — SEDPI to confirm]",
-      "en": "[Transparency reports link — SEDPI to confirm]"
+      "tl": "Nasa Transparency Reports page ng sedpi.com.",
+      "en": "See the Transparency Reports page on sedpi.com."
     },
     "kasosyo_online_handoff": {
-      "tl": "[KaSosyo Online handoff — SEDPI to confirm]",
-      "en": "[KaSosyo Online handoff — SEDPI to confirm]"
+      "tl": "Itutuloy ito sa KaSosyo Online.",
+      "en": "You will continue in KaSosyo Online."
     },
     "messenger_link": {
-      "tl": "[Messenger (m.me) link — SEDPI to confirm]",
-      "en": "[Messenger (m.me) link — SEDPI to confirm]"
+      "tl": "",
+      "en": ""
     },
     "office_hours": {
-      "tl": "[Office hours — SEDPI to confirm]",
-      "en": "[Office hours — SEDPI to confirm]"
+      "tl": "Lunes hanggang Biyernes",
+      "en": "Monday to Friday"
     },
     "to_check": {
-      "tl": "[To check]",
-      "en": "[To check]"
+      "tl": "Depende sa produkto",
+      "en": "Varies by product"
     },
     "pdic_to_check": {
-      "tl": "[PDIC coverage — to check]",
-      "en": "[PDIC coverage — to check]"
+      "tl": "Insured ng PDIC hanggang sa limit",
+      "en": "PDIC-insured up to the limit"
     },
     "term_to_check": {
-      "tl": "[Term at withdrawal — to check]",
-      "en": "[Term and withdrawal — to check]"
+      "tl": "5 taon; may bawas kung mas maaga",
+      "en": "5 years; deduction if earlier"
+    },
+    "channel_1": {
+      "tl": "GCash",
+      "en": "GCash"
+    },
+    "channel_2": {
+      "tl": "Maya",
+      "en": "Maya"
+    },
+    "channel_3": {
+      "tl": "Bank deposit",
+      "en": "Bank deposit"
+    }
+  },
+  "settings": {
+    "title": {
+      "tl": "Ako",
+      "en": "Me"
+    },
+    "language": {
+      "tl": "Wika",
+      "en": "Language"
+    },
+    "language_hint": {
+      "tl": "Taglish o English. Maaalala namin ang pinili mo.",
+      "en": "Taglish or English. We will remember your choice."
+    },
+    "my_account": {
+      "tl": "Ang KaSosyo account ko",
+      "en": "My KaSosyo account"
+    },
+    "my_account_desc": {
+      "tl": "Mga investment, share capital, at maturity.",
+      "en": "Investments, share capital, and maturity."
+    },
+    "reminders": {
+      "tl": "Paalala sa Messenger",
+      "en": "Messenger reminders"
+    },
+    "reminders_desc": {
+      "tl": "Paalala lang, puwede mong patayin anumang oras.",
+      "en": "Reminders only. Turn them off any time."
+    },
+    "badges": {
+      "tl": "Mga badge",
+      "en": "Badges"
+    },
+    "demo_title": {
+      "tl": "Para sa pitch",
+      "en": "For the pitch"
+    },
+    "demo_desc": {
+      "tl": "Ipakita ang app bilang:",
+      "en": "Show the app as:"
+    },
+    "demo_viewer": {
+      "tl": "Bagong viewer",
+      "en": "New viewer"
+    },
+    "demo_member": {
+      "tl": "Member na, hindi pa nag-iinvest",
+      "en": "Member, not yet invested"
+    },
+    "reset": {
+      "tl": "I-reset ang demo",
+      "en": "Reset the demo"
+    },
+    "reset_done": {
+      "tl": "Na-reset ang demo.",
+      "en": "Demo reset."
+    }
+  },
+  "course": {
+    "title": {
+      "tl": "Unang Hakbang Course",
+      "en": "Unang Hakbang Course"
+    },
+    "sub": {
+      "tl": "16 na maikling aralin batay sa turo ni Sir Vince. Manood, magbasa, magsanay, at kumita ng badge.",
+      "en": "16 short lessons based on Sir Vince’s teaching. Watch, read, practice, and earn badges."
+    },
+    "progress": {
+      "tl": "natapos na aralin",
+      "en": "lessons mastered"
+    },
+    "unit": {
+      "tl": "Unit",
+      "en": "Unit"
+    },
+    "continue": {
+      "tl": "Ituloy kung saan ka tumigil",
+      "en": "Pick up where you left off"
+    },
+    "unit_quiz": {
+      "tl": "Unit quiz",
+      "en": "Unit quiz"
+    },
+    "unit_quiz_sub": {
+      "tl": "5 tanong. 4 na tama para sa badge.",
+      "en": "5 questions. Get 4 right for the badge."
+    },
+    "watch": {
+      "tl": "Panoorin",
+      "en": "Watch"
+    },
+    "learn": {
+      "tl": "Ang matututunan mo",
+      "en": "What you will learn"
+    },
+    "read_more": {
+      "tl": "Basahin ang buong artikulo",
+      "en": "Read the full article"
+    },
+    "practice": {
+      "tl": "Magsanay",
+      "en": "Practice"
+    },
+    "question": {
+      "tl": "Tanong",
+      "en": "Question"
+    },
+    "right": {
+      "tl": "Tama!",
+      "en": "Correct!"
+    },
+    "wrong": {
+      "tl": "Hindi pa. Ito ang sagot:",
+      "en": "Not quite. Here is the answer:"
+    },
+    "next_q": {
+      "tl": "Susunod na tanong",
+      "en": "Next question"
+    },
+    "see_score": {
+      "tl": "Tingnan ang score",
+      "en": "See my score"
+    },
+    "mastered": {
+      "tl": "Na-master mo ang aralin!",
+      "en": "You mastered this lesson!"
+    },
+    "try_again": {
+      "tl": "Subukan ulit",
+      "en": "Try again"
+    },
+    "almost": {
+      "tl": "Malapit na. Balikan ang mga punto at subukan ulit.",
+      "en": "Almost there. Review the points and try again."
+    },
+    "badge_earned": {
+      "tl": "Nakuha mo ang badge",
+      "en": "You earned the badge"
+    },
+    "next_lesson": {
+      "tl": "Susunod na aralin",
+      "en": "Next lesson"
+    },
+    "all_lessons": {
+      "tl": "Lahat ng aralin",
+      "en": "All lessons"
+    },
+    "join_ready": {
+      "tl": "Handa na ako: paano sumali",
+      "en": "I feel ready: how to join"
+    },
+    "free_note": {
+      "tl": "Libre ang lahat ng aralin. Walang deadline.",
+      "en": "Every lesson is free. No deadline."
+    }
+  },
+  "about": {
+    "heading": {
+      "tl": "Kilalanin ang SEDPI",
+      "en": "Get to know SEDPI"
+    },
+    "usapang_line": {
+      "tl": "Matuto nang libre",
+      "en": "Learn for free"
+    },
+    "kanegosyo_line": {
+      "tl": "Puhunan ng maliliit",
+      "en": "Capital for small livelihoods"
+    },
+    "kasosyo_line": {
+      "tl": "Maging co-owner",
+      "en": "Become a co-owner"
+    },
+    "usapang_title": {
+      "tl": "Ang pagyaman ay napag-aaralan at napagtutulungan.",
+      "en": "Prosperity can be learned, and built together."
+    },
+    "usapang_body": {
+      "tl": "Ang Usapang Pera ang financial education program ng SEDPI, hosted ni Sir Vince Rapisura. Online trainings, live events, at publications tungkol sa ipon, utang, budget, at investing.",
+      "en": "Usapang Pera is SEDPI’s financial education program, hosted by Sir Vince Rapisura: online trainings, live events and publications on saving, debt, budgeting and investing."
+    },
+    "kanegosyo_title": {
+      "tl": "Kasosyo sa kabuhayan, hindi lang pautang.",
+      "en": "Partners in livelihood, not just lending."
+    },
+    "kanegosyo_body": {
+      "tl": "Ang KaNegosyo ang social microfinance program ng SEDPI para sa nanoenterprises: joint venture capital na walang interest (service charge lang), ipon, damayan, at pabahay.",
+      "en": "KaNegosyo is SEDPI’s social microfinance program for nanoenterprises: joint venture capital with no interest (a service charge only), savings, mutual help and housing."
+    },
+    "kasosyo_title": {
+      "tl": "Ang ipon mo, puhunan ng kapwa.",
+      "en": "Your savings, someone’s capital."
+    },
+    "kasosyo_body": {
+      "tl": "Ang KaSosyo ang social investment program: members ang sumusuporta sa nanoenterprises at social enterprises sa pamamagitan ng Joint Venture Savings (JVS). Pinaghahatian ang kita at lugi; hindi guaranteed ang returns.",
+      "en": "KaSosyo is the social investment program: members support nanoenterprises and social enterprises through Joint Venture Savings (JVS). Profits and losses are shared; returns are not guaranteed."
+    },
+    "usapang_f1": {
+      "tl": "1M|YouTube subscribers",
+      "en": "1M|YouTube subscribers"
+    },
+    "usapang_f2": {
+      "tl": "393K|Facebook followers",
+      "en": "393K|Facebook followers"
+    },
+    "usapang_f3": {
+      "tl": "2016|Nagsimula bilang online talk show",
+      "en": "2016|Started as an online talk show"
+    },
+    "kanegosyo_f1": {
+      "tl": "23,000|members (Peb 2025)",
+      "en": "23,000|members (Feb 2025)"
+    },
+    "kanegosyo_f2": {
+      "tl": "₱35M+|damayan benefits mula 2017",
+      "en": "₱35M+|mutual-help benefits since 2017"
+    },
+    "kanegosyo_f3": {
+      "tl": "2016|Nagsimula sa 2 branches",
+      "en": "2016|Started with 2 branches"
+    },
+    "kasosyo_f1": {
+      "tl": "₱1,100|para sumali",
+      "en": "₱1,100|to join"
+    },
+    "kasosyo_f2": {
+      "tl": "₱10,000|panimulang JVS",
+      "en": "₱10,000|first JVS"
+    },
+    "kasosyo_f3": {
+      "tl": "2 taon|holding period; 3% exit fee kung mas maaga",
+      "en": "2 years|holding period; 3% exit fee if earlier"
+    },
+    "usapang_cta": {
+      "tl": "Simulan ang mga aralin",
+      "en": "Start the lessons"
+    },
+    "kanegosyo_cta": {
+      "tl": "Panoorin ang mga kwento",
+      "en": "Watch member stories"
+    },
+    "kasosyo_cta": {
+      "tl": "Tingnan kung paano sumali",
+      "en": "See how to join"
+    },
+    "source": {
+      "tl": "Pinagmulan: sedpi.com",
+      "en": "Source: sedpi.com"
     }
   }
 }

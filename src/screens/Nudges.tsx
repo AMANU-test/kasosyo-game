@@ -59,7 +59,7 @@ export default function Nudges() {
         <Bot>{t('nudges.we_received_your_1_100_thank')}</Bot>
         <Replies items={[t('nudges.thanks'), t('nudges.i_have_a_question')]} />
 
-        <Day>[{t('nudges.maturity_date')}]</Day>
+        <Day>{t('nudges.maturity_date')}</Day>
         <Bot>
           {t('nudges.your_money_is_awake_your_jvs')}
           <Link to="/app/maturity" className="mt-2.5 flex items-center gap-2.5 rounded-2xl bg-mangga-soft p-2.5 text-ink">

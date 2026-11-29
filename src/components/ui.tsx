@@ -1,6 +1,6 @@
 import { useEffect, useState, type ButtonHTMLAttributes, type ComponentType, type ReactNode } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { Check, ChevronLeft, MessageCircle, X, Image as ImageIcon, type LucideProps } from 'lucide-react'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { BookOpen, Check, ChevronLeft, House, MessageCircle, Settings, Sprout, User, X, Image as ImageIcon, type LucideProps } from 'lucide-react'
 import { useDemo, useT } from '../state'
 import { photos, type PhotoSlot } from '../data/photos'
 
@@ -32,24 +32,52 @@ export function TopBar({ title, back, right }: { title?: ReactNode; back?: strin
         <Wordmark />
       )}
       <div className="min-w-0 flex-1 line-clamp-2 text-[15px] font-semibold leading-tight">{title}</div>
-      <LangToggle />
-      {right}
+      {right ?? <SettingsLink />}
     </header>
   )
 }
 
-/** Placeholder brand mark in SEDPI's colours (swap for the official logo when available). */
+/** SEDPI logo (from sedpi.com). Links home. */
 export function Wordmark() {
+  const { t } = useT()
   return (
-    <Link to="/" className="flex h-11 items-center gap-2 px-2" aria-label="KaSosyo home">
-      <span className="grid grid-cols-2 gap-[3px]" aria-hidden>
-        <i className="size-[7px] rounded-full bg-coral" />
-        <i className="size-[7px] rounded-full bg-mangga" />
-        <i className="size-[7px] rounded-full bg-teal-brand" />
-        <i className="size-[7px] rounded-full bg-sexy-e" />
-      </span>
-      <span className="font-display text-[17px] font-bold tracking-tight text-teal">KaSosyo</span>
+    <Link to="/hakbang" className="flex h-11 items-center px-2" aria-label={t('ui.sedpi_home')}>
+      <img src={`${import.meta.env.BASE_URL}photos/sedpi-logo.png`} alt="SEDPI" className="h-7 w-auto" />
     </Link>
+  )
+}
+
+/** Gear button to the one settings page (language lives there). */
+export function SettingsLink() {
+  const { t } = useT()
+  return (
+    <Link to="/app/ako" aria-label={t('ui.settings')} className="grid size-11 shrink-0 place-items-center rounded-full text-ink hover:bg-teal-soft">
+      <Settings size={21} />
+    </Link>
+  )
+}
+
+/** Bottom tabs for the main screens. */
+export function TabBar() {
+  const { t } = useT()
+  const tabs = [
+    { to: '/hakbang', label: t('ui.tab_home'), icon: House, end: true },
+    { to: '/aralin', label: t('ui.tab_lessons'), icon: BookOpen, end: false },
+    { to: '/app/kwento', label: t('ui.tab_stories'), icon: Sprout, end: false },
+    { to: '/app/ako', label: t('ui.tab_me'), icon: User, end: false },
+  ]
+  return (
+    <nav className="sticky bottom-0 z-20 mt-auto grid grid-cols-4 border-t border-line bg-paper/95 pb-[max(6px,env(safe-area-inset-bottom))] backdrop-blur" aria-label="Main">
+      {tabs.map(tab => (
+        <NavLink key={tab.to} to={tab.to} end={tab.end}
+          className={({ isActive }) => `flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11.5px] font-semibold ${isActive ? 'text-teal' : 'text-muted'}`}>
+          {({ isActive }) => (<>
+            <span className={`grid h-7 w-12 place-items-center rounded-full ${isActive ? 'bg-teal-tint' : ''}`}><tab.icon size={19} /></span>
+            {tab.label}
+          </>)}
+        </NavLink>
+      ))}
+    </nav>
   )
 }
 
@@ -73,7 +101,7 @@ export function LangToggle({ className = '' }: { className?: string }) {
 }
 
 /** A real photo from SEDPI if public/photos/<file> exists, otherwise a labelled placeholder (`quiet` drops the label when overlays would cover it). */
-export function Photo({ slot, className = '', children, compact, quiet }: { slot: PhotoSlot; className?: string; children?: ReactNode; compact?: boolean; quiet?: boolean }) {
+export function Photo({ slot, className = '', children, compact, quiet, fallback }: { slot: PhotoSlot; className?: string; children?: ReactNode; compact?: boolean; quiet?: boolean; fallback?: ReactNode }) {
   const { tx, t } = useT()
   const p = photos[slot]
   const [ok, setOk] = useState<boolean | null>(null)
@@ -91,12 +119,12 @@ export function Photo({ slot, className = '', children, compact, quiet }: { slot
           className={`absolute inset-0 size-full object-cover ${ok ? '' : 'opacity-0'}`}
         />
       )}
-      {!ok && !quiet && (
+      {!ok && fallback}
+      {!ok && !quiet && !fallback && (
         <div className="absolute inset-0 grid place-items-center bg-[repeating-linear-gradient(135deg,transparent_0_10px,rgba(0,0,0,.025)_10px_20px)] p-2 text-center">
           <span className="flex flex-col items-center gap-1 text-muted">
             <ImageIcon size={compact ? 16 : 20} aria-hidden />
-            {!compact && <span className="text-[11.5px] font-semibold leading-tight">[{t('ui.photo_needed')}]</span>}
-            <span className={`leading-tight ${compact ? 'text-[9.5px]' : 'text-[11px]'}`}>{p.hint}</span>
+            {!compact && <span className="text-[11.5px] leading-tight">{tx(p.alt)}</span>}
           </span>
         </div>
       )}
@@ -156,9 +184,9 @@ export function Placeholder({ label, className = '', icon = true }: { label: str
   )
 }
 
-/** Small "confirm with SEDPI" marker text. */
+/** A detail SEDPI still has to confirm (listed in content/site.json → tbc); shown as ordinary text. */
 export function TBC({ children }: { children: ReactNode }) {
-  return <span className="rounded-md bg-placeholder px-1.5 py-0.5 font-mono text-[11.5px] text-muted">{children}</span>
+  return <span>{children}</span>
 }
 
 export const SEXY = {

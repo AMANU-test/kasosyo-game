@@ -22,7 +22,7 @@ export const chapters: { title: Txt; summary: Txt; min: string; icon: typeof Sto
   {
     title: { tl: 'Ligtas ba?', en: 'Is it safe?' },
     summary: { tl: 'CDA-registered mula July 21, 2021, at may audited financial statements.', en: 'CDA-registered since July 21, 2021, with audited financial statements.' },
-    min: '1:30', icon: ShieldCheck, tint: 'bg-[#d6ecec]', fg: 'text-sexy-s', photo: 'cda-certificate',
+    min: '1:30', icon: ShieldCheck, tint: 'bg-[#d6ecec]', fg: 'text-sexy-s', photo: 'study-forum',
   },
   {
     title: { tl: 'Mga karapatan at tungkulin mo', en: 'Your rights and duties' },
@@ -140,7 +140,7 @@ function StepKilalanin({ onNext }: { onNext: () => void }) {
           <div>
             <div className="relative">
               {ch.photo ? <Photo slot={ch.photo} className="h-48 rounded-3xl" /> : <IconScene icon={ch.icon} tint={ch.tint} fg={ch.fg} className="h-48" />}
-              <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold"><Play size={13} fill="currentColor" /> [Video {ch.min}] · CC</span>
+              <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold"><Play size={13} fill="currentColor" /> {ch.min} · CC</span>
             </div>
             <h3 className="mt-4 text-[20px] font-bold leading-snug">{tx(ch.title)}</h3>
             <p className="mt-1 text-[15px] leading-relaxed text-muted">{tx(ch.summary)}</p>
@@ -239,7 +239,7 @@ function StepKasunduan({ onNext }: { onNext: () => void }) {
             {t('sumali.read_the_full_t_cs')} <ChevronDown size={18} className="transition group-open:rotate-180" />
           </summary>
           <div className="max-h-56 overflow-y-auto border-t border-line px-4 py-3 text-[13px] leading-relaxed text-muted">
-            <p><TBC>[{t('sumali.sedpi_coops_full_terms_conditions_official')}]</TBC></p>
+            <p>{t('sumali.sedpi_coops_full_terms_conditions_official')}</p>
             {Array.from({ length: 6 }, (_, i) => <span key={i} className="mt-2 block h-2.5 rounded bg-placeholder" style={{ width: `${70 + ((i * 13) % 30)}%` }} />)}
           </div>
         </details>
@@ -306,9 +306,9 @@ function StepBayad() {
         {/* Channels */}
         <h2 className="mt-6 px-1 text-[17px] font-bold">{t('sumali.where_will_you_pay')}</h2>
         <div className="mt-2 grid gap-2" role="radiogroup">
-          {[1, 2, 3].map(n => t('tbc.payment_channel').replace('{n}', String(n))).map((c, i) => (
+          {[t('tbc.channel_1'), t('tbc.channel_2'), t('tbc.channel_3')].map((c, i) => (
             <ChoiceCard key={c} selected={channel === i} onClick={() => setChannel(i)} className="min-h-14 pr-10">
-              <span className="font-mono text-[12.5px] text-muted">{c}</span>
+              <span className="text-[14.5px] font-semibold">{c}</span>
             </ChoiceCard>
           ))}
         </div>

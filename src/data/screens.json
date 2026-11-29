@@ -1,9 +1,9 @@
 [
   { "id": "A", "label": "A · Landing", "path": "/", "group": "Phase 1 · Matuto at sumali" },
   { "id": "B", "label": "B · Unang Hakbang hub", "path": "/hakbang", "group": "Phase 1 · Matuto at sumali" },
-  { "id": "C1", "label": "C · Lesson: video", "path": "/hakbang/lesson/scam?card=0", "group": "Phase 1 · Matuto at sumali" },
-  { "id": "C2", "label": "C · Lesson: picture cards", "path": "/hakbang/lesson/scam?card=1", "group": "Phase 1 · Matuto at sumali" },
-  { "id": "C3", "label": "C · Lesson: quiz", "path": "/hakbang/lesson/scam?card=2", "group": "Phase 1 · Matuto at sumali" },
+  { "id": "C1", "label": "C · Course map", "path": "/aralin", "group": "Phase 1 · Matuto at sumali" },
+  { "id": "C2", "label": "C · Lesson", "path": "/aralin/1-2", "group": "Phase 1 · Matuto at sumali" },
+  { "id": "C3", "label": "C · Unit quiz", "path": "/aralin/quiz/1", "group": "Phase 1 · Matuto at sumali" },
   { "id": "D1", "label": "D · Sumali 1: Kilalanin (orientation)", "path": "/sumali?step=1", "group": "Phase 1 · Matuto at sumali" },
   { "id": "D2", "label": "D · Sumali 2: Ikaw", "path": "/sumali?step=2", "group": "Phase 1 · Matuto at sumali" },
   { "id": "D3", "label": "D · Sumali 3: Mga kasunduan", "path": "/sumali?step=3", "group": "Phase 1 · Matuto at sumali" },

@@ -5,7 +5,7 @@
  * Leave the URL empty to show the text outline instead.
  */
 export const HERO_VIDEO_URL = 'https://youtu.be/TP02AggWXGo'
-export const HERO_VIDEO_META = { title: 'SEDPI social enterprise model', length: '5:56', placeholder: true }
+export const HERO_VIDEO_META = { title: 'SEDPI social enterprise model', length: '5:56', placeholder: false }
 
 /** A route as a full URL path, including the deploy base (e.g. /repo-name/ on GitHub Pages). */
 export const appUrl = (route: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + route

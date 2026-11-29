@@ -11,31 +11,41 @@ export type Txt = { tl: string; en: string }
 export type DemoState = {
   lang: Lang
   lessonsDone: string[]
+  unitsPassed: string[]
   goal: { label: string; amount: number }
   streakWeeks: number
-  impactPicks: string[]
   chaptersDone: number[]
   profile: { name: string; email: string; mobile: string; sfi: boolean }
   agreed: boolean
   receipt: string | null
   messengerOptIn: boolean
   jvs: { goal: 'near' | 'medium' | 'far'; termMonths: number; amount: number } | null
+  /** Pitch demo: a brand-new Usapang Pera viewer, or a member who joined but never invested. */
+  journey: 'viewer' | 'member'
 }
 
-export const KEY = 'kasosyo-demo-v1'
+export const KEY = 'kasosyo-demo-v2'
 
 export const initialState: DemoState = {
   lang: 'tl',
-  lessonsDone: ['scam'],
+  lessonsDone: ['1-1'],
+  unitsPassed: [],
   goal: { label: 'Emergency fund', amount: 30000 },
   streakWeeks: 3,
-  impactPicks: [],
   chaptersDone: [0, 1],
   profile: { name: 'Beatriz Cruz', email: 'bea.cruz@example.com', mobile: '+639170000000', sfi: false },
   agreed: false,
   receipt: null,
   messengerOptIn: false,
   jvs: null,
+  journey: 'viewer',
+}
+
+/** Tree of Wisdom stage, 1 (seed) to 4 (tree): grows with lessons, joining and a first JVS. */
+export function treeStage(s: DemoState): 1 | 2 | 3 | 4 {
+  if (s.jvs) return 4
+  if (s.journey === 'member' || (s.receipt && s.agreed)) return 3
+  return s.lessonsDone.length >= 2 ? 2 : 1
 }
 
 function load(): DemoState {

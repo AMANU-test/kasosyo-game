@@ -24,7 +24,7 @@ try {
     const outDir = path.join(root, 'screenshots', folder[lang])
     await mkdir(outDir, { recursive: true })
     // Seed the demo state with the language before any page script runs.
-    const seed = `localStorage.setItem('kasosyo-demo-v1', JSON.stringify({ lang: '${lang}' }))`
+    const seed = `localStorage.setItem('kasosyo-demo-v2', JSON.stringify({ lang: '${lang}' }))`
     for (const s of screens) {
       // Fresh context per screen, so each one starts from the default demo state.
       const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })

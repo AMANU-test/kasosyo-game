@@ -3,7 +3,8 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { DemoProvider } from './state'
 import Landing from './screens/Landing'
 import Hakbang from './screens/Hakbang'
-import Lesson from './screens/Lesson'
+import { Course, LessonPage, UnitQuiz } from './screens/Course'
+import { About } from './screens/About'
 import Sumali, { SumaliDone } from './screens/Sumali'
 import Invest from './screens/Invest'
 import { Ako, AppHome, Kwento, Maturity } from './screens/Dashboard'
@@ -27,7 +28,10 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/hakbang" element={<Hakbang />} />
-          <Route path="/hakbang/lesson/:id" element={<Lesson />} />
+          <Route path="/aralin" element={<Course />} />
+          <Route path="/aralin/:id" element={<LessonPage />} />
+          <Route path="/aralin/quiz/:id" element={<UnitQuiz />} />
+          <Route path="/about/:id" element={<About />} />
           <Route path="/sumali" element={<Sumali />} />
           <Route path="/sumali/done" element={<SumaliDone />} />
           <Route path="/invest" element={<Invest />} />

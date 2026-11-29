@@ -109,7 +109,7 @@ export default function Landing() {
         <h2 className="px-1 text-[22px] font-bold">{t('landing.the_three_questions_everyone_asks')}</h2>
         <div className="mt-3 grid gap-3">
           <article className="overflow-hidden rounded-3xl border border-line bg-card">
-            <Photo slot="cda-certificate" className="h-40" />
+            <Photo slot="study-forum" className="h-40" />
             <div className="p-4">
               <h3 className="flex items-center gap-2 text-[18px] font-bold"><ShieldCheck size={20} className="text-sexy-s" /> {t('landing.is_it_safe')}</h3>
               <p className="mt-1 text-[14.5px] leading-relaxed text-muted">
@@ -176,19 +176,7 @@ export default function Landing() {
       </section>
 
       {/* Peer story */}
-      <section className="px-4 pb-8">
-        <Eyebrow className="px-1">{t('landing.from_a_kasosyo_member')}</Eyebrow>
-        <div className="mt-2 overflow-hidden rounded-3xl bg-teal text-white">
-          <Photo slot="member-story" className="h-52" />
-          <div className="p-5">
-            <Quote size={22} className="text-mangga" aria-hidden />
-            <p className="mt-2 font-display text-[19px] font-semibold leading-snug">
-              [{t('landing.quote_from_a_young_kasosyo_member')}]
-            </p>
-            <p className="mt-3 text-[13.5px] text-white/80">[{t('landing.name_age_job')}]</p>
-          </div>
-        </div>
-      </section>
+
 
       {/* Bakit SEDPI */}
       <section className="mx-4 mb-8 rounded-3xl bg-teal-tint p-4">

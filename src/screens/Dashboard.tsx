@@ -1,39 +1,15 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import {
-  ArrowDownToLine, ArrowRight, Bell, BookOpen, ChevronRight, ExternalLink, FileText, House, MapPin, Plus, Quote, RefreshCw, Sprout, Sun, User,
+  ArrowDownToLine, ArrowRight, Bell, BookOpen, Eye, EyeOff, MessageCircle, ChevronRight, ExternalLink, FileText, House, MapPin, Plus, Quote, RefreshCw, Sprout, Sun, User,
 } from 'lucide-react'
-import { Button, Card, ChoiceCard, Eyebrow, LangToggle, Photo, Screen, StickyBar, TBC, TopBar, Wordmark } from '../components/ui'
-import { lessons } from '../data/lessons'
+import { Button, Card, ChoiceCard, Eyebrow, LangToggle, Photo, Screen, SettingsLink, StickyBar, TBC, TabBar, TopBar, Wordmark, useMessenger } from '../components/ui'
+import { nextLesson as upNext, thumb } from '../data/syllabus'
+import { Badges } from './Hakbang'
+import { Video } from './Course'
 import type { PhotoSlot } from '../data/photos'
-import { peso, useDemo, useT, type Txt } from '../state'
+import { peso, useDemo, useT, type CopyKey, type Txt } from '../state'
 import { addMonths, termLabel } from './Invest'
-import { impactAreas } from './Lesson'
-
-/* ---------- Shared tab bar ---------- */
-
-function TabBar() {
-  const { t } = useT()
-  const tabs = [
-    { to: '/app', label: 'Home', icon: House, end: true },
-    { to: '/app/kwento', label: t('dashboard.stories'), icon: Sprout },
-    { to: '/hakbang', label: t('dashboard.learn'), icon: BookOpen },
-    { to: '/app/ako', label: t('dashboard.me'), icon: User },
-  ]
-  return (
-    <nav className="sticky bottom-0 z-20 mt-auto grid grid-cols-4 border-t border-line bg-paper/95 pb-[max(6px,env(safe-area-inset-bottom))] backdrop-blur" aria-label="Main">
-      {tabs.map(tab => (
-        <NavLink key={tab.to} to={tab.to} end={tab.end}
-          className={({ isActive }) => `flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11.5px] font-semibold ${isActive ? 'text-teal' : 'text-muted'}`}>
-          {({ isActive }) => (<>
-            <span className={`grid h-7 w-12 place-items-center rounded-full ${isActive ? 'bg-teal-tint' : ''}`}><tab.icon size={19} /></span>
-            {tab.label}
-          </>)}
-        </NavLink>
-      ))}
-    </nav>
-  )
-}
 
 function AppHeader() {
   const { t } = useT()
@@ -41,11 +17,11 @@ function AppHeader() {
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-1 border-b border-line/70 bg-paper/95 px-2 backdrop-blur">
       <Wordmark />
       <span className="flex-1" />
-      <LangToggle />
       <button aria-label={t('dashboard.notifications')} className="relative grid size-11 place-items-center rounded-full">
         <Bell size={20} />
         <span className="absolute right-2.5 top-2.5 size-2.5 rounded-full border-2 border-paper bg-sexy-y" />
       </button>
+      <SettingsLink />
     </header>
   )
 }
@@ -56,7 +32,7 @@ export function AppHome() {
   const { state } = useDemo()
   const { t, tx, lang } = useT()
   const jvs = state.jvs ?? { goal: 'near', termMonths: 6, amount: 10000 }
-  const nextLesson = lessons.find(l => !state.lessonsDone.includes(l.id))
+  const nextLesson = upNext(state.lessonsDone)
   const holdings = [
     {
       name: 'JVS · Emergency fund', amount: jvs.amount,
@@ -74,12 +50,43 @@ export function AppHome() {
       status: 'Co-owner', tone: 'bg-placeholder text-muted',
     },
   ]
+  const [hidden, setHidden] = useState(false)
+  const openMessenger = useMessenger()
+  const total = holdings.reduce((sum, h) => sum + h.amount, 0)
+  const tiles = [
+    { label: t('dashboard.quick_invest'), icon: Plus, to: '/invest' },
+    { label: t('dashboard.quick_learn'), icon: BookOpen, to: '/hakbang' },
+    { label: t('dashboard.quick_stories'), icon: Sprout, to: '/app/kwento' },
+  ]
   return (
     <Screen>
       <AppHeader />
       <section className="px-5 pt-5">
         <p className="text-[14px] text-muted">{t('dashboard.good_day')}</p>
         <h1 className="text-[30px] font-extrabold leading-tight">Hi Bea</h1>
+      </section>
+
+      {/* E-wallet style balance card with quick actions */}
+      <section className="mx-4 mt-4 overflow-hidden rounded-3xl bg-teal text-white">
+        <div className="p-5">
+          <div className="flex items-center gap-1.5 text-[13px] font-semibold text-white/80">
+            {t('dashboard.total_in_kasosyo')}
+            <button onClick={() => setHidden(h => !h)} aria-label={t(hidden ? 'dashboard.show_balance' : 'dashboard.hide_balance')} aria-pressed={hidden} className="grid size-11 place-items-center rounded-full -my-3">
+              {hidden ? <EyeOff size={17} /> : <Eye size={17} />}
+            </button>
+          </div>
+          <p className="font-display text-[34px] font-extrabold leading-tight">{hidden ? '₱ ••••••' : peso(total)}</p>
+        </div>
+        <div className="grid grid-cols-4 bg-teal-deep px-2 py-2">
+          {tiles.map(x => (
+            <Link key={x.to} to={x.to} className="flex min-h-16 flex-col items-center justify-center gap-1 text-[12px] font-semibold">
+              <span className="grid size-9 place-items-center rounded-2xl bg-white/15"><x.icon size={18} /></span>{x.label}
+            </Link>
+          ))}
+          <button onClick={openMessenger} className="flex min-h-16 flex-col items-center justify-center gap-1 text-[12px] font-semibold">
+            <span className="grid size-9 place-items-center rounded-2xl bg-white/15"><MessageCircle size={18} /></span>{t('dashboard.quick_help')}
+          </button>
+        </div>
       </section>
 
       <Link to="/app/maturity" className="mx-4 mt-4 flex items-center gap-3 rounded-3xl bg-mangga p-4 text-ink">
@@ -113,9 +120,9 @@ export function AppHome() {
       {nextLesson && (
         <section className="px-4 pt-6">
           <Eyebrow className="px-1">{t('dashboard.next_step')}</Eyebrow>
-          <Link to={`/hakbang/lesson/${nextLesson.id}`} className="mt-2 flex items-center gap-3 rounded-2xl border border-line bg-card p-4">
-            <BookOpen size={20} className="shrink-0 text-teal" />
-            <span className="flex-1 text-[14.5px] font-semibold">{tx(nextLesson.title)} <span className="font-normal text-muted">· {nextLesson.minutes} min</span></span>
+          <Link to={`/aralin/${nextLesson.id}`} className="mt-2 flex items-center gap-3 rounded-2xl border border-line bg-card p-4">
+            <img src={thumb(nextLesson.video)} alt="" className="h-11 w-16 shrink-0 rounded-lg object-cover" />
+            <span className="flex-1 text-[14.5px] font-semibold">{tx(nextLesson.title)}</span>
             <ArrowRight size={18} className="text-teal" />
           </Link>
         </section>
@@ -140,17 +147,16 @@ export function AppHome() {
 
 /* ---------- G. Kwento ---------- */
 
-const stories: { type: Txt; slot: PhotoSlot }[] = [
-  { type: { tl: 'Sari-sari store', en: 'Sari-sari store' }, slot: 'partner-1' },
-  { type: { tl: 'Karinderya', en: 'Eatery' }, slot: 'partner-2' },
-  { type: { tl: 'Tindahan ng gulay', en: 'Vegetable stall' }, slot: 'partner-3' },
-]
+const stories = [
+  { video: '3tuHx6yZlEM', title: 'dashboard.video1' },
+  { video: '-s1o6LdN5IU', title: 'dashboard.video2' },
+  { video: 'mwtleYBpgZs', title: 'dashboard.video3' },
+] as const satisfies readonly { video: string; title: CopyKey }[]
 
 export function Kwento() {
   const { state, toast } = useDemo()
   const { t, tx } = useT()
-  const picks = state.impactPicks.map(p => tx(impactAreas.find(a => a.tl === p) ?? { tl: p, en: p }))
-  return (
+    return (
     <Screen>
       <AppHeader />
       <section className="px-5 pt-5">
@@ -161,36 +167,20 @@ export function Kwento() {
       <section className="mx-4 mt-4 overflow-hidden rounded-3xl bg-teal text-white">
         <Photo slot="branch-opening" className="h-36" />
         <div className="p-5">
-          <Eyebrow className="text-white/70">{t('dashboard.this_quarter_whole_pool')}</Eyebrow>
+          <Eyebrow className="text-white/70">{t('dashboard.kanegosyo_numbers')}</Eyebrow>
           <div className="mt-3 grid grid-cols-2 gap-3">
-            <div><p className="font-display text-[30px] font-extrabold text-mangga">[X]</p><p className="text-[13px] text-white/85">{t('dashboard.partners_supported')}</p></div>
-            <div><p className="font-display text-[30px] font-extrabold text-mangga">[₱X]</p><p className="text-[13px] text-white/85">{t('dashboard.lent_to_partners')}</p></div>
+            <div><p className="font-display text-[30px] font-extrabold text-mangga">{t('dashboard.stat_partners')}</p><p className="text-[13px] text-white/85">{t('dashboard.stat_partners_label')}</p></div>
+            <div><p className="font-display text-[30px] font-extrabold text-mangga">{t('dashboard.stat_lent')}</p><p className="text-[13px] text-white/85">{t('dashboard.stat_lent_label')}</p></div>
           </div>
-          <p className="mt-4 text-[12.5px] leading-snug text-white/75">
-            {t('dashboard.all_members_money_is_pooled_so')}
-          </p>
         </div>
       </section>
 
-      {picks.length > 0 && (
-        <p className="px-5 pt-4 text-[13px] text-muted">{t('dashboard.showing_stories_about_these_first')} <b className="text-ink">{picks.join(', ')}</b></p>
-      )}
-
-      <section className="grid gap-3 px-4 pt-4">
-        {stories.map((s, i) => (
-          <article key={s.slot} className="overflow-hidden rounded-3xl border border-line bg-card">
-            <Photo slot={s.slot} className="h-44" />
-            <div className="p-4">
-              <div className="flex items-center gap-2 text-[12.5px] font-semibold text-muted">
-                <span className="rounded-full bg-teal-tint px-2.5 py-0.5 text-teal">{tx(s.type)}</span>
-                <span className="flex items-center gap-1"><MapPin size={13} /> [{t('dashboard.place')}]</span>
-              </div>
-              <p className="mt-2.5 flex gap-2 font-display text-[17px] font-semibold leading-snug">
-                <Quote size={18} className="mt-0.5 shrink-0 text-sexy-x" aria-hidden />
-                [{t(`Quote ng partner ${i + 1}: ano ang nagbago sa negosyo niya`, `Quote from partner ${i + 1}: what changed in their business`)}]
-              </p>
-              <p className="mt-2 text-[12.5px] text-muted">[{t('dashboard.partner_name')}], KaNegosyo partner</p>
-            </div>
+      <section className="grid gap-4 px-4 pt-5">
+        <h2 className="px-1 text-[19px] font-bold">{t('dashboard.watch_their_stories')}</h2>
+        {stories.map(s => (
+          <article key={s.video}>
+            <Video id={s.video} title={t(s.title)} />
+            <p className="mt-2 px-1 text-[14.5px] font-semibold leading-snug">{t(s.title)}</p>
           </article>
         ))}
       </section>
@@ -318,7 +308,7 @@ export function Maturity() {
             ) : (
               <>
                 <p className="text-[14px] font-semibold">{t(`Saan ipapadala ang ${peso(15000)}?`, `Where should we send ${peso(15000)}?`)}</p>
-                <div className="mt-2 rounded-2xl bg-placeholder p-3 font-mono text-[12px] text-muted">{t('tbc.withdrawal_channel')}</div>
+                <div className="mt-2 rounded-2xl bg-placeholder p-3 text-[13px] text-muted">{t('tbc.withdrawal_channel')}</div>
                 <p className="mt-2 text-[12.5px] text-muted">{t('dashboard.no_questions_no_hassle_its_your')}</p>
               </>
             )}
@@ -334,19 +324,70 @@ export function Maturity() {
 }
 
 export function Ako() {
-  const { state } = useDemo()
-  const { t } = useT()
+  const { state, set, reset, toast } = useDemo()
+  const { t, tx } = useT()
   return (
     <Screen>
       <AppHeader />
       <section className="px-5 pt-5">
-        <h1 className="text-[28px] font-extrabold">{t('dashboard.me')}</h1>
-        <Card className="mt-4">
-          <p className="text-[15px] font-semibold">{state.profile.name}</p>
-          <p className="text-[13.5px] text-muted">{state.profile.email}</p>
-          <p className="text-[13.5px] text-muted">{state.profile.mobile}</p>
+        <h1 className="text-[28px] font-extrabold">{t('settings.title')}</h1>
+        <Card className="mt-4 flex items-center gap-3">
+          <span className="grid size-12 shrink-0 place-items-center rounded-full bg-mangga font-display text-[20px] font-bold">B</span>
+          <div className="min-w-0">
+            <p className="text-[15px] font-semibold">{state.profile.name}</p>
+            <p className="truncate text-[13.5px] text-muted">{state.profile.email}</p>
+          </div>
         </Card>
-        <p className="mt-4 text-[13px] text-muted"><TBC>[Account settings — Phase 2]</TBC></p>
+      </section>
+
+      <section className="px-4 pt-5">
+        <Card>
+          <p className="text-[15px] font-semibold">{t('settings.language')}</p>
+          <p className="mt-0.5 text-[13px] text-muted">{t('settings.language_hint')}</p>
+          <LangToggle className="mt-3 h-11 w-fit [&>button]:px-5 [&>button]:text-[14px]" />
+        </Card>
+      </section>
+
+      <section className="px-4 pt-3">
+        <Card>
+          <p className="text-[15px] font-semibold">{t('settings.badges')}</p>
+          <Badges />
+        </Card>
+      </section>
+
+      <section className="grid gap-3 px-4 pt-3">
+        <Link to="/app" className="flex items-center gap-3 rounded-2xl border border-line bg-card p-4">
+          <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-teal-tint text-teal"><Sprout size={20} /></span>
+          <span className="flex-1">
+            <span className="block text-[15px] font-semibold">{t('settings.my_account')}</span>
+            <span className="block text-[13px] text-muted">{t('settings.my_account_desc')}</span>
+          </span>
+          <ChevronRight size={20} className="text-muted" />
+        </Link>
+        <label className="flex items-center gap-3 rounded-2xl border border-line bg-card p-4">
+          <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-teal-tint text-teal"><MessageCircle size={20} /></span>
+          <span className="flex-1">
+            <span className="block text-[15px] font-semibold">{t('settings.reminders')}</span>
+            <span className="block text-[13px] text-muted">{t('settings.reminders_desc')}</span>
+          </span>
+          <input type="checkbox" className="size-6 accent-teal" checked={state.messengerOptIn} onChange={e => set({ messengerOptIn: e.target.checked })} />
+        </label>
+      </section>
+
+      {/* Pitch controls, kept out of the way at the bottom of settings */}
+      <section className="px-4 pb-8 pt-6">
+        <p className="px-1 text-[12px] font-bold uppercase tracking-wide text-muted">{t('settings.demo_title')}</p>
+        <div className="mt-2 rounded-2xl border border-dashed border-line p-4">
+          <p className="text-[13.5px] text-muted">{t('settings.demo_desc')}</p>
+          <div role="radiogroup" className="mt-2 grid gap-2">
+            {(['viewer', 'member'] as const).map(j => (
+              <ChoiceCard key={j} selected={state.journey === j} onClick={() => set({ journey: j })} className="min-h-12">
+                <span className="text-[14px] font-semibold">{t(j === 'viewer' ? 'settings.demo_viewer' : 'settings.demo_member')}</span>
+              </ChoiceCard>
+            ))}
+          </div>
+          <Button variant="ghost" full className="mt-2" onClick={() => { reset(); toast(t('settings.reset_done')) }}>{t('settings.reset')}</Button>
+        </div>
       </section>
       <TabBar />
     </Screen>

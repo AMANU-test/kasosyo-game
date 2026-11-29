@@ -16,6 +16,10 @@ export const photos = {
   'branch-opening': { file: 'branch-opening.jpg', pos: '50% 55%', hint: 'Opening of the Maco branch', alt: { tl: 'Pagbubukas ng KaNegosyo Maco branch', en: 'Opening of the KaNegosyo Maco branch' } },
   'vince-forum': { file: 'vince-forum.jpg', pos: '30% 50%', hint: 'Sir Vince at a SEDPI forum', alt: { tl: 'Si Sir Vince sa isang SEDPI forum', en: 'Sir Vince speaking at a SEDPI forum' } },
 
+  'vince-ofw': { file: 'vince-ofw.jpg', pos: '55% 40%', hint: 'Sir Vince teaching OFWs', alt: { tl: 'Si Sir Vince na nagtuturo sa mga OFW', en: 'Sir Vince teaching overseas Filipino workers' } },
+  'study-forum': { file: 'panel.jpg', pos: '50% 50%', hint: 'Research forum at Ateneo', alt: { tl: 'Panel sa research forum sa Ateneo', en: 'A panel at a research forum in Ateneo' } },
+  'kanegosyo-staff': { file: 'kanegosyo-staff.jpg', pos: '50% 30%', hint: 'KaNegosyo team members', alt: { tl: 'Tatlong miyembro ng KaNegosyo team', en: 'Three members of the KaNegosyo team' } },
+
   /* Still needed from SEDPI */
   'hero-video': { file: 'hero-video.jpg', pos: '50% 50%', hint: 'Video thumbnail', alt: { tl: 'Thumbnail ng video', en: 'Video thumbnail' } },
   'cda-certificate': { file: 'cda-certificate.jpg', pos: '50% 50%', hint: 'SEDPI Coop CDA certificate of registration', alt: { tl: 'CDA certificate of registration ng SEDPI Coop', en: "SEDPI Coop's CDA certificate of registration" } },
