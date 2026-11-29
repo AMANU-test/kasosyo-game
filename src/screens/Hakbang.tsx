@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import sizes from '../data/islands.json'
 import { Check, ChevronLeft, ChevronRight, Play, X } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Screen, SEXY, SettingsLink, SexyBadge, TopBar } from '../components/ui'
@@ -75,16 +76,9 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
   )
 }
 
-// Island art: Gemini-generated pixel pictures (AI art), cut out by scripts/islands-cut.py and -layers.py.
-// [width, height] of each picture; moving parts are [file, left, top, width, height] in the same pixels.
-const islands = {
-  usapang: { size: [650, 839], parts: [] },
-  kanegosyo: { size: [650, 804], parts: [['kanegosyo-beam', 338, 37, 132, 99, 'swing']] },
-  kasosyo: { size: [651, 741], parts: [['kasosyo-sprout', 240, 0, 112, 56, 'sway']] },
-} as const
-const TALLEST = 839
-// butterflies as [left %, top %, delay s]
-const flutter = { usapang: [[12, 30, 0], [80, 18, 2]], kanegosyo: [], kasosyo: [[10, 20, 1]] } as const
+// Island towns: modelled in scripts/islands.py, rendered with the blender-pixel-assets skill (render-islands.sh).
+// Each programme has 4 growth stages, as 8-frame strips; sizes come from the renderer.
+const TALLEST = Math.max(...Object.values(sizes).map(([, h]) => h))
 
 const places = [
   { id: 'usapang', name: 'Usapang Pera', logo: 'mark-usapang.png' },
@@ -99,19 +93,20 @@ const spots = [
   '-translate-x-[44%] -translate-y-[30%] scale-[.4] brightness-90',
 ]
 
-function Island({ id }: { id: keyof typeof islands }) {
-  const { size: [w, h], parts } = islands[id]
-  const url = (name: string) => `${import.meta.env.BASE_URL}islands/${name}`
+function Island({ name, logo }: { name: keyof typeof sizes; logo: string }) {
+  const [w, h] = sizes[name]
   return (
-    // as wide as fits both ways; the pictures are all about the same width, so the islands match
+    // as wide as fits both ways; every strip is the same width, so islands and flags line up
     <span aria-hidden className="float relative block" style={{ width: `min(100cqw, ${(w / TALLEST) * 100}cqh)`, aspectRatio: `${w} / ${h}` }}>
-      <img src={url(`${id}.webp`)} alt="" draggable={false} className="size-full" />
-      {parts.map(([name, x, y, pw, ph, move]) => (
-        <img key={name} src={url(`${name}.webp`)} alt="" draggable={false} className={`absolute ${move}`} style={{ left: `${(x / w) * 100}%`, top: `${(y / h) * 100}%`, width: `${(pw / w) * 100}%`, height: `${(ph / h) * 100}%` }} />
-      ))}
-      {flutter[id].map(([x, y, delay]) => (
-        <img key={delay} src={url('butterfly.svg')} alt="" className="butterfly absolute w-[6%]" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `-${delay}s` }} />
-      ))}
+      <span className="sprite absolute inset-0" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}islands/${name}.png)` }} />
+      {/* the programme's flag, planted on the left corner of the grass (art pixels: x 46, 226 up from the bottom) */}
+      <span className="absolute aspect-[70/104]" style={{ left: `${(46 / w) * 100}%`, bottom: `${(226 / h) * 100}%`, width: `${(70 / w) * 100}%` }}>
+        <span className="absolute bottom-0 left-0 h-full w-[6%] min-w-[3px] rounded-t-full border border-black bg-[#6b4423]" />
+        <span className="absolute -left-[3%] -top-[3%] size-[13%] rounded-full border border-black bg-[#ffcf02]" />
+        <span className="flag absolute left-[5%] top-[6%] grid aspect-[4/3] w-[95%] place-items-center rounded-[3px] border-2 border-black bg-white p-[7%]">
+          <img src={`${import.meta.env.BASE_URL}photos/${logo}`} alt="" className="max-h-full max-w-full" />
+        </span>
+      </span>
     </span>
   )
 }
@@ -128,6 +123,8 @@ export default function Hakbang() {
   const done = doneCount(state.lessonsDone)
   const lesson = nextLesson(state.lessonsDone)
   const place = places[at]
+  // how far each island has grown: Usapang Pera with lessons, KaNegosyo and KaSosyo with joining and the first JVS
+  const grow = { usapang: done < 2 ? 1 : done < 8 ? 2 : done < lessons.length ? 3 : 4, kanegosyo: stage, kasosyo: stage } as const
   const turn = (d: number) => setAt(x => (x + d + places.length) % places.length)
 
   // One action per island. Progress only where there is something real to count.
@@ -181,7 +178,7 @@ export default function Hakbang() {
               onClick={() => { if (!swiped.current) { if (spot) setAt(i); else nav(action.to) } }}
               className={`absolute inset-x-6 bottom-1 top-[18%] flex origin-center items-end justify-center [container-type:size] transition-transform duration-500 ease-out ${spots[spot]}`}
             >
-              <Island id={p.id} />
+              <Island name={`${p.id}-${grow[p.id]}`} logo={p.logo} />
             </button>
           )
         })}

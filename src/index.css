@@ -88,15 +88,13 @@ h1, h2, h3, .font-display {
 @keyframes drift { 50% { transform: translateX(18px); } }
 .cloud { position: absolute; image-rendering: pixelated; animation: drift 9s ease-in-out infinite; pointer-events: none; }
 
-/* island towns: each floats; the crane load swings, the sprout sways, butterflies wander */
-@keyframes float { 50% { transform: translateY(-2.5%); } }
+/* island towns: 8-frame strips that float gently; flags wave */
+@keyframes sprite { from { background-position-x: 0%; } to { background-position-x: 100%; } }
+.sprite { background-size: 800% 100%; image-rendering: pixelated; animation: sprite 1s steps(8, jump-none) infinite; }
+@keyframes float { 50% { transform: translateY(-2%); } }
 .float { animation: float 4s ease-in-out infinite; }
-@keyframes swing { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
-.swing { transform-origin: 46% 0; animation: swing 2.6s ease-in-out infinite; }
-@keyframes sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
-.sway { transform-origin: 52% 100%; animation: sway 2.2s ease-in-out infinite; }
-@keyframes wander { 25% { transform: translate(60%, -70%) scaleX(.6); } 50% { transform: translate(140%, 10%); } 75% { transform: translate(50%, 60%) scaleX(.6); } }
-.butterfly { animation: wander 4.5s ease-in-out infinite; }
+@keyframes flag { 50% { transform: skewY(-6deg) scaleX(.94); } }
+.flag { transform-origin: 0 50%; animation: flag 1.6s ease-in-out infinite; }
 
 /* badge colour revealed clockwise up to --p */
 @property --p { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
