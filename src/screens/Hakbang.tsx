@@ -75,9 +75,16 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
   )
 }
 
-// Rendered by scripts/islands.py + render-islands.sh: 8-frame strips, 242 px wide, heights differ.
-const islandHeight: Record<string, number> = { 'usapang-1': 192, 'usapang-2': 208, 'usapang-3': 241, 'usapang-4': 272, kanegosyo: 282, kasosyo: 248 }
-const TALLEST = 282
+// Island art: Gemini-generated pixel pictures (AI art), cut out by scripts/islands-cut.py and -layers.py.
+// [width, height] of each picture; moving parts are [file, left, top, width, height] in the same pixels.
+const islands = {
+  usapang: { size: [650, 839], parts: [] },
+  kanegosyo: { size: [650, 804], parts: [['kanegosyo-beam', 338, 37, 132, 99, 'swing']] },
+  kasosyo: { size: [651, 741], parts: [['kasosyo-sprout', 240, 0, 112, 56, 'sway']] },
+} as const
+const TALLEST = 839
+// butterflies as [left %, top %, delay s]
+const flutter = { usapang: [[12, 30, 0], [80, 18, 2]], kanegosyo: [], kasosyo: [[10, 20, 1]] } as const
 
 const places = [
   { id: 'usapang', name: 'Usapang Pera', logo: 'mark-usapang.png' },
@@ -92,14 +99,20 @@ const spots = [
   '-translate-x-[44%] -translate-y-[30%] scale-[.4] brightness-90',
 ]
 
-function Sprite({ name }: { name: string }) {
+function Island({ id }: { id: keyof typeof islands }) {
+  const { size: [w, h], parts } = islands[id]
+  const url = (name: string) => `${import.meta.env.BASE_URL}islands/${name}`
   return (
-    <span
-      aria-hidden
-      className="sprite block"
-      // as wide as fits both ways; every strip is 242 wide, so the islands stay the same size
-      style={{ width: `min(100cqw, ${(242 / TALLEST) * 100}cqh)`, aspectRatio: `242 / ${islandHeight[name]}`, backgroundImage: `url(${import.meta.env.BASE_URL}islands/${name}.png)` }}
-    />
+    // as wide as fits both ways; the pictures are all about the same width, so the islands match
+    <span aria-hidden className="float relative block" style={{ width: `min(100cqw, ${(w / TALLEST) * 100}cqh)`, aspectRatio: `${w} / ${h}` }}>
+      <img src={url(`${id}.webp`)} alt="" draggable={false} className="size-full" />
+      {parts.map(([name, x, y, pw, ph, move]) => (
+        <img key={name} src={url(`${name}.webp`)} alt="" draggable={false} className={`absolute ${move}`} style={{ left: `${(x / w) * 100}%`, top: `${(y / h) * 100}%`, width: `${(pw / w) * 100}%`, height: `${(ph / h) * 100}%` }} />
+      ))}
+      {flutter[id].map(([x, y, delay]) => (
+        <img key={delay} src={url('butterfly.svg')} alt="" className="butterfly absolute w-[6%]" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `-${delay}s` }} />
+      ))}
+    </span>
   )
 }
 
@@ -168,7 +181,7 @@ export default function Hakbang() {
               onClick={() => { if (!swiped.current) { if (spot) setAt(i); else nav(action.to) } }}
               className={`absolute inset-x-6 bottom-1 top-[18%] flex origin-center items-end justify-center [container-type:size] transition-transform duration-500 ease-out ${spots[spot]}`}
             >
-              <Sprite name={p.id === 'usapang' ? `usapang-${stage}` : p.id} />
+              <Island id={p.id} />
             </button>
           )
         })}
