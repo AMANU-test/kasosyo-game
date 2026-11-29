@@ -24,7 +24,7 @@ export type DemoState = {
   journey: 'viewer' | 'member'
 }
 
-export const KEY = 'kasosyo-demo-v2'
+export const KEY = 'kasosyo-game-v1'
 
 export const initialState: DemoState = {
   lang: 'tl',

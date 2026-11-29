@@ -4,12 +4,15 @@
 import { copyFileSync, existsSync } from 'node:fs'
 
 for (const file of ['site.json', 'syllabus.json']) {
-  const src = new URL(`../../content/${file}`, import.meta.url)
+  // The game version has its own wording (content-game/), so changes here never reach the clean site.
+  // The course itself is shared.
+  const folder = file === 'site.json' ? 'content-game' : 'content'
+  const src = new URL(`../../${folder}/${file}`, import.meta.url)
   const dest = new URL(`../src/content/${file}`, import.meta.url)
   if (existsSync(src)) {
     copyFileSync(src, dest)
-    console.log(`content: copied ../content/${file} into src/content/`)
+    console.log(`content: copied ../${folder}/${file} into src/content/`)
   } else {
-    console.log(`content: ../content/${file} not found, using the committed copy`)
+    console.log(`content: ../${folder}/${file} not found, using the committed copy`)
   }
 }

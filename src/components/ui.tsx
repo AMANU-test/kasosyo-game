@@ -79,29 +79,29 @@ export function SettingsLink() {
   )
 }
 
-/** Bottom tabs, on every screen, each with a mark in the SEDPI style. "My investments" stays locked until the person is a member. */
+/** Bottom tabs, on every screen, Home in the middle. KaSosyo stays locked until the person is a member. */
 export function TabBar() {
   const { t } = useT()
   const { state } = useDemo()
   const locked = treeStage(state) < 3
   const tabs = [
-    { to: '/app/ako', label: t('ui.tab_me'), logo: 'mark-me.svg', end: false, on: 'text-[#6d4568]', pill: 'bg-[#8a5882]/15' },
-    { to: '/hakbang', label: t('ui.tab_home'), logo: 'mark-home.svg', end: true, on: 'text-teal', pill: 'bg-[#00aaad]/15' },
-    { to: '/aralin', label: t('ui.tab_lessons'), logo: 'mark-usapang.png', end: false, on: 'text-[#274b7f]', pill: 'bg-[#274b7f]/15' },
-    { to: '/app/kwento', label: t('ui.tab_stories'), logo: 'mark-kanegosyo.png', end: false, on: 'text-[#b51218]', pill: 'bg-[#d4161d]/15' },
-    { to: '/app', label: t('ui.tab_invest'), logo: 'mark-kasosyo.png', end: true, locked, on: 'text-[#2e7d32]', pill: 'bg-[#2e7d32]/15' },
+    { to: '/app/ako', label: t('ui.tab_me'), logo: 'mark-me.svg', end: false },
+    { to: '/aralin', label: t('ui.tab_lessons'), logo: 'mark-usapang.png', end: false },
+    { to: '/hakbang', label: t('ui.tab_home'), logo: 'mark-home.svg', end: true },
+    { to: '/app/kwento', label: t('ui.tab_stories'), logo: 'mark-kanegosyo.png', end: false },
+    { to: '/app', label: t('ui.tab_invest'), logo: 'mark-kasosyo.png', end: true, locked },
   ]
   return (
-    <nav className="sticky bottom-0 z-20 grid h-[63px] grid-cols-5 border-t border-line bg-paper/95 pb-1.5 backdrop-blur" aria-label="Main">
+    <nav className="sticky bottom-0 z-20 mt-auto grid h-[63px] grid-cols-5 bg-[#10263f]" aria-label="Main">
       {tabs.map((tab, i) => (
         <NavLink key={tab.to} to={tab.to} end={tab.end}
-          className={({ isActive }) => `flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold leading-tight ${isActive ? tab.on : 'text-muted'} ${tab.locked ? 'bg-placeholder' : ''}`}>
+          className={({ isActive }) => `flex flex-col items-center justify-end gap-0.5 border-r border-white/10 pb-1.5 text-[10.5px] font-bold leading-tight ${isActive ? 'bg-[#2470a8] text-white' : 'text-white/75'}`}>
           {({ isActive }) => (<>
-            <span className={`transition-transform duration-300 ${isActive ? '-translate-y-1.5 scale-[1.3]' : ''}`}>
-            <span className={`bob relative grid h-8 w-12 place-items-center rounded-full ${isActive ? tab.pill : ''}`} style={{ animationDelay: `${i * 0.25}s` }}>
-              <img src={`${import.meta.env.BASE_URL}photos/${tab.logo}`} alt="" className={`h-[26px] w-auto ${tab.locked ? 'opacity-45 grayscale' : ''}`} />
-              {tab.locked && <Lock size={13} strokeWidth={2.6} className="absolute -bottom-0.5 right-1 rounded-full bg-ink p-0.5 text-white" />}
-            </span>
+            <span className={`transition-transform duration-300 ${isActive ? '-translate-y-2 scale-[1.3]' : ''}`}>
+              <span className="bob relative grid h-8 w-12 place-items-center" style={{ animationDelay: `${i * 0.25}s` }}>
+                <img src={`${import.meta.env.BASE_URL}photos/${tab.logo}`} alt="" className={`h-[30px] w-auto ${tab.locked ? 'opacity-80 grayscale brightness-150' : ''}`} />
+                {tab.locked && <Lock size={13} strokeWidth={2.6} className="absolute -bottom-0.5 right-0 rounded-full bg-ink p-0.5 text-white" />}
+              </span>
             </span>
             {tab.label}
           </>)}

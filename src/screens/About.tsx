@@ -24,20 +24,15 @@ function Mark({ p, big }: { p: (typeof programs)[number]; big?: boolean }) {
 export function ProgramTiles() {
   const { t } = useT()
   return (
-    <section className="px-4 pt-6">
-      <Heading>{t('about.heading')}</Heading>
-      <ul className="mt-3 grid grid-cols-3 gap-2.5">
-        {programs.map(p => (
-          <li key={p.id}>
-            <Link to={`/about/${p.id}`} className={`flex h-full flex-col items-center rounded-2xl p-1.5 pb-3 text-center shadow-md active:scale-95 ${THEME[p.id].solid}`}>
-              <span className="w-full rounded-xl bg-white"><Mark p={p} /></span>
-              <span className="mt-2 text-[14px] font-extrabold leading-tight">{p.name}</span>
-              <span className="mt-1 text-[12px] leading-tight opacity-90">{t(p.line)}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <ul className="grid grid-cols-3 items-center gap-2 px-3" aria-label={t('about.heading')}>
+      {programs.map(p => (
+        <li key={p.id}>
+          <Link to={`/about/${p.id}`} aria-label={p.name} className="flex justify-center active:translate-y-0.5">
+            <img src={`${import.meta.env.BASE_URL}photos/${p.logo}`} alt="" className="sticker h-[72px] w-full object-contain p-1 [@media(max-height:700px)]:h-[52px]" />
+          </Link>
+        </li>
+      ))}
+    </ul>
   )
 }
 

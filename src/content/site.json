@@ -179,12 +179,12 @@
       "en": "Home"
     },
     "tab_lessons": {
-      "tl": "Aralin",
-      "en": "Lessons"
+      "tl": "Usapang Pera",
+      "en": "Usapang Pera"
     },
     "tab_stories": {
-      "tl": "Kwento",
-      "en": "Stories"
+      "tl": "KaNegosyo",
+      "en": "KaNegosyo"
     },
     "tab_me": {
       "tl": "Ako",
@@ -195,8 +195,8 @@
       "en": "SEDPI home"
     },
     "tab_invest": {
-      "tl": "Pondo ko",
-      "en": "Investments"
+      "tl": "KaSosyo",
+      "en": "KaSosyo"
     }
   },
   "compare": {
@@ -2191,5 +2191,9 @@
       "tl": "Member na ako: mag-log in",
       "en": "I am already a member: log in"
     }
+  },
+  "arena": {
+    "goal": {"tl": "Unang ₱10K", "en": "First ₱10K"},
+    "close": {"tl": "Isara", "en": "Close"}
   }
 }

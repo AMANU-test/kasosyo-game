@@ -72,6 +72,19 @@ h1, h2, h3, .font-display {
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 .bob { animation: bob 2.2s ease-in-out infinite; }
 
+/* Home fits one screen: the page is exactly as tall as the phone and the arena absorbs the difference */
+#root:has(.fit) { display: flex; flex-direction: column; height: 100dvh; }
+#root .fit { flex: 1; min-height: 0; }
+#root:has(.fit) > [role="note"] { background: #10263f; }
+.fit > div { min-height: 0; }
+
+/* one button style on Home: black outline and a solid lip; .sticker is the same idea traced round a logo */
+@layer components { .pixel { border-radius: 12px; border: 2.5px solid #000; box-shadow: 0 4px 0 rgb(0 0 0 / .45); } }
+.sticker { filter: drop-shadow(2px 0 0 #000) drop-shadow(-2px 0 0 #000) drop-shadow(0 2px 0 #000) drop-shadow(0 -2px 0 #000) drop-shadow(0 4px 0 rgb(0 0 0 / .4)); }
+
+/* home "arena": blue with a diamond weave */
+.arena-bg { background-color: #2470a8; background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / .06) 0 2px, transparent 2px 30px), repeating-linear-gradient(-45deg, rgb(255 255 255 / .06) 0 2px, transparent 2px 30px); }
+
 /* badge colour revealed clockwise up to --p */
 @property --p { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 .clock { mask-image: conic-gradient(#000 var(--p), transparent 0); transition: --p 1.8s ease-out .2s; }
