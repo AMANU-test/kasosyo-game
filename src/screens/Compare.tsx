@@ -45,7 +45,7 @@ const rows = [
 export default function Compare() {
   const { t, tx } = useT()
   return (
-    <Screen>
+    <Screen bare>
       <div className="px-4 pt-5">
         <h1 className="text-[23px] font-extrabold leading-tight">{t('compare.today_vs_unang_hakbang')}</h1>
         <div className="mt-2 grid grid-cols-2 gap-3 text-[11.5px] font-bold uppercase tracking-wider">

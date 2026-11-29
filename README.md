@@ -60,3 +60,7 @@ Put SEDPI's photos in `public/photos/` using the file names listed in [public/ph
 3. Every push to `main` then builds and publishes the site to `https://<user>.github.io/<repo>/`. That's the link to share or turn into a QR code; the laptop view also shows its own QR.
 
 `vercel.json` is included too, if you'd rather import the repo into Vercel. No other setup is needed there.
+
+## The plant
+
+The four Tree of Wisdom sprites (`public/photos/plant-1..4.png`, pixel art) are modelled by `scripts/plant.py` and rendered with the `blender-pixel-assets` skill using `scripts/sedpi.hex`. The commands are at the top of the script. If a sprite's size changes, update `size` in `src/components/Art.tsx`.

@@ -10,7 +10,7 @@
   { "id": "D4", "label": "D · Sumali 4: Bayad", "path": "/sumali?step=4", "group": "Phase 1 · Matuto at sumali" },
   { "id": "D5", "label": "D · Done", "path": "/sumali/done", "group": "Phase 1 · Matuto at sumali" },
   { "id": "E", "label": "E · Unang JVS", "path": "/invest?goal=near", "group": "Phase 1 · Matuto at sumali" },
-  { "id": "F", "label": "F · Home", "path": "/app", "group": "Phase 2 · Investor dashboard" },
+  { "id": "F", "label": "F · Home", "path": "/app?preview=1", "group": "Phase 2 · Investor dashboard" },
   { "id": "G", "label": "G · Kwento", "path": "/app/kwento", "group": "Phase 2 · Investor dashboard" },
   { "id": "H", "label": "H · Maturity", "path": "/app/maturity", "group": "Phase 2 · Investor dashboard" },
   { "id": "I", "label": "I · Messenger follow-ups", "path": "/nudges", "group": "Messenger at deck" },

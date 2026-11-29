@@ -1,14 +1,13 @@
 import { useState } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
-  ArrowDownToLine, ArrowRight, Bell, BookOpen, Eye, EyeOff, MessageCircle, ChevronRight, ExternalLink, FileText, House, MapPin, Plus, Quote, RefreshCw, Sprout, Sun, User,
+  ArrowDownToLine, Bell, Eye, EyeOff, MessageCircle, ChevronRight, ExternalLink, FileText, House, Lock, MapPin, Plus, Quote, RefreshCw, Sprout, Sun, User,
 } from 'lucide-react'
-import { Button, Card, ChoiceCard, Eyebrow, LangToggle, Photo, Screen, SettingsLink, StickyBar, TBC, TabBar, TopBar, Wordmark, useMessenger } from '../components/ui'
-import { nextLesson as upNext, thumb } from '../data/syllabus'
+import { Button, Card, Heading, LinkButton, ChoiceCard, Eyebrow, LangToggle, Photo, Screen, SettingsLink, StickyBar, TBC, THEME, TopBar, Wordmark, useMessenger } from '../components/ui'
 import { Badges } from './Hakbang'
 import { Video } from './Course'
 import type { PhotoSlot } from '../data/photos'
-import { peso, useDemo, useT, type CopyKey, type Txt } from '../state'
+import { peso, treeStage, useDemo, useT, type CopyKey, type Txt } from '../state'
 import { addMonths, termLabel } from './Invest'
 
 function AppHeader() {
@@ -22,17 +21,47 @@ function AppHeader() {
         <span className="absolute right-2.5 top-2.5 size-2.5 rounded-full border-2 border-paper bg-sexy-y" />
       </button>
       <SettingsLink />
+      <span className="sedpi-stripe absolute inset-x-0 -bottom-px h-1" aria-hidden />
     </header>
   )
 }
 
 /* ---------- F. Home ---------- */
 
+/** What "My investments" shows before the person is a member. */
+function Locked() {
+  const { set } = useDemo()
+  const { t } = useT()
+  return (
+    <Screen>
+      <TopBar />
+      <section className="flex flex-1 flex-col items-center justify-center px-8 py-10 text-center">
+        <span className="stone grid size-24 place-items-center bg-[#2e7d32] text-white"><Lock size={40} /></span>
+        <h1 className="mt-5 text-[24px] font-extrabold leading-tight">{t('locked.title')}</h1>
+        <p className="mt-2 text-[14.5px] leading-snug text-muted">{t('locked.body')}</p>
+        <div className="mt-6 grid w-full gap-2">
+          <LinkButton to="/sumali" full>{t('locked.join')}</LinkButton>
+          <LinkButton to="/aralin" variant="ghost" full>{t('locked.learn')}</LinkButton>
+        </div>
+        <button onClick={() => set({ journey: 'member' })} className="mt-3 min-h-11 text-[13px] font-semibold text-teal underline underline-offset-4">{t('locked.login')}</button>
+      </section>
+    </Screen>
+  )
+}
+
+/** The investments tab. `?preview` shows the full sample dashboard (gallery and deck screenshots). */
 export function AppHome() {
+  const { state } = useDemo()
+  const preview = new URLSearchParams(useLocation().search).has('preview')
+  if (!preview && treeStage(state) < 3) return <Locked />
+  return <Holdings fresh={!preview && !state.jvs} />
+}
+
+/** `fresh`: a member who has not invested yet only holds share capital. */
+function Holdings({ fresh }: { fresh: boolean }) {
   const { state } = useDemo()
   const { t, tx, lang } = useT()
   const jvs = state.jvs ?? { goal: 'near', termMonths: 6, amount: 10000 }
-  const nextLesson = upNext(state.lessonsDone)
   const holdings = [
     {
       name: 'JVS · Emergency fund', amount: jvs.amount,
@@ -42,7 +71,7 @@ export function AppHome() {
     {
       name: 'JVS · House repair', amount: 15000,
       meta: t('dashboard.1_year_ended_oct_15_2026'),
-      status: t('dashboard.matured'), tone: 'bg-mangga text-ink', to: '/app/maturity',
+      status: t('dashboard.matured'), tone: 'bg-[#2e7d32] text-white', to: '/app/maturity',
     },
     {
       name: 'Share capital', amount: 1000,
@@ -52,11 +81,10 @@ export function AppHome() {
   ]
   const [hidden, setHidden] = useState(false)
   const openMessenger = useMessenger()
-  const total = holdings.reduce((sum, h) => sum + h.amount, 0)
+  const shown = fresh ? holdings.slice(-1) : holdings
+  const total = shown.reduce((sum, h) => sum + h.amount, 0)
   const tiles = [
     { label: t('dashboard.quick_invest'), icon: Plus, to: '/invest' },
-    { label: t('dashboard.quick_learn'), icon: BookOpen, to: '/hakbang' },
-    { label: t('dashboard.quick_stories'), icon: Sprout, to: '/app/kwento' },
   ]
   return (
     <Screen>
@@ -67,9 +95,9 @@ export function AppHome() {
       </section>
 
       {/* E-wallet style balance card with quick actions */}
-      <section className="mx-4 mt-4 overflow-hidden rounded-3xl bg-teal text-white">
+      <section className={`mx-4 mt-4 overflow-hidden rounded-3xl shadow-md ${THEME.kasosyo.solid}`}>
         <div className="p-5">
-          <div className="flex items-center gap-1.5 text-[13px] font-semibold text-white/80">
+          <div className="flex items-center gap-1.5 text-[13px] font-semibold">
             {t('dashboard.total_in_kasosyo')}
             <button onClick={() => setHidden(h => !h)} aria-label={t(hidden ? 'dashboard.show_balance' : 'dashboard.hide_balance')} aria-pressed={hidden} className="grid size-11 place-items-center rounded-full -my-3">
               {hidden ? <EyeOff size={17} /> : <Eye size={17} />}
@@ -77,19 +105,29 @@ export function AppHome() {
           </div>
           <p className="font-display text-[34px] font-extrabold leading-tight">{hidden ? '₱ ••••••' : peso(total)}</p>
         </div>
-        <div className="grid grid-cols-4 bg-teal-deep px-2 py-2">
+        <div className="grid grid-cols-2 bg-[#256a29] px-2 py-2">
           {tiles.map(x => (
             <Link key={x.to} to={x.to} className="flex min-h-16 flex-col items-center justify-center gap-1 text-[12px] font-semibold">
-              <span className="grid size-9 place-items-center rounded-2xl bg-white/15"><x.icon size={18} /></span>{x.label}
+              <span className="grid size-9 place-items-center rounded-2xl bg-white text-[#2e7d32]"><x.icon size={18} /></span>{x.label}
             </Link>
           ))}
           <button onClick={openMessenger} className="flex min-h-16 flex-col items-center justify-center gap-1 text-[12px] font-semibold">
-            <span className="grid size-9 place-items-center rounded-2xl bg-white/15"><MessageCircle size={18} /></span>{t('dashboard.quick_help')}
+            <span className="grid size-9 place-items-center rounded-2xl bg-white text-[#2e7d32]"><MessageCircle size={18} /></span>{t('dashboard.quick_help')}
           </button>
         </div>
       </section>
 
-      <Link to="/app/maturity" className="mx-4 mt-4 flex items-center gap-3 rounded-3xl bg-mangga p-4 text-ink">
+      {fresh ? (
+        <Link to="/invest" className="mx-4 mt-4 flex items-center gap-3 rounded-3xl border border-[#2e7d32]/30 bg-[#e3f1e4] p-4 text-ink">
+          <span className="stone grid size-12 shrink-0 place-items-center bg-white/70"><Sprout size={22} /></span>
+          <span className="flex-1">
+            <span className="block font-display text-[17px] font-bold">{t('hakbang.plan_first_jvs')}</span>
+            <span className="block text-[13.5px]">{t('hakbang.plan_first_jvs_desc')}</span>
+          </span>
+          <ChevronRight size={20} />
+        </Link>
+      ) : (
+        <Link to="/app/maturity" className="mx-4 mt-4 flex items-center gap-3 rounded-3xl border border-[#2e7d32]/30 bg-[#e3f1e4] p-4 text-ink">
         <span className="stone grid size-12 shrink-0 place-items-center bg-white/70"><Sun size={22} /></span>
         <span className="flex-1">
           <span className="block font-display text-[17px] font-bold">{t('dashboard.your_money_is_awake')}</span>
@@ -97,11 +135,12 @@ export function AppHome() {
         </span>
         <ChevronRight size={20} />
       </Link>
+      )}
 
       <section className="px-4 pt-6">
-        <h2 className="px-1 text-[19px] font-bold">{t('dashboard.your_investments')}</h2>
+        <Heading tone="kasosyo">{t('dashboard.your_investments')}</Heading>
         <ul className="mt-2 grid gap-2">
-          {holdings.map(h => {
+          {shown.map(h => {
             const body = (
               <div className="flex items-center gap-3 rounded-2xl border border-line bg-card p-4">
                 <div className="min-w-0 flex-1">
@@ -117,30 +156,6 @@ export function AppHome() {
         </ul>
       </section>
 
-      {nextLesson && (
-        <section className="px-4 pt-6">
-          <Eyebrow className="px-1">{t('dashboard.next_step')}</Eyebrow>
-          <Link to={`/aralin/${nextLesson.id}`} className="mt-2 flex items-center gap-3 rounded-2xl border border-line bg-card p-4">
-            <img src={thumb(nextLesson.video)} alt="" className="h-11 w-16 shrink-0 rounded-lg object-cover" />
-            <span className="flex-1 text-[14.5px] font-semibold">{tx(nextLesson.title)}</span>
-            <ArrowRight size={18} className="text-teal" />
-          </Link>
-        </section>
-      )}
-
-      <section className="px-4 pb-8 pt-6">
-        <Link to="/app/kwento" className="block overflow-hidden rounded-3xl bg-teal text-white">
-          <Photo slot="kanegosyo-branch" className="h-36" />
-          <div className="p-4">
-            <Eyebrow className="text-white/70">{t('dashboard.stories')}</Eyebrow>
-            <p className="mt-1 text-[14.5px] font-semibold leading-snug">
-              {t('dashboard.your_pool_supports_partners_like_partner')}
-            </p>
-            <span className="mt-1 inline-flex items-center gap-1 text-[13px] font-semibold text-mangga">{t('dashboard.read')} <ArrowRight size={14} /></span>
-          </div>
-        </Link>
-      </section>
-      <TabBar />
     </Screen>
   )
 }
@@ -159,24 +174,24 @@ export function Kwento() {
     return (
     <Screen>
       <AppHeader />
-      <section className="px-5 pt-5">
-        <h1 className="text-[28px] font-extrabold leading-tight">{t('dashboard.stories')}</h1>
-        <p className="mt-1 text-[14.5px] leading-relaxed text-muted">{t('dashboard.where_kasosyo_members_pooled_savings_go')}</p>
+      <section className={`px-5 pb-5 pt-5 ${THEME.kanegosyo.solid}`}>
+        <h1 className="text-[32px] font-extrabold leading-tight">{t('dashboard.stories')}</h1>
+        <p className="mt-1 text-[14.5px] leading-relaxed text-white/90">{t('dashboard.where_kasosyo_members_pooled_savings_go')}</p>
       </section>
 
-      <section className="mx-4 mt-4 overflow-hidden rounded-3xl bg-teal text-white">
+      <section className={`mx-4 mt-4 overflow-hidden rounded-3xl ${THEME.kanegosyo.solid}`}>
         <Photo slot="branch-opening" className="h-36" />
         <div className="p-5">
           <Eyebrow className="text-white/70">{t('dashboard.kanegosyo_numbers')}</Eyebrow>
           <div className="mt-3 grid grid-cols-2 gap-3">
-            <div><p className="font-display text-[30px] font-extrabold text-mangga">{t('dashboard.stat_partners')}</p><p className="text-[13px] text-white/85">{t('dashboard.stat_partners_label')}</p></div>
-            <div><p className="font-display text-[30px] font-extrabold text-mangga">{t('dashboard.stat_lent')}</p><p className="text-[13px] text-white/85">{t('dashboard.stat_lent_label')}</p></div>
+            <div><p className="font-display text-[30px] font-extrabold text-[#ffcf02]">{t('dashboard.stat_partners')}</p><p className="text-[13px] text-white/85">{t('dashboard.stat_partners_label')}</p></div>
+            <div><p className="font-display text-[30px] font-extrabold text-[#ffcf02]">{t('dashboard.stat_lent')}</p><p className="text-[13px] text-white/85">{t('dashboard.stat_lent_label')}</p></div>
           </div>
         </div>
       </section>
 
       <section className="grid gap-4 px-4 pt-5">
-        <h2 className="px-1 text-[19px] font-bold">{t('dashboard.watch_their_stories')}</h2>
+        <Heading tone="kanegosyo">{t('dashboard.watch_their_stories')}</Heading>
         {stories.map(s => (
           <article key={s.video}>
             <Video id={s.video} title={t(s.title)} />
@@ -195,7 +210,6 @@ export function Kwento() {
           <ExternalLink size={17} className="text-teal" />
         </button>
       </section>
-      <TabBar />
     </Screen>
   )
 }
@@ -356,14 +370,6 @@ export function Ako() {
       </section>
 
       <section className="grid gap-3 px-4 pt-3">
-        <Link to="/app" className="flex items-center gap-3 rounded-2xl border border-line bg-card p-4">
-          <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-teal-tint text-teal"><Sprout size={20} /></span>
-          <span className="flex-1">
-            <span className="block text-[15px] font-semibold">{t('settings.my_account')}</span>
-            <span className="block text-[13px] text-muted">{t('settings.my_account_desc')}</span>
-          </span>
-          <ChevronRight size={20} className="text-muted" />
-        </Link>
         <label className="flex items-center gap-3 rounded-2xl border border-line bg-card p-4">
           <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-teal-tint text-teal"><MessageCircle size={20} /></span>
           <span className="flex-1">
@@ -389,7 +395,6 @@ export function Ako() {
           <Button variant="ghost" full className="mt-2" onClick={() => { reset(); toast(t('settings.reset_done')) }}>{t('settings.reset')}</Button>
         </div>
       </section>
-      <TabBar />
     </Screen>
   )
 }

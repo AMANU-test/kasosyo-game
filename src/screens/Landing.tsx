@@ -218,7 +218,7 @@ export default function Landing() {
         {t('landing.sedpi_coop_cda_reg_no_9520')}
       </footer>
 
-      <div className={`sticky bottom-0 z-20 mt-auto transition-opacity ${heroVisible ? 'pointer-events-none opacity-0' : 'opacity-100'}`} aria-hidden={heroVisible}>
+      <div className={`sticky bottom-(--tabs) z-20 mt-auto transition-opacity ${heroVisible ? 'pointer-events-none opacity-0' : 'opacity-100'}`} aria-hidden={heroVisible}>
         <StickyBar>
           <LinkButton to="/hakbang" full>{t('landing.take_the_first_step')} <ArrowRight size={18} /></LinkButton>
         </StickyBar>

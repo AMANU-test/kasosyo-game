@@ -36,6 +36,10 @@
 }
 
 html { -webkit-text-size-adjust: 100%; }
+/* Height of the bottom tab bar, so sticky buttons sit above it */
+:root { --tabs: 63px; }
+/* SEDPI's six colours as a thin signature line */
+.sedpi-stripe { background: linear-gradient(90deg, #e81e26 0 16.6%, #f36b36 0 33.3%, #ffcf02 0 50%, #b3d334 0 66.6%, #00aaad 0 83.3%, #8a5882 0); }
 body {
   background: #efece5;
   color: var(--color-ink);
@@ -63,6 +67,14 @@ h1, h2, h3, .font-display {
 
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise .35s ease-out both; }
+
+/* bottom-tab icons gently bob */
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.bob { animation: bob 2.2s ease-in-out infinite; }
+
+/* badge colour revealed clockwise up to --p */
+@property --p { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.clock { mask-image: conic-gradient(#000 var(--p), transparent 0); transition: --p 1.8s ease-out .2s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

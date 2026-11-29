@@ -193,6 +193,10 @@
     "sedpi_home": {
       "tl": "SEDPI home",
       "en": "SEDPI home"
+    },
+    "tab_invest": {
+      "tl": "Pondo ko",
+      "en": "Investments"
     }
   },
   "compare": {
@@ -504,62 +508,6 @@
       "tl": "Simulan ang lesson ngayong araw",
       "en": "Start today's lesson"
     },
-    "slide1_badge": {
-      "tl": "Usapang Pera Shorts",
-      "en": "Usapang Pera Shorts"
-    },
-    "slide1_title": {
-      "tl": "Napanood sa Shorts? Dito ang kasunod na aralin.",
-      "en": "Watched it on Shorts? Your next lesson is here."
-    },
-    "slide1_desc": {
-      "tl": "Matuto muna bago maglabas ng pera: paano makaiwas sa scam at magsimula nang maliit.",
-      "en": "Learn before you put in a single peso: how to spot scams and start small."
-    },
-    "slide1_cta": {
-      "tl": "Panoorin at matuto",
-      "en": "Watch and learn"
-    },
-    "slide2_badge": {
-      "tl": "KaSosyo co-op",
-      "en": "KaSosyo co-op"
-    },
-    "slide2_title": {
-      "tl": "Sa KaSosyo, kapwa may-ari ka, hindi lang customer.",
-      "en": "In KaSosyo, you are a co-owner, not just a customer."
-    },
-    "slide2_desc": {
-      "tl": "Alamin kung paano gumagana ang co-op at bakit laging una ang kaligtasan.",
-      "en": "See how the co-op works and why safety always comes first."
-    },
-    "slide2_cta": {
-      "tl": "Basahin ang SEXY guide",
-      "en": "Read the SEXY guide"
-    },
-    "slide3_badge": {
-      "tl": "KaNegosyo partners",
-      "en": "KaNegosyo partners"
-    },
-    "slide3_title": {
-      "tl": "Kilalanin ang mga sari-sari store at karinderyang natutulungan.",
-      "en": "Meet the sari-sari stores and eateries your savings help."
-    },
-    "slide3_desc": {
-      "tl": "Tingnan kung paano nagiging puhunan ng maliliit na negosyo ang pinagsamang ipon.",
-      "en": "See how pooled savings become capital for small Filipino businesses."
-    },
-    "slide3_cta": {
-      "tl": "Basahin ang mga kwento",
-      "en": "Read their stories"
-    },
-    "prev_slide": {
-      "tl": "Nakaraan",
-      "en": "Previous"
-    },
-    "next_slide": {
-      "tl": "Susunod",
-      "en": "Next"
-    },
     "tree_title": {
       "tl": "Ang puno mo",
       "en": "Your tree"
@@ -643,6 +591,31 @@
     "join_when_ready": {
       "tl": "Tingnan kung paano sumali",
       "en": "See how to join"
+    },
+    "hero_eyebrow": {
+      "tl": "SEDPI · Kasama ng mga Pilipino mula 2004",
+      "en": "SEDPI · With Filipinos since 2004"
+    },
+    "hero_title": {
+      "tl": "Ang pagyaman ay napag-aaralan at",
+      "en": "Prosperity can be learned, and built"
+    },
+    "hero_accent": {
+      "tl": "napagtutulungan.",
+      "en": "together."
+    },
+    "sedpi_video": {"tl": "Ano ang SEDPI? (6 min)", "en": "What is SEDPI? (6 min)"},
+    "hero_overview": {
+      "tl": "Social enterprise ang SEDPI: libreng aral sa pera sa Usapang Pera, puhunan para sa maliliit na kabuhayan sa KaNegosyo, at pagiging co-owner sa KaSosyo.",
+      "en": "SEDPI is a social enterprise: free money lessons through Usapang Pera, capital for small livelihoods through KaNegosyo, and co-ownership through KaSosyo."
+    },
+    "hero_join": {
+      "tl": "Sumali na",
+      "en": "Sign up now"
+    },
+    "lessons_short": {
+      "tl": "Libre at maikling aralin, wala pang 10 minuto bawat isa.",
+      "en": "Free short lessons, under 10 minutes each."
     }
   },
   "invest": {
@@ -2065,6 +2038,38 @@
     "free_note": {
       "tl": "Libre ang lahat ng aralin. Walang deadline.",
       "en": "Every lesson is free. No deadline."
+    },
+    "practice_sub": {
+      "tl": "Ikaw naman: sagutin para ma-master ang aralin.",
+      "en": "Your turn: answer to master this lesson."
+    },
+    "sexy_title": {
+      "tl": "Ano ang SEXY?",
+      "en": "What is SEXY?"
+    },
+    "sexy_intro": {
+      "tl": "Ang SEXY ang paraan ni Sir Vince para suriin ang kahit anong paglalagyan ng pera. Apat na tanong, sunod-sunod.",
+      "en": "SEXY is Sir Vince’s way to check anywhere you might put your money. Four questions, in order."
+    },
+    "sexy_s": {
+      "tl": "Ligtas ba? Hindi ba ito scam?",
+      "en": "Is my money safe? Is this a scam?"
+    },
+    "sexy_e": {
+      "tl": "Makukuha ko ba kapag kailangan ko na?",
+      "en": "Can I get it back when I need it?"
+    },
+    "sexy_x": {
+      "tl": "Sino ang natutulungan o napipinsala ng pera ko?",
+      "en": "Who does my money help or harm?"
+    },
+    "sexy_y": {
+      "tl": "Magkano ang posibleng kita? Hindi ito guaranteed.",
+      "en": "What might it earn? This is never guaranteed."
+    },
+    "sexy_order": {
+      "tl": "Huli ang kita. Kung bagsak sa unang tatlo, hindi ito maililigtas ng malaking kita.",
+      "en": "Earnings come last. If it fails the first three, a big yield does not save it."
     }
   },
   "about": {
@@ -2159,6 +2164,32 @@
     "source": {
       "tl": "Pinagmulan: sedpi.com",
       "en": "Source: sedpi.com"
+    },
+    "usapang_name": {
+      "tl": "Usapang Pera",
+      "en": "Usapang Pera"
+    }
+  },
+  "locked": {
+    "title": {
+      "tl": "Maging member at magsimulang mag-invest",
+      "en": "Become a member and start investing"
+    },
+    "body": {
+      "tl": "Dito mo makikita ang mga investment mo kapag member ka na. Walang madalian: libre ang pag-aaral habang nag-iisip ka.",
+      "en": "Your investments will show here once you are a member. No rush: lessons stay free while you decide."
+    },
+    "join": {
+      "tl": "Tingnan kung paano sumali",
+      "en": "See how to join"
+    },
+    "learn": {
+      "tl": "Mag-aral muna",
+      "en": "Keep learning first"
+    },
+    "login": {
+      "tl": "Member na ako: mag-log in",
+      "en": "I am already a member: log in"
     }
   }
 }

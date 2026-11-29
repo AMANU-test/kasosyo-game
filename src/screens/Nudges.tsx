@@ -37,7 +37,7 @@ function Replies({ items }: { items: string[] }) {
 export default function Nudges() {
   const { t } = useT()
   return (
-    <Screen className="bg-[#eef1ec]">
+    <Screen bare className="bg-[#eef1ec]">
       <header className="sticky top-0 z-10 flex h-16 items-center gap-2 border-b border-line bg-paper px-2">
         <Link to="/" aria-label={t('nudges.back')} className="grid size-11 place-items-center"><ChevronLeft size={22} /></Link>
         <span className="stone grid size-10 place-items-center bg-teal font-display font-bold text-white">K</span>

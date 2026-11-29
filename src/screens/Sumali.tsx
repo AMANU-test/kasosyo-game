@@ -55,7 +55,7 @@ export default function Sumali() {
           </button>
         }
       />
-      <div className="border-b border-line/70 px-3 pb-3 pt-4">
+      <div className="border-b-4 border-[#2e7d32] bg-[#e3f1e4] px-3 pb-3 pt-4">
         <Stones compact steps={steps} current={step - 1} done={i => i < step - 1} />
       </div>
 

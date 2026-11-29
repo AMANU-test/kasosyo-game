@@ -1,16 +1,37 @@
 import { useEffect, useState, type ButtonHTMLAttributes, type ComponentType, type ReactNode } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { BookOpen, Check, ChevronLeft, House, MessageCircle, Settings, Sprout, User, X, Image as ImageIcon, type LucideProps } from 'lucide-react'
-import { useDemo, useT } from '../state'
+import { BookOpen, Check, ChevronLeft, Lock, MessageCircle, Settings, Sprout, X, Image as ImageIcon, type LucideProps } from 'lucide-react'
+import { treeStage, useDemo, useT } from '../state'
 import { photos, type PhotoSlot } from '../data/photos'
+
+/* ---------- Programme colours (from each logo) and section headings ---------- */
+
+/** One colour per programme, so people learn which is which: blue, red, green. */
+export const THEME = {
+  usapang: { solid: 'bg-[#274b7f] text-white', heading: 'bg-[#274b7f] text-white' },
+  kanegosyo: { solid: 'bg-[#d4161d] text-white', heading: 'bg-[#d4161d] text-white' },
+  kasosyo: { solid: 'bg-[#2e7d32] text-white', heading: 'bg-[#2e7d32] text-white' },
+  sedpi: { solid: 'bg-teal-deep text-white', heading: 'bg-teal-deep text-white' },
+} as const
+
+/** A solid colour block, so a new section can't be missed. */
+export function Heading({ children, tone = 'sedpi', right }: { children: ReactNode; tone?: keyof typeof THEME; right?: ReactNode }) {
+  return (
+    <div className={`flex min-h-14 items-center justify-between gap-2 rounded-2xl px-4 py-2.5 shadow-sm ${THEME[tone].heading}`}>
+      <h2 className="font-display text-[22px] font-extrabold leading-tight">{children}</h2>
+      {right}
+    </div>
+  )
+}
 
 /* ---------- Layout ---------- */
 
 /** Phone-width column. On desktop it sits centred on a quiet backdrop. */
-export function Screen({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function Screen({ children, className = '', bare }: { children: ReactNode; className?: string; bare?: boolean }) {
   return (
-    <div className={`relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col bg-paper shadow-[0_0_0_1px_rgba(0,0,0,.04)] ${className}`}>
-      {children}
+    <div className={`relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col bg-paper shadow-[0_0_0_1px_rgba(0,0,0,.04)] ${bare ? '[--tabs:0px]' : ''} ${className}`}>
+      <div className="flex flex-1 flex-col">{children}</div>
+      {!bare && <TabBar />}
     </div>
   )
 }
@@ -33,6 +54,7 @@ export function TopBar({ title, back, right }: { title?: ReactNode; back?: strin
       )}
       <div className="min-w-0 flex-1 line-clamp-2 text-[15px] font-semibold leading-tight">{title}</div>
       {right ?? <SettingsLink />}
+      <span className="sedpi-stripe absolute inset-x-0 -bottom-px h-1" aria-hidden />
     </header>
   )
 }
@@ -57,22 +79,30 @@ export function SettingsLink() {
   )
 }
 
-/** Bottom tabs for the main screens. */
+/** Bottom tabs, on every screen, each with a mark in the SEDPI style. "My investments" stays locked until the person is a member. */
 export function TabBar() {
   const { t } = useT()
+  const { state } = useDemo()
+  const locked = treeStage(state) < 3
   const tabs = [
-    { to: '/hakbang', label: t('ui.tab_home'), icon: House, end: true },
-    { to: '/aralin', label: t('ui.tab_lessons'), icon: BookOpen, end: false },
-    { to: '/app/kwento', label: t('ui.tab_stories'), icon: Sprout, end: false },
-    { to: '/app/ako', label: t('ui.tab_me'), icon: User, end: false },
+    { to: '/app/ako', label: t('ui.tab_me'), logo: 'mark-me.svg', end: false, on: 'text-[#6d4568]', pill: 'bg-[#8a5882]/15' },
+    { to: '/hakbang', label: t('ui.tab_home'), logo: 'mark-home.svg', end: true, on: 'text-teal', pill: 'bg-[#00aaad]/15' },
+    { to: '/aralin', label: t('ui.tab_lessons'), logo: 'mark-usapang.png', end: false, on: 'text-[#274b7f]', pill: 'bg-[#274b7f]/15' },
+    { to: '/app/kwento', label: t('ui.tab_stories'), logo: 'mark-kanegosyo.png', end: false, on: 'text-[#b51218]', pill: 'bg-[#d4161d]/15' },
+    { to: '/app', label: t('ui.tab_invest'), logo: 'mark-kasosyo.png', end: true, locked, on: 'text-[#2e7d32]', pill: 'bg-[#2e7d32]/15' },
   ]
   return (
-    <nav className="sticky bottom-0 z-20 mt-auto grid grid-cols-4 border-t border-line bg-paper/95 pb-[max(6px,env(safe-area-inset-bottom))] backdrop-blur" aria-label="Main">
-      {tabs.map(tab => (
+    <nav className="sticky bottom-0 z-20 grid h-[63px] grid-cols-5 border-t border-line bg-paper/95 pb-1.5 backdrop-blur" aria-label="Main">
+      {tabs.map((tab, i) => (
         <NavLink key={tab.to} to={tab.to} end={tab.end}
-          className={({ isActive }) => `flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11.5px] font-semibold ${isActive ? 'text-teal' : 'text-muted'}`}>
+          className={({ isActive }) => `flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold leading-tight ${isActive ? tab.on : 'text-muted'} ${tab.locked ? 'bg-placeholder' : ''}`}>
           {({ isActive }) => (<>
-            <span className={`grid h-7 w-12 place-items-center rounded-full ${isActive ? 'bg-teal-tint' : ''}`}><tab.icon size={19} /></span>
+            <span className={`transition-transform duration-300 ${isActive ? '-translate-y-1.5 scale-[1.3]' : ''}`}>
+            <span className={`bob relative grid h-8 w-12 place-items-center rounded-full ${isActive ? tab.pill : ''}`} style={{ animationDelay: `${i * 0.25}s` }}>
+              <img src={`${import.meta.env.BASE_URL}photos/${tab.logo}`} alt="" className={`h-[26px] w-auto ${tab.locked ? 'opacity-45 grayscale' : ''}`} />
+              {tab.locked && <Lock size={13} strokeWidth={2.6} className="absolute -bottom-0.5 right-1 rounded-full bg-ink p-0.5 text-white" />}
+            </span>
+            </span>
             {tab.label}
           </>)}
         </NavLink>
@@ -156,7 +186,7 @@ export function LinkButton({ to, variant = 'primary', full, className = '', chil
 /** Sticky bottom action bar: thumb reach on phones. */
 export function StickyBar({ children }: { children: ReactNode }) {
   return (
-    <div className="sticky bottom-0 z-20 mt-auto border-t border-line/70 bg-paper/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
+    <div className="sticky bottom-(--tabs) z-20 mt-auto border-t border-line/70 bg-paper/95 px-4 pb-3 pt-3 backdrop-blur">
       {children}
     </div>
   )
@@ -301,7 +331,7 @@ export function ChatFab({ bottom = 92 }: { bottom?: number }) {
       <button
         onClick={() => setOpen(true)}
         className="fixed z-30 flex min-h-12 items-center gap-2 rounded-full bg-ink py-1.5 pl-1.5 pr-3.5 max-[399px]:pr-1.5 text-left text-white shadow-lg"
-        style={{ bottom, right: 'max(12px, calc(50vw - 215px + 12px))' }}
+        style={{ bottom: `calc(${bottom}px + var(--tabs))`, right: 'max(12px, calc(50vw - 215px + 12px))' }}
         aria-label={t('ui.questions_chat_with_zion')}
       >
         <span className="grid size-9 place-items-center rounded-full bg-mangga text-ink"><MessageCircle size={18} /></span>
