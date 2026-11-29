@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { Check, Play, X } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Play, X } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
-import { size } from '../components/Art'
-import { Screen, SEXY, SexyBadge, TopBar } from '../components/ui'
-import { doneCount, nextLesson, units, type Unit } from '../data/syllabus'
-import { ProgramTiles } from './About'
+import { Screen, SEXY, SettingsLink, SexyBadge, TopBar } from '../components/ui'
+import { doneCount, lessons, nextLesson, units, type Unit } from '../data/syllabus'
 import { embed } from './Course'
 import { treeStage, useDemo, useT } from '../state'
 
@@ -27,9 +25,9 @@ export function Badges({ onPick }: { onPick?: (u: Unit) => void }) {
   const Tag = onPick ? 'button' : 'span'
   // Solid square tiles: dark until lessons are done, then the colour fills clockwise.
   const face = (u: Unit, lit = true) =>
-    <span aria-label={SEXY[u.letter].word} className={`grid size-14 place-items-center rounded-xl border-[2.5px] border-black font-display text-[24px] font-extrabold text-white ${lit ? tile[u.letter] : 'bg-[#163a5c] shadow-[0_4px_0_rgb(0_0_0/.45)]'}`}>{u.letter}</span>
+    <span aria-label={SEXY[u.letter].word} className={`grid size-11 place-items-center rounded-xl border-[2.5px] border-black font-display text-[20px] font-extrabold text-white ${lit ? tile[u.letter] : 'bg-[#163a5c] shadow-[0_4px_0_rgb(0_0_0/.45)]'}`}>{u.letter}</span>
   return (
-    <ul ref={list} className={`grid grid-cols-4 gap-2 ${onPick ? 'mt-1.5' : 'mt-3'}`}>
+    <ul ref={list} className={`grid grid-cols-4 gap-2 ${onPick ? '' : 'mt-3'}`}>
       {units.map(u => {
         const done = u.lessons.filter(l => state.lessonsDone.includes(l.id)).length
         return (
@@ -42,7 +40,7 @@ export function Badges({ onPick }: { onPick?: (u: Unit) => void }) {
               </span>
               {state.unitsPassed.includes(u.id) && <Check size={18} strokeWidth={3.5} className="absolute -bottom-1 -right-1 rounded-full bg-[#2e7d32] p-0.5 text-white" />}
             </span>
-            <span className={`text-[11px] font-semibold leading-tight ${onPick ? 'text-white' : 'text-ink'}`}>{tx(u.badge)}</span>
+            <span className={`text-[11px] font-semibold leading-tight ${onPick ? 'text-white [@media(max-height:700px)]:hidden' : 'text-ink'}`}>{tx(u.badge)}</span>
             {!onPick && <span className="text-[11px] text-muted">{done}/{u.lessons.length}</span>}
             </Tag>
           </li>
@@ -77,20 +75,31 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
   )
 }
 
-/** Small floating island in SEDPI colours for the tree to stand on. */
-function Island() {
+// Rendered by scripts/islands.py + render-islands.sh: 8-frame strips, 242 px wide, heights differ.
+const islandHeight: Record<string, number> = { 'usapang-1': 192, 'usapang-2': 208, 'usapang-3': 241, 'usapang-4': 272, kanegosyo: 282, kasosyo: 248 }
+const TALLEST = 282
+
+const places = [
+  { id: 'usapang', name: 'Usapang Pera', logo: 'mark-usapang.png' },
+  { id: 'kanegosyo', name: 'KaNegosyo', logo: 'mark-kanegosyo.png' },
+  { id: 'kasosyo', name: 'KaSosyo', logo: 'mark-kasosyo.png' },
+] as const
+
+// where an island sits: in focus, or further away to the right / left
+const spots = [
+  'z-10 translate-x-0 translate-y-0 scale-100',
+  'translate-x-[44%] -translate-y-[30%] scale-[.4] brightness-90',
+  '-translate-x-[44%] -translate-y-[30%] scale-[.4] brightness-90',
+]
+
+function Sprite({ name }: { name: string }) {
   return (
-    <svg viewBox="0 0 300 190" className="absolute bottom-0 left-0 w-full" aria-hidden shapeRendering="crispEdges">
-      <ellipse cx="150" cy="180" rx="80" ry="8" fill="#000" opacity=".22" />
-      <path d="M10 70 150 140v34l-36-14-22 4-30-28-30-6z" fill="#9a6a45" />
-      <path d="M290 70 150 140v34l34-20 26 2 24-30 34-8z" fill="#7a4f33" />
-      <path d="M10 70 150 140 290 70v12L150 152 10 82z" fill="#6f9a2c" />
-      <path d="M150 0 290 70 150 140 10 70z" fill="#b3d334" />
-      <path d="M150 16 258 70 150 124 42 70z" fill="#c3df52" />
-      {[[62, 70, '#e81e26'], [96, 94, '#ffcf02'], [232, 66, '#8a5882'], [204, 92, '#f36b36'], [110, 40, '#ffffff'], [196, 42, '#00aaad']].map(([x, y, c]) => (
-        <path key={`${x}`} d={`M${x} ${Number(y) - 4}l7 4-7 4-7-4z`} fill={String(c)} />
-      ))}
-    </svg>
+    <span
+      aria-hidden
+      className="sprite block"
+      // as wide as fits both ways; every strip is 242 wide, so the islands stay the same size
+      style={{ width: `min(100cqw, ${(242 / TALLEST) * 100}cqh)`, aspectRatio: `242 / ${islandHeight[name]}`, backgroundImage: `url(${import.meta.env.BASE_URL}islands/${name}.png)` }}
+    />
   )
 }
 
@@ -99,56 +108,95 @@ export default function Hakbang() {
   const { t, tx } = useT()
   const nav = useNavigate()
   const [sheet, setSheet] = useState<Unit | 'sedpi' | null>(null)
-  const [watering, setWatering] = useState(false)
+  const [at, setAt] = useState(0)
+  const startX = useRef<number | null>(null)
+  const swiped = useRef(false)
   const stage = treeStage(state)
   const done = doneCount(state.lessonsDone)
   const lesson = nextLesson(state.lessonsDone)
-  const water = () => { setWatering(true); window.setTimeout(() => nav(`/aralin/${lesson.id}`), 550) }
-  // Progress to the first ₱10K: four tree stages, the first one fills with the first lesson or two.
-  const progress = stage === 1 ? Math.min(done, 2) / 6 : (stage - 1) / 3
+  const place = places[at]
+  const turn = (d: number) => setAt(x => (x + d + places.length) % places.length)
+
+  // One action per island. Progress only where there is something real to count.
+  const action = {
+    usapang: { to: `/aralin/${lesson.id}`, label: t('arena.continue') },
+    kanegosyo: { to: '/about/kanegosyo', label: t('arena.how') },
+    kasosyo: stage >= 3 ? { to: '/invest', label: t('hakbang.plan_first_jvs') } : { to: '/sumali', label: t('hakbang.hero_join') },
+  }[place.id]
+  const bar = {
+    usapang: { value: done / lessons.length, left: t('course.progress'), right: `${done}/${lessons.length}` },
+    kanegosyo: null,
+    // four steps to a first JVS: start, learn, join, invest
+    kasosyo: { value: (stage - 1) / 3, left: t(`hakbang.stage_${stage}`), right: t('arena.goal') },
+  }[place.id]
 
   return (
     <Screen className="fit arena-bg">
-      <TopBar />
+      <TopBar
+        right={
+          <>
+            <button onClick={() => setSheet('sedpi')} className={`${block} mr-1 min-h-10 shrink-0 gap-1 bg-[#ffcf02] px-2.5 text-[12.5px] text-ink`}>
+              <Play size={13} fill="currentColor" /> {t('hakbang.sedpi_video')}
+            </button>
+            <SettingsLink />
+          </>
+        }
+      />
 
-      <div className="flex shrink-0 gap-2.5 px-3 pt-1">
-        <button onClick={() => setSheet('sedpi')} className={`${block} min-h-12 flex-1 gap-1.5 bg-[#ffcf02] px-3 text-[14px] text-ink`}>
-          <Play size={16} fill="currentColor" /> {t('hakbang.sedpi_video')}
-        </button>
-        <Link to="/sumali" className={`${block} min-h-12 bg-white px-4 text-[14px] text-ink`}>{t('hakbang.hero_join')}</Link>
-      </div>
-
-      {/* The arena: your tree on its island. Tap it to open the next lesson. */}
-      <section className="flex min-h-0 flex-1 flex-col pb-1">
-        <button onClick={water} className="relative min-h-0 flex-1" aria-label={t('hakbang.water_learn')}>
-          <span className="absolute bottom-1 left-1/2 top-1 aspect-[290/322] -translate-x-1/2">
-            <Island />
-            <img
-              src={`${import.meta.env.BASE_URL}photos/plant-${stage}.png`}
-              alt={`${t('hakbang.tree_title')}: ${t(`hakbang.stage_${stage}`)}`}
-              style={{ width: `${(size[stage][0] * 2 / 290) * 100}%`, bottom: `${(84 / 322) * 100}%` }}
-              className={`absolute left-1/2 max-w-none -translate-x-1/2 origin-bottom transition-transform duration-500 [image-rendering:pixelated] ${watering ? 'scale-110' : ''}`}
-            />
-          </span>
-        </button>
-        <div className="px-6 text-white">
-          <div className="flex justify-between text-[12px] font-bold">
-            <span>{t(`hakbang.stage_${stage}`)}</span>
-            <span className="text-[#ffcf02]">{t('arena.goal')}</span>
-          </div>
-          <div className="relative mt-1 h-3 border-2 border-black bg-black/40" role="progressbar" aria-label={t('arena.goal')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
-            <div className="h-full bg-[#ffcf02]" style={{ width: `${progress * 100}%` }} />
-            {[1, 2].map(n => <span key={n} className="absolute top-0 h-full w-0.5 bg-white/45" style={{ left: `${(n / 3) * 100}%` }} />)}
-          </div>
-        </div>
+      {/* Three island towns: swipe, use the arrows, or tap one in the distance */}
+      <section
+        aria-roledescription="carousel"
+        className="relative min-h-0 flex-1 touch-pan-y select-none overflow-hidden"
+        onPointerDown={e => { startX.current = e.clientX; swiped.current = false }}
+        onPointerUp={e => {
+          const dx = startX.current === null ? 0 : e.clientX - startX.current
+          if (Math.abs(dx) > 40) { swiped.current = true; turn(dx < 0 ? 1 : -1) }
+          startX.current = null
+        }}
+        onPointerCancel={() => { startX.current = null }}
+      >
+        {places.map((p, i) => {
+          const spot = (i - at + places.length) % places.length
+          return (
+            <button
+              key={p.id}
+              aria-label={p.name}
+              onClick={() => { if (!swiped.current) { if (spot) setAt(i); else nav(action.to) } }}
+              className={`absolute inset-x-6 bottom-1 top-[18%] flex origin-center items-end justify-center [container-type:size] transition-transform duration-500 ease-out ${spots[spot]}`}
+            >
+              <Sprite name={p.id === 'usapang' ? `usapang-${stage}` : p.id} />
+            </button>
+          )
+        })}
+        {[-1, 1].map(d => (
+          <button key={d} onClick={() => turn(d)} aria-label={t(d < 0 ? 'arena.prev' : 'arena.more')} className={`${block} absolute top-1/2 z-20 size-10 bg-white text-ink ${d < 0 ? 'left-2' : 'right-2'}`}>
+            {d < 0 ? <ChevronLeft size={22} /> : <ChevronRight size={22} />}
+          </button>
+        ))}
       </section>
 
-      <div className="shrink-0 pb-3 pt-2">
-        <ProgramTiles />
-        {/* Same badges as on Usapang Pera; tap one for its lessons. All are free. */}
-        <div className="px-3 pt-2 [text-shadow:0_1px_2px_rgb(0_0_0/.6)]" aria-label={t('hakbang.badges_title')}>
-          <Badges onPick={setSheet} />
-        </div>
+      {/* Same height on every island, so the island never jumps */}
+      <div className="flex h-[222px] shrink-0 flex-col items-center justify-end gap-2 px-4 pb-4 [@media(max-height:700px)]:h-[196px] [@media(max-height:700px)]:gap-1.5">
+        <h1 className={`${block} gap-2 bg-[#fdf3dc] px-5 py-1 text-[19px] text-ink`} aria-live="polite">
+          <img src={`${import.meta.env.BASE_URL}photos/${place.logo}`} alt="" className="h-6 w-auto" /> {place.name}
+        </h1>
+        {bar ? (
+          <div className="w-full text-white">
+            <div className="flex justify-between text-[12px] font-bold"><span>{bar.left}</span><span className="text-[#ffcf02]">{bar.right}</span></div>
+            <div className="mt-0.5 h-3 border-2 border-black bg-black/40" role="progressbar" aria-label={bar.left} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(bar.value * 100)}>
+              <div className="h-full bg-[#7ed321]" style={{ width: `${bar.value * 100}%` }} />
+            </div>
+          </div>
+        ) : (
+          <p className="text-center text-[13px] font-bold text-white">{t('about.kanegosyo_line')}</p>
+        )}
+        {place.id === 'usapang' && (
+          // the same SEXY badges as on the lessons screen; tap one for its lessons
+          <div className="w-full [text-shadow:0_1px_2px_rgb(0_0_0/.6)]" aria-label={t('hakbang.badges_title')}>
+            <Badges onPick={setSheet} />
+          </div>
+        )}
+        <Link to={action.to} className={`${block} min-h-12 w-full max-w-[300px] bg-[#ffb31a] text-[17px] text-[#14294a]`}>{action.label}</Link>
       </div>
 
       {sheet === 'sedpi' && (

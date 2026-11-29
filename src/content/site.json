@@ -2194,6 +2194,10 @@
   },
   "arena": {
     "goal": {"tl": "Unang ₱10K", "en": "First ₱10K"},
+    "continue": {"tl": "Ituloy ang aral", "en": "Continue learning"},
+    "how": {"tl": "Paano ito gumagana", "en": "See how it works"},
+    "prev": {"tl": "Naunang isla", "en": "Previous island"},
+    "more": {"tl": "Susunod na isla", "en": "Next island"},
     "close": {"tl": "Isara", "en": "Close"}
   }
 }

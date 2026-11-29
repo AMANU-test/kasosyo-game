@@ -1,5 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { Heading, Photo, Screen, THEME, TopBar } from '../components/ui'
+import { Photo, Screen, THEME, TopBar } from '../components/ui'
 import type { PhotoSlot } from '../data/photos'
 import { useT, type CopyKey } from '../state'
 import { Video } from './Course'
@@ -17,22 +17,6 @@ function Mark({ p, big }: { p: (typeof programs)[number]; big?: boolean }) {
     <span className={`flex w-full items-center justify-center ${big ? 'h-[170px]' : 'h-[86px]'}`}>
       <img src={`${import.meta.env.BASE_URL}photos/${p.logo}`} alt="" className={`h-auto max-w-full ${size}`} />
     </span>
-  )
-}
-
-/** Three logo buttons: Usapang Pera, KaNegosyo, KaSosyo. */
-export function ProgramTiles() {
-  const { t } = useT()
-  return (
-    <ul className="grid grid-cols-3 items-center gap-2 px-3" aria-label={t('about.heading')}>
-      {programs.map(p => (
-        <li key={p.id}>
-          <Link to={`/about/${p.id}`} aria-label={p.name} className="flex justify-center active:translate-y-0.5">
-            <img src={`${import.meta.env.BASE_URL}photos/${p.logo}`} alt="" className="sticker h-[72px] w-full object-contain p-1 [@media(max-height:700px)]:h-[52px]" />
-          </Link>
-        </li>
-      ))}
-    </ul>
   )
 }
 
