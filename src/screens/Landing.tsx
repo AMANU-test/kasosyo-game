@@ -54,7 +54,7 @@ export default function Landing() {
 
   return (
     <Screen>
-      <TopBar right={<Link to="/app" className="flex h-11 items-center px-2 text-[13.5px] font-semibold text-teal">Log in</Link>} />
+      <TopBar right={<Link to="/app" className="flex h-11 items-center px-2 text-[13.5px] font-semibold text-white">Log in</Link>} />
 
       {/* Hero: thesis + the "watch this first" video */}
       <section className="px-5 pb-6 pt-6">
@@ -108,7 +108,7 @@ export default function Landing() {
       <section className="px-4 pb-8 pt-7">
         <h2 className="px-1 text-[22px] font-bold">{t('landing.the_three_questions_everyone_asks')}</h2>
         <div className="mt-3 grid gap-3">
-          <article className="overflow-hidden rounded-3xl border border-line bg-card">
+          <article className="overflow-hidden pixel bg-card">
             <Photo slot="study-forum" className="h-40" />
             <div className="p-4">
               <h3 className="flex items-center gap-2 text-[18px] font-bold"><ShieldCheck size={20} className="text-sexy-s" /> {t('landing.is_it_safe')}</h3>
@@ -121,7 +121,7 @@ export default function Landing() {
             </div>
           </article>
 
-          <article className="overflow-hidden rounded-3xl border border-line bg-card">
+          <article className="overflow-hidden pixel bg-card">
             <div className="grid h-40 place-items-center bg-[#e6def2] px-6">
               <div className="w-full">
                 <div className="flex h-14 overflow-hidden rounded-2xl shadow-sm" aria-hidden>
@@ -139,7 +139,7 @@ export default function Landing() {
             </div>
           </article>
 
-          <article className="overflow-hidden rounded-3xl border border-line bg-card">
+          <article className="overflow-hidden pixel bg-card">
             <Photo slot="kanegosyo-branch" className="h-40">
               <span className="absolute bottom-2 left-2 rounded-full bg-ink/70 px-2.5 py-1 text-[11.5px] font-semibold text-white">{t('landing.kanegosyo_branch_in_maco_davao')}</span>
             </Photo>
@@ -157,7 +157,7 @@ export default function Landing() {
       <section className="px-4 pb-8">
         <h2 className="px-1 text-[22px] font-bold">{t('landing.how_it_works')}</h2>
         <p className="mt-1 px-1 text-[14.5px] text-muted">{t('landing.one_cycle_of_money_at_a')}</p>
-        <div className="mt-3 rounded-3xl border border-line bg-card px-2 pb-2 pt-4">
+        <div className="mt-3 pixel bg-card px-2 pb-2 pt-4">
           <MoneyFlow />
         </div>
       </section>

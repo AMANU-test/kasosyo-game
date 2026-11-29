@@ -50,7 +50,7 @@ export default function Sumali() {
         back={step === 1 ? '/hakbang' : `/sumali?step=${step - 1}`}
         title={t('sumali.join_kasosyo')}
         right={
-          <button onClick={() => toast(t('sumali.your_progress_is_saved_continue_any'))} aria-label={t('sumali.save_and_continue_later')} className="flex h-11 items-center gap-1 rounded-full px-2 text-[13px] font-semibold text-teal">
+          <button onClick={() => toast(t('sumali.your_progress_is_saved_continue_any'))} aria-label={t('sumali.save_and_continue_later')} className="flex h-11 items-center gap-1 rounded-full px-2 text-[13px] font-semibold text-white">
             <Save size={16} /> {t('sumali.save')}
           </button>
         }
@@ -108,7 +108,7 @@ function StepKilalanin({ onNext }: { onNext: () => void }) {
             const isDone = done.includes(i)
             return (
               <li key={c.title.en}>
-                <button onClick={() => setOpen(i)} className="flex w-full items-center gap-3 rounded-2xl border border-line bg-card p-2.5 text-left">
+                <button onClick={() => setOpen(i)} className="flex w-full items-center gap-3 pixel bg-card p-2.5 text-left">
                   {c.photo
                     ? <Photo slot={c.photo} compact className="size-16 shrink-0 rounded-2xl" />
                     : <IconScene icon={c.icon} tint={c.tint} fg={c.fg} className="size-16 shrink-0 rounded-2xl [&>svg]:size-7" />}
@@ -227,14 +227,14 @@ function StepKasunduan({ onNext }: { onNext: () => void }) {
       <div className="px-4 pb-28 pt-4">
         <ol className="grid gap-2">
           {terms.map((term, i) => (
-            <li key={term.en} className="flex gap-3 rounded-2xl border border-line bg-card p-3.5">
+            <li key={term.en} className="flex gap-3 pixel bg-card p-3.5">
               <span className="stone grid size-7 shrink-0 place-items-center bg-teal-tint font-display text-[13px] font-bold text-teal">{i + 1}</span>
               <p className="text-[14.5px] leading-snug">{tx(term)}</p>
             </li>
           ))}
         </ol>
 
-        <details className="group mt-3 rounded-2xl border border-line bg-card">
+        <details className="group mt-3 pixel bg-card">
           <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-4 text-[14.5px] font-semibold text-teal">
             {t('sumali.read_the_full_t_cs')} <ChevronDown size={18} className="transition group-open:rotate-180" />
           </summary>
@@ -282,7 +282,7 @@ function StepBayad() {
       <StepHead n={4} title={t('sumali.pay_the_1_100')}>{t('sumali.one_payment_two_parts')}</StepHead>
       <div className="px-4 pb-32 pt-4">
         {/* Breakdown */}
-        <div className="rounded-3xl border border-line bg-card p-4">
+        <div className="pixel bg-card p-4">
           <div className="flex h-14 overflow-hidden rounded-2xl" aria-hidden>
             <div className="grid w-[22%] place-items-center bg-mangga font-display text-[15px] font-bold text-ink">₱100</div>
             <div className="grid flex-1 place-items-center bg-teal font-display text-[15px] font-bold text-white">₱1,000</div>
@@ -381,7 +381,7 @@ export function SumaliDone() {
           ))}
         </ol>
 
-        <label className="mt-7 flex min-h-16 cursor-pointer items-center gap-3 rounded-2xl border border-line bg-card p-4">
+        <label className="mt-7 flex min-h-16 cursor-pointer items-center gap-3 pixel bg-card p-4">
           <Bell size={20} className="shrink-0 text-teal" />
           <span className="flex-1 text-[14.5px] font-semibold leading-snug">{t('sumali.remind_me_on_messenger')}<span className="block text-[12.5px] font-normal text-muted">{t('sumali.so_you_dont_miss_the_email')}</span></span>
           <input type="checkbox" role="switch" checked={state.messengerOptIn} onChange={e => set({ messengerOptIn: e.target.checked })} className="peer sr-only" />

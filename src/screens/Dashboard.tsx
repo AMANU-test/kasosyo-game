@@ -13,15 +13,14 @@ import { addMonths, termLabel } from './Invest'
 function AppHeader() {
   const { t } = useT()
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-1 border-b border-line/70 bg-paper/95 px-2 backdrop-blur">
+    <header className="arena-bg sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-1 px-2 text-white">
       <Wordmark />
       <span className="flex-1" />
       <button aria-label={t('dashboard.notifications')} className="relative grid size-11 place-items-center rounded-full">
         <Bell size={20} />
-        <span className="absolute right-2.5 top-2.5 size-2.5 rounded-full border-2 border-paper bg-sexy-y" />
+        <span className="absolute right-2.5 top-2.5 size-2.5 rounded-full border-2 border-[#2470a8] bg-[#ffcf02]" />
       </button>
       <SettingsLink />
-      <span className="sedpi-stripe absolute inset-x-0 -bottom-px h-1" aria-hidden />
     </header>
   )
 }
@@ -142,7 +141,7 @@ function Holdings({ fresh }: { fresh: boolean }) {
         <ul className="mt-2 grid gap-2">
           {shown.map(h => {
             const body = (
-              <div className="flex items-center gap-3 rounded-2xl border border-line bg-card p-4">
+              <div className="flex items-center gap-3 pixel bg-card p-4">
                 <div className="min-w-0 flex-1">
                   <p className="text-[13px] font-semibold text-muted">{h.name}</p>
                   <p className="font-display text-[22px] font-bold">{peso(h.amount)}</p>
@@ -201,7 +200,7 @@ export function Kwento() {
       </section>
 
       <section className="px-4 pb-8 pt-4">
-        <button onClick={() => toast(t('dashboard.opens_the_audited_financial_statements') + ' ' + t('tbc.audited_reports_link'))} className="flex w-full items-center gap-3 rounded-2xl border border-line bg-card p-4 text-left">
+        <button onClick={() => toast(t('dashboard.opens_the_audited_financial_statements') + ' ' + t('tbc.audited_reports_link'))} className="flex w-full items-center gap-3 pixel bg-card p-4 text-left">
           <FileText size={20} className="shrink-0 text-teal" />
           <span className="flex-1">
             <span className="block text-[14.5px] font-semibold">Audited financial statements</span>
@@ -299,7 +298,7 @@ export function Maturity() {
         </div>
 
         {choice && (
-          <div key={choice} className="rise mt-4 rounded-3xl border border-line bg-card p-4">
+          <div key={choice} className="rise mt-4 pixel bg-card p-4">
             {choice !== 'withdraw' ? (
               <>
                 {choice === 'dagdagan' && (
@@ -370,7 +369,7 @@ export function Ako() {
       </section>
 
       <section className="grid gap-3 px-4 pt-3">
-        <label className="flex items-center gap-3 rounded-2xl border border-line bg-card p-4">
+        <label className="flex items-center gap-3 pixel bg-card p-4">
           <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-teal-tint text-teal"><MessageCircle size={20} /></span>
           <span className="flex-1">
             <span className="block text-[15px] font-semibold">{t('settings.reminders')}</span>

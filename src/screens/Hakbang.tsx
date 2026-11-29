@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { Check, Play, Settings, X } from 'lucide-react'
+import { Check, Play, X } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { size } from '../components/Art'
-import { Screen, SEXY, SexyBadge } from '../components/ui'
+import { Screen, SEXY, SexyBadge, TopBar } from '../components/ui'
 import { doneCount, nextLesson, units, type Unit } from '../data/syllabus'
 import { ProgramTiles } from './About'
 import { embed } from './Course'
@@ -25,10 +25,9 @@ export function Badges({ onPick }: { onPick?: (u: Unit) => void }) {
     return () => io.disconnect()
   }, [])
   const Tag = onPick ? 'button' : 'span'
-  // On Home the badges are solid square tiles: dark until lessons are done, colour fills clockwise.
-  const face = (u: Unit, lit = true) => onPick
-    ? <span aria-label={SEXY[u.letter].word} className={`grid size-14 place-items-center rounded-xl border-[2.5px] border-black font-display text-[24px] font-extrabold text-white ${lit ? tile[u.letter] : 'bg-[#163a5c] shadow-[0_4px_0_rgb(0_0_0/.45)]'}`}>{u.letter}</span>
-    : <SexyBadge letter={u.letter} size="lg" />
+  // Solid square tiles: dark until lessons are done, then the colour fills clockwise.
+  const face = (u: Unit, lit = true) =>
+    <span aria-label={SEXY[u.letter].word} className={`grid size-14 place-items-center rounded-xl border-[2.5px] border-black font-display text-[24px] font-extrabold text-white ${lit ? tile[u.letter] : 'bg-[#163a5c] shadow-[0_4px_0_rgb(0_0_0/.45)]'}`}>{u.letter}</span>
   return (
     <ul ref={list} className={`grid grid-cols-4 gap-2 ${onPick ? 'mt-1.5' : 'mt-3'}`}>
       {units.map(u => {
@@ -37,13 +36,13 @@ export function Badges({ onPick }: { onPick?: (u: Unit) => void }) {
           <li key={u.id}>
             <Tag onClick={onPick && (() => onPick(u))} className="flex w-full flex-col items-center gap-1 text-center">
             <span className="relative">
-              <span className={`block ${onPick ? '' : 'opacity-30 grayscale'}`}>{face(u, !onPick)}</span>
+              <span className="block">{face(u, false)}</span>
               <span aria-hidden className="clock absolute inset-0" style={{ '--p': `${seen ? (done / u.lessons.length) * 360 : 0}deg` } as CSSProperties}>
                 {face(u)}
               </span>
               {state.unitsPassed.includes(u.id) && <Check size={18} strokeWidth={3.5} className="absolute -bottom-1 -right-1 rounded-full bg-[#2e7d32] p-0.5 text-white" />}
             </span>
-            <span className={`text-[11px] font-semibold leading-tight ${onPick ? 'text-white' : done ? '' : 'text-muted'}`}>{tx(u.badge)}</span>
+            <span className={`text-[11px] font-semibold leading-tight ${onPick ? 'text-white' : 'text-ink'}`}>{tx(u.badge)}</span>
             {!onPick && <span className="text-[11px] text-muted">{done}/{u.lessons.length}</span>}
             </Tag>
           </li>
@@ -110,10 +109,7 @@ export default function Hakbang() {
 
   return (
     <Screen className="fit arena-bg">
-      <header className="flex h-12 shrink-0 items-center justify-between px-3">
-        <img src={`${import.meta.env.BASE_URL}photos/sedpi-logo.png`} alt="SEDPI" className="h-7 w-auto brightness-0 invert" />
-        <Link to="/app/ako" aria-label={t('ui.settings')} className="grid size-11 place-items-center text-white"><Settings size={22} /></Link>
-      </header>
+      <TopBar />
 
       <div className="flex shrink-0 gap-2.5 px-3 pt-1">
         <button onClick={() => setSheet('sedpi')} className={`${block} min-h-12 flex-1 gap-1.5 bg-[#ffcf02] px-3 text-[14px] text-ink`}>
@@ -176,7 +172,7 @@ export default function Hakbang() {
           <ul className="grid gap-2 px-4 pt-3">
             {sheet.lessons.map(l => (
               <li key={l.id}>
-                <Link to={`/aralin/${l.id}`} className="flex min-h-12 items-center gap-3 rounded-2xl border border-line bg-card px-3 py-2 text-[14px] font-semibold leading-snug">
+                <Link to={`/aralin/${l.id}`} className="flex min-h-12 items-center gap-3 pixel bg-card px-3 py-2 text-[14px] font-semibold leading-snug">
                   <span className={`grid size-7 shrink-0 place-items-center rounded-full ${state.lessonsDone.includes(l.id) ? 'bg-[#2e7d32] text-white' : 'bg-placeholder'}`}>
                     {state.lessonsDone.includes(l.id) ? <Check size={16} /> : <Play size={12} fill="currentColor" />}
                   </span>

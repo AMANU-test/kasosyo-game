@@ -16,7 +16,7 @@
   --color-teal-soft: #eef7f8;
   --color-mangga: #ffce42;        /* SEDPI yellow (use with ink text, 10:1) */
   --color-mangga-soft: #fff4d1;
-  --color-paper: #f8f6f1;         /* warm off-white background */
+  --color-paper: #e4eff8;         /* pale arena blue behind reading screens */
   --color-card: #ffffff;
   --color-ink: #17282b;           /* body text */
   --color-muted: #4f5e61;         /* secondary text, 6.3:1 on paper */
@@ -75,7 +75,7 @@ h1, h2, h3, .font-display {
 /* Home fits one screen: the page is exactly as tall as the phone and the arena absorbs the difference */
 #root:has(.fit) { display: flex; flex-direction: column; height: 100dvh; }
 #root .fit { flex: 1; min-height: 0; }
-#root:has(.fit) > [role="note"] { background: #10263f; }
+[role="note"] { background: #10263f; }
 .fit > div { min-height: 0; }
 
 /* one button style on Home: black outline and a solid lip; .sticker is the same idea traced round a logo */

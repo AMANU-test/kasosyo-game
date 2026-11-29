@@ -86,7 +86,7 @@ export function Course() {
 
       <section className="px-4 pt-6">
         <Heading tone="usapang">{t('hakbang.badges_title')}</Heading>
-        <div className="mt-3 rounded-3xl border border-line bg-card px-4 pb-4 pt-1">
+        <div className="mt-3 pixel bg-card px-4 pb-4 pt-1">
           <Badges />
         </div>
       </section>
@@ -94,7 +94,7 @@ export function Course() {
       {/* What SEXY means, right before the four units that follow it */}
       <section className="px-4 pt-6">
         <Heading tone="usapang">{t('course.sexy_title')}</Heading>
-        <div className="mt-3 rounded-3xl border border-line bg-card p-4">
+        <div className="mt-3 pixel bg-card p-4">
           <p className="text-[14.5px] leading-relaxed">{t('course.sexy_intro')}</p>
           <ol className="mt-3 grid gap-2.5">
             {(['S', 'E', 'X', 'Y'] as const).map(l => (
@@ -115,7 +115,7 @@ export function Course() {
         {units.map(u => {
           const passed = state.unitsPassed.includes(u.id)
           return (
-            <details key={u.id} className="group overflow-hidden rounded-3xl border border-line bg-card">
+            <details key={u.id} className="group overflow-hidden pixel bg-card">
               <summary className={`flex cursor-pointer list-none items-center gap-3 p-4 text-white [&::-webkit-details-marker]:hidden ${SEXY[u.letter].color}`}>
                 <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/20 font-display text-[22px] font-extrabold">{u.letter}</span>
                 <span className="flex-1">
@@ -203,7 +203,7 @@ function Graded({ questions, need, onPass, badge, children }: { questions: Quest
   if (score === null) return <Practice key={round} questions={questions} onFinish={s => { setScore(s); if (s >= need) onPass() }} />
   const pass = score >= need
   return (
-    <div className="rise rounded-3xl border border-line bg-card p-5 text-center" role="status">
+    <div className="rise pixel bg-card p-5 text-center" role="status">
       <span className={`stone mx-auto grid size-16 place-items-center text-white ${pass ? 'bg-teal' : 'bg-muted'}`}><Award size={30} /></span>
       <p className="mt-2 font-display text-[26px] font-extrabold">{score}/{questions.length}</p>
       <p className="text-[15px] font-semibold">{pass ? badge : t('course.almost')}</p>

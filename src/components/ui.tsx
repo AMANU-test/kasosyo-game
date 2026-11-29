@@ -17,7 +17,7 @@ export const THEME = {
 /** A solid colour block, so a new section can't be missed. */
 export function Heading({ children, tone = 'sedpi', right }: { children: ReactNode; tone?: keyof typeof THEME; right?: ReactNode }) {
   return (
-    <div className={`flex min-h-14 items-center justify-between gap-2 rounded-2xl px-4 py-2.5 shadow-sm ${THEME[tone].heading}`}>
+    <div className={`pixel flex min-h-14 items-center justify-between gap-2 px-4 py-2.5 ${THEME[tone].heading}`}>
       <h2 className="font-display text-[22px] font-extrabold leading-tight">{children}</h2>
       {right}
     </div>
@@ -40,12 +40,12 @@ export function TopBar({ title, back, right }: { title?: ReactNode; back?: strin
   const nav = useNavigate()
   const { t } = useT()
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-1 border-b border-line/70 bg-paper/95 px-2 backdrop-blur">
+    <header className="arena-bg sticky top-0 z-30 flex h-14 shrink-0 items-center gap-1 px-2 text-white">
       {back ? (
         <button
           aria-label={t('ui.back')}
           onClick={() => (back === true ? nav(-1) : nav(back))}
-          className="grid size-11 place-items-center rounded-full text-ink hover:bg-teal-soft"
+          className="grid size-11 place-items-center rounded-full hover:bg-white/15"
         >
           <ChevronLeft size={22} />
         </button>
@@ -54,7 +54,6 @@ export function TopBar({ title, back, right }: { title?: ReactNode; back?: strin
       )}
       <div className="min-w-0 flex-1 line-clamp-2 text-[15px] font-semibold leading-tight">{title}</div>
       {right ?? <SettingsLink />}
-      <span className="sedpi-stripe absolute inset-x-0 -bottom-px h-1" aria-hidden />
     </header>
   )
 }
@@ -64,7 +63,7 @@ export function Wordmark() {
   const { t } = useT()
   return (
     <Link to="/hakbang" className="flex h-11 items-center px-2" aria-label={t('ui.sedpi_home')}>
-      <img src={`${import.meta.env.BASE_URL}photos/sedpi-logo.png`} alt="SEDPI" className="h-7 w-auto" />
+      <img src={`${import.meta.env.BASE_URL}photos/sedpi-logo.png`} alt="SEDPI" className="h-7 w-auto brightness-0 invert" />
     </Link>
   )
 }
@@ -73,7 +72,7 @@ export function Wordmark() {
 export function SettingsLink() {
   const { t } = useT()
   return (
-    <Link to="/app/ako" aria-label={t('ui.settings')} className="grid size-11 shrink-0 place-items-center rounded-full text-ink hover:bg-teal-soft">
+    <Link to="/app/ako" aria-label={t('ui.settings')} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-white/15">
       <Settings size={21} />
     </Link>
   )
@@ -167,11 +166,11 @@ export function Photo({ slot, className = '', children, compact, quiet, fallback
 
 type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'ghost' | 'accent'; full?: boolean }
 
-const btnBase = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 text-[15px] font-semibold transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-45'
+const btnBase = 'inline-flex min-h-12 items-center justify-center gap-2 px-5 text-[15px] font-extrabold transition active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45'
 const btnVariants = {
-  primary: 'bg-coral-strong text-white hover:bg-[#c02d34]',
-  accent: 'bg-mangga text-ink hover:brightness-95',
-  secondary: 'border-2 border-teal/80 bg-transparent text-teal hover:bg-teal-soft',
+  primary: 'pixel bg-[#f8961d] text-[#14294a]',
+  accent: 'pixel bg-[#ffcf02] text-ink',
+  secondary: 'pixel bg-white text-ink',
   ghost: 'text-teal underline-offset-4 hover:underline',
 }
 
@@ -195,7 +194,7 @@ export function StickyBar({ children }: { children: ReactNode }) {
 /* ---------- Content bits ---------- */
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-3xl border border-line bg-card p-4 ${className}`}>{children}</div>
+  return <div className={`pixel bg-card p-4 ${className}`}>{children}</div>
 }
 
 export function Eyebrow({ children, className = '' }: { children: ReactNode; className?: string }) {
@@ -230,7 +229,7 @@ export type SexyLetter = keyof typeof SEXY
 export function SexyBadge({ letter, size = 'md' }: { letter: SexyLetter; size?: 'sm' | 'md' | 'lg' }) {
   const s = size === 'sm' ? 'size-7 text-[13px]' : size === 'lg' ? 'size-12 text-[22px]' : 'size-9 text-[16px]'
   return (
-    <span aria-label={SEXY[letter].word} className={`stone grid shrink-0 place-items-center font-display font-extrabold text-white ${SEXY[letter].color} ${s}`}>
+    <span aria-label={SEXY[letter].word} className={`grid shrink-0 place-items-center rounded-lg border-2 border-black font-display font-extrabold text-white ${SEXY[letter].color} ${s}`}>
       {letter}
     </span>
   )
