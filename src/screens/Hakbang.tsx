@@ -89,9 +89,32 @@ const places = [
 // where an island sits: in focus, or further away to the right / left
 const spots = [
   'z-10 translate-x-0 translate-y-0 scale-100',
-  'translate-x-[44%] -translate-y-[30%] scale-[.4] brightness-90',
-  '-translate-x-[44%] -translate-y-[30%] scale-[.4] brightness-90',
+  'translate-x-[46%] -translate-y-[28%] scale-[.36] brightness-90',
+  '-translate-x-[46%] -translate-y-[28%] scale-[.36] brightness-90',
 ]
+
+const STRIPS = 14
+
+function Flag({ logo }: { logo: string }) {
+  return (
+    <span className="absolute left-[5%] top-[5%] flex aspect-[4/3] w-[95%] [container-type:inline-size]">
+      {Array.from({ length: STRIPS }, (_, i) => (
+        <span
+          key={i}
+          className={`wave h-full flex-1 border-y-2 border-black bg-white bg-no-repeat ${i === 0 ? 'border-l-2' : ''} ${i === STRIPS - 1 ? 'rounded-r-[2px] border-r-2' : ''}`}
+          style={{
+            backgroundImage: `url(${import.meta.env.BASE_URL}photos/${logo})`,
+            backgroundSize: `${STRIPS * 78}% 74%`,
+            // the logo spans 11%-89% of the cloth; place this strip's slice of it
+            backgroundPosition: `calc(${(0.11 * STRIPS - i).toFixed(3)} * ${100 / STRIPS}cqw) center`,
+            animationDelay: `${-i * 0.09}s`,
+            ['--lift' as string]: `${(i / STRIPS) * 9}%`,
+          }}
+        />
+      ))}
+    </span>
+  )
+}
 
 function Island({ name, logo }: { name: keyof typeof sizes; logo: string }) {
   const [w, h] = sizes[name]
@@ -103,9 +126,7 @@ function Island({ name, logo }: { name: keyof typeof sizes; logo: string }) {
       <span className="absolute aspect-[70/104]" style={{ left: `${(46 / w) * 100}%`, bottom: `${(226 / h) * 100}%`, width: `${(70 / w) * 100}%` }}>
         <span className="absolute bottom-0 left-0 h-full w-[6%] min-w-[3px] rounded-t-full border border-black bg-[#6b4423]" />
         <span className="absolute -left-[3%] -top-[3%] size-[13%] rounded-full border border-black bg-[#ffcf02]" />
-        <span className="flag absolute left-[5%] top-[6%] grid aspect-[4/3] w-[95%] place-items-center rounded-[3px] border-2 border-black bg-white p-[7%]">
-          <img src={`${import.meta.env.BASE_URL}photos/${logo}`} alt="" className="max-h-full max-w-full" />
-        </span>
+        <Flag logo={logo} />
       </span>
     </span>
   )
@@ -165,10 +186,6 @@ export default function Hakbang() {
         }}
         onPointerCancel={() => { startX.current = null }}
       >
-        {/* the sky: clouds behind everything */}
-        {([[4, 6, 96, 0], [68, 3, 72, 3], [80, 52, 96, 1.5], [-4, 70, 72, 4.5], [38, 86, 60, 2]] as const).map(([x, y, w, delay]) => (
-          <img key={delay} src={`${import.meta.env.BASE_URL}islands/cloud.svg`} alt="" className="cloud" style={{ left: `${x}%`, top: `${y}%`, width: w, animationDelay: `-${delay}s` }} />
-        ))}
         {places.map((p, i) => {
           const spot = (i - at + places.length) % places.length
           return (
@@ -176,7 +193,7 @@ export default function Hakbang() {
               key={p.id}
               aria-label={p.name}
               onClick={() => { if (!swiped.current) { if (spot) setAt(i); else nav(action.to) } }}
-              className={`absolute inset-x-6 bottom-1 top-[18%] flex origin-center items-end justify-center [container-type:size] transition-transform duration-500 ease-out ${spots[spot]}`}
+              className={`absolute inset-x-1 bottom-4 top-[7%] flex origin-center items-end justify-center [container-type:size] transition-transform duration-500 ease-out ${spots[spot]}`}
             >
               <Island name={`${p.id}-${grow[p.id]}`} logo={p.logo} />
             </button>
@@ -190,7 +207,7 @@ export default function Hakbang() {
       </section>
 
       {/* Same height on every island, so the island never jumps */}
-      <div className="flex h-[222px] shrink-0 [text-shadow:0_1px_2px_rgb(0_0_0/.55)] flex-col items-center justify-end gap-2 px-4 pb-4 [@media(max-height:700px)]:h-[196px] [@media(max-height:700px)]:gap-1.5">
+      <div className="flex h-[222px] shrink-0 bg-gradient-to-t from-[#0f2f52]/80 via-[#0f2f52]/45 to-transparent [text-shadow:0_1px_2px_rgb(0_0_0/.6)] flex-col items-center justify-end gap-2 px-4 pb-4 [@media(max-height:700px)]:h-[196px] [@media(max-height:700px)]:gap-1.5">
         <h1 className={`${block} gap-2 bg-[#fdf3dc] px-5 py-1 text-[19px] text-ink [text-shadow:none]`} aria-live="polite">
           <img src={`${import.meta.env.BASE_URL}photos/${place.logo}`} alt="" className="h-6 w-auto" /> {place.name}
         </h1>

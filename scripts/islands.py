@@ -446,11 +446,11 @@ def kasosyo(stage):
             cyl(p(dx, dy, 0.06), 0.23 * s, 0.12 * s, deep, 12, parent=pig)
     ball(p(0, 0, 1.25), sc(1.18, 0.98, 0.94), pink, 4, parent=pig)
     ball(p(-0.25, -0.15, 1.55), sc(0.82, 0.75, 0.62), light, 3, parent=pig)
-    # face looks towards the camera corner
+    # face turned to the right, three-quarter view (screen right is +x -y), like the concept picture
     face = empty((cx, cy, 0))
     face.parent = pig
-    f = Vector((-0.5, -0.866, 0))
-    side = Vector((0.866, -0.5, 0))
+    f = Vector((0.5, -0.866, 0))
+    side = Vector((0.866, 0.5, 0))
 
     def at(forward, across, z):
         v = Vector((cx, cy, 0)) + f * forward * s + side * across * s
@@ -461,11 +461,14 @@ def kasosyo(stage):
     for a in (-0.13, 0.13):
         ball(at(1.21, a, 1.15), sc(0.06, 0.05, 0.11), 'a85060', 2, parent=pig)
     for a in (-0.48, 0.48):
-        # smiling closed eyes: two little strokes in a ^ shape
-        for k in (-1, 1):
-            box(at(1.0, a + k * 0.075, 1.6), sc(0.17, 0.06, 0.06), '4a2a30', rz=yaw, ry=k * 0.65, parent=pig)
+        # round eyes with a shine, a rosy cheek, and an ear above each eye
+        eye = at(0.93, a, 1.62)
+        ball(eye, sc(0.1, 0.1, 0.13), '2b1d24', 2, parent=pig)
+        ball((eye[0] + 0.03 * s, eye[1] - 0.05 * s, eye[2] + 0.05 * s), 0.035 * s, 'ffffff', 1, parent=pig)
         ball(at(0.95, a * 1.35, 1.27), sc(0.14, 0.07, 0.09), 'ee7f92', 2, parent=pig)
         cyl(at(0.4, a * 1.15, 2.15), 0.27 * s, 0.48 * s, deep, 4, r2=0.02, ry=a * 0.8, parent=pig)
+    # curly tail at the back
+    ball(at(-1.18, 0.0, 1.3), sc(0.12, 0.12, 0.12), deep, 2, parent=pig)
     box(p(0, 0, 2.2), sc(0.6, 0.18, 0.07), '7a3442', parent=pig)
     sprout = empty(p(0, 0, 2.2))
     sprout.parent = pig

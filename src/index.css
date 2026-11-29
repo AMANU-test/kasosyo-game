@@ -81,20 +81,17 @@ h1, h2, h3, .font-display {
 /* one button style on Home: black outline and a solid lip */
 @layer components { .pixel { border-radius: 12px; border: 2.5px solid #000; box-shadow: 0 4px 0 rgb(0 0 0 / .45); } }
 
-/* home "arena": blue with a diamond weave */
-.arena-bg { background-color: #2b86d6; background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / .09) 0 22px, transparent 22px 44px), repeating-linear-gradient(-45deg, rgb(255 255 255 / .09) 0 22px, transparent 22px 44px); background-attachment: fixed; }
-
-/* pixel clouds drifting behind the islands */
-@keyframes drift { 50% { transform: translateX(18px); } }
-.cloud { position: absolute; image-rendering: pixelated; animation: drift 9s ease-in-out infinite; pointer-events: none; }
+/* home "arena": the pixel sky picture (Gemini-generated) */
+.arena-bg { background: #7cc3f2 url(/islands/sky.webp) center top / cover no-repeat; }
+.fit .arena-bg { background: transparent; }
 
 /* island towns: 8-frame strips that float gently; flags wave */
 @keyframes sprite { from { background-position-x: 0%; } to { background-position-x: 100%; } }
 .sprite { background-size: 800% 100%; image-rendering: pixelated; animation: sprite 1s steps(8, jump-none) infinite; }
 @keyframes float { 50% { transform: translateY(-2%); } }
 .float { animation: float 4s ease-in-out infinite; }
-@keyframes flag { 50% { transform: skewY(-6deg) scaleX(.94); } }
-.flag { transform-origin: 0 50%; animation: flag 1.6s ease-in-out infinite; }
+@keyframes wave { 0%, 100% { transform: translateY(calc(var(--lift) * -1)); filter: brightness(1); } 50% { transform: translateY(var(--lift)); filter: brightness(.86); } }
+.wave { animation: wave 1.3s ease-in-out infinite; }
 
 /* badge colour revealed clockwise up to --p */
 @property --p { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
