@@ -155,6 +155,10 @@ export default function Hakbang() {
         }}
         onPointerCancel={() => { startX.current = null }}
       >
+        {/* the sky: clouds behind everything */}
+        {([[4, 6, 96, 0], [68, 3, 72, 3], [80, 52, 96, 1.5], [-4, 70, 72, 4.5], [38, 86, 60, 2]] as const).map(([x, y, w, delay]) => (
+          <img key={delay} src={`${import.meta.env.BASE_URL}islands/cloud.svg`} alt="" className="cloud" style={{ left: `${x}%`, top: `${y}%`, width: w, animationDelay: `-${delay}s` }} />
+        ))}
         {places.map((p, i) => {
           const spot = (i - at + places.length) % places.length
           return (
@@ -176,8 +180,8 @@ export default function Hakbang() {
       </section>
 
       {/* Same height on every island, so the island never jumps */}
-      <div className="flex h-[222px] shrink-0 flex-col items-center justify-end gap-2 px-4 pb-4 [@media(max-height:700px)]:h-[196px] [@media(max-height:700px)]:gap-1.5">
-        <h1 className={`${block} gap-2 bg-[#fdf3dc] px-5 py-1 text-[19px] text-ink`} aria-live="polite">
+      <div className="flex h-[222px] shrink-0 [text-shadow:0_1px_2px_rgb(0_0_0/.55)] flex-col items-center justify-end gap-2 px-4 pb-4 [@media(max-height:700px)]:h-[196px] [@media(max-height:700px)]:gap-1.5">
+        <h1 className={`${block} gap-2 bg-[#fdf3dc] px-5 py-1 text-[19px] text-ink [text-shadow:none]`} aria-live="polite">
           <img src={`${import.meta.env.BASE_URL}photos/${place.logo}`} alt="" className="h-6 w-auto" /> {place.name}
         </h1>
         {bar ? (
@@ -196,7 +200,7 @@ export default function Hakbang() {
             <Badges onPick={setSheet} />
           </div>
         )}
-        <Link to={action.to} className={`${block} min-h-12 w-full max-w-[300px] bg-[#ffb31a] text-[17px] text-[#14294a]`}>{action.label}</Link>
+        <Link to={action.to} className={`${block} min-h-12 w-full max-w-[300px] bg-[#ffb31a] text-[17px] text-[#14294a] [text-shadow:none]`}>{action.label}</Link>
       </div>
 
       {sheet === 'sedpi' && (
