@@ -424,59 +424,71 @@ def kanegosyo(stage):
         butterfly((-1.1, -1.0, 1.5), 0.3, 'ffcf02', 0.2)
 
 
-# ---------------------------------------------------------------- KaSosyo: the shared piggy bank
+# ---------------------------------------------------------------- KaSosyo: a bahay kubo raised together (bayanihan)
+
+def kubo(cx, cy, stage):
+    """A nipa hut on bamboo stilts. 1: stones and stacked bamboo, 2: stilts and floor, 3: walls and thatch, 4: lived in."""
+    bamboo, dark, wall, thatch, thatch2 = 'd6b25e', 'a8843a', 'e2c88c', 'c4923f', 'a8762c'
+    w, d, lift = 1.7, 1.5, 0.75
+    corners = [(cx + sx * w / 2, cy + sy * d / 2) for sx in (-1, 1) for sy in (-1, 1)]
+    for x, y in corners + [(cx, cy - d / 2), (cx, cy + d / 2)]:
+        box((x, y, 0.08), (0.3, 0.3, 0.16), random.choice(['9a8a78', '8a7a6a']))
+    if stage == 1:
+        for i in range(5):
+            cyl((cx - 0.6 + (i % 3) * 0.13, cy - 1.25 + (i // 3) * 0.13, 0.08 + (i // 3) * 0.12), 0.07, 1.6, bamboo, 8, ry=1.5708)
+        for i in range(4):
+            cyl((cx + 1.15, cy - 0.2 + i * 0.16, 0.08), 0.07, 1.2, dark if i % 2 else bamboo, 8, rx=1.5708)
+        return
+    for x, y in corners:
+        cyl((x, y, lift / 2 + 0.1), 0.085, lift + 0.2, bamboo, 8)
+    box((cx, cy, lift + 0.1), (w + 0.25, d + 0.25, 0.12), 'b9813f')
+    for i in range(7):
+        box((cx - w / 2 - 0.05 + i * (w + 0.1) / 6, cy, lift + 0.18), (0.09, d + 0.25, 0.04), 'a8762c')
+    # ladder up to the door
+    for i in range(4):
+        box((cx - 0.15, cy - d / 2 - 0.42 + i * 0.1, 0.18 + i * 0.19), (0.6, 0.12, 0.05), dark)
+    for sx in (-1, 1):
+        cyl((cx - 0.15 + sx * 0.3, cy - d / 2 - 0.27, 0.5), 0.04, 1.05, bamboo, 6, rx=-0.32)
+    top = lift + 0.16
+    if stage == 2:
+        for x, y in corners:
+            cyl((x, y, top + 0.6), 0.075, 1.2, bamboo, 8)
+        for z in (top + 0.6, top + 1.18):
+            for y in (cy - d / 2, cy + d / 2):
+                cyl((cx, y, z), 0.05, w, bamboo, 6, ry=1.5708)
+            for x in (cx - w / 2, cx + w / 2):
+                cyl((x, cy, z), 0.05, d, bamboo, 6, rx=1.5708)
+        return
+    # woven bamboo walls with a door and windows facing the yard
+    box((cx, cy, top + 0.55), (w, d, 1.1), wall)
+    for i in range(9):
+        box((cx - w / 2 + 0.1 + i * (w - 0.2) / 8, cy - d / 2 - 0.01, top + 0.55), (0.04, 0.03, 1.1), 'c9ad70')
+    for z in (top + 0.12, top + 1.02):
+        box((cx, cy - d / 2 - 0.03, z), (w + 0.06, 0.07, 0.08), dark)
+    box((cx - 0.15, cy - d / 2 - 0.02, top + 0.42), (0.42, 0.06, 0.8), '6e4a2c')
+    lit = 'ffd34d' if stage == 4 else '4a3a2a'
+    for x in (cx + 0.5,):
+        box((x, cy - d / 2 - 0.03, top + 0.62), (0.4, 0.05, 0.34), lit)
+    box((cx + w / 2 + 0.02, cy, top + 0.62), (0.05, 0.4, 0.34), lit)
+    # steep nipa thatch, layered
+    for k in range(6):
+        t = k / 6
+        box((cx, cy, top + 1.1 + t * 1.0), ((w + 0.75) * (1 - t * 0.92), (d + 0.75) * (1 - t * 0.92), 0.2), thatch if k % 2 == 0 else thatch2)
+    box((cx, cy, top + 2.15), (0.24, 0.24, 0.12), dark)
+    if stage == 4:
+        # porch, a lamp at the door, and the vegetable garden from the "Bahay Kubo" song
+        box((cx - 0.15, cy - d / 2 - 0.12, top - 0.02), (w + 0.25, 0.3, 0.08), 'b9813f')
+        ball((cx + 0.22, cy - d / 2 - 0.12, top + 0.95), 0.07, 'ffd34d', 1)
+        for i in range(3):
+            for j in range(4):
+                gx, gy = cx + 1.25 + i * 0.32, cy - 1.15 + j * 0.3
+                box((gx, gy, 0.05), (0.26, 0.22, 0.08), '6b4226')
+                ball((gx, gy, 0.16), (0.1, 0.1, 0.09), ['3f8a34', '57a63c', 'd4161d', '8a5882'][(i + j) % 4], 1)
+
 
 def kasosyo(stage):
     island()
-    s = [0, 0.52, 0.72, 0.9, 1.0][stage]
-    cx, cy = -0.15, 0.5
-    pig = empty((cx, cy, 0.0))
-    animate(pig, lambda t, b: {'location': b['location'] + Vector((0, 0, 0.05 * (1 + wave(t)) / 2))})
-
-    def p(dx, dy, dz):
-        return (cx + dx * s, cy + dy * s, dz * s)
-
-    def sc(*v):
-        return [a * s for a in v]
-
-    pink, light, deep = 'f2a0a8', 'f8bcc0', 'd47a88'
-    for dx in (-0.58, 0.58):
-        for dy in (-0.42, 0.45):
-            cyl(p(dx, dy, 0.28), 0.22 * s, 0.56 * s, pink, 12, parent=pig)
-            cyl(p(dx, dy, 0.06), 0.23 * s, 0.12 * s, deep, 12, parent=pig)
-    ball(p(0, 0, 1.25), sc(1.18, 0.98, 0.94), pink, 4, parent=pig)
-    ball(p(-0.25, -0.15, 1.55), sc(0.82, 0.75, 0.62), light, 3, parent=pig)
-    # face turned to the right, three-quarter view (screen right is +x -y), like the concept picture
-    face = empty((cx, cy, 0))
-    face.parent = pig
-    f = Vector((0.5, -0.866, 0))
-    side = Vector((0.866, 0.5, 0))
-
-    def at(forward, across, z):
-        v = Vector((cx, cy, 0)) + f * forward * s + side * across * s
-        return (v.x, v.y, z * s)
-
-    yaw = math.atan2(f.x, -f.y)
-    cyl(at(1.05, 0, 1.15), 0.36 * s, 0.3 * s, light, 16, rx=1.5708, rz=yaw, parent=pig)
-    for a in (-0.13, 0.13):
-        ball(at(1.21, a, 1.15), sc(0.06, 0.05, 0.11), 'a85060', 2, parent=pig)
-    for a in (-0.48, 0.48):
-        # round eyes with a shine, a rosy cheek, and an ear above each eye
-        eye = at(0.93, a, 1.62)
-        ball(eye, sc(0.1, 0.1, 0.13), '2b1d24', 2, parent=pig)
-        ball((eye[0] + 0.03 * s, eye[1] - 0.05 * s, eye[2] + 0.05 * s), 0.035 * s, 'ffffff', 1, parent=pig)
-        ball(at(0.95, a * 1.35, 1.27), sc(0.14, 0.07, 0.09), 'ee7f92', 2, parent=pig)
-        cyl(at(0.4, a * 1.15, 2.15), 0.27 * s, 0.48 * s, deep, 4, r2=0.02, ry=a * 0.8, parent=pig)
-    # curly tail at the back
-    ball(at(-1.18, 0.0, 1.3), sc(0.12, 0.12, 0.12), deep, 2, parent=pig)
-    box(p(0, 0, 2.2), sc(0.6, 0.18, 0.07), '7a3442', parent=pig)
-    sprout = empty(p(0, 0, 2.2))
-    sprout.parent = pig
-    cyl(p(0, 0, 2.45), 0.05 * s, 0.5 * s, '4e8a2c', 7, parent=sprout)
-    for k in (-1, 1):
-        ball(p(k * 0.22, -k * 0.08, 2.72), sc(0.25, 0.14, 0.11), '8cc74c', 2, parent=sprout)
-    animate(sprout, lambda t, b: {'rotation_euler': Vector((0, 0.2 * wave(t, 0.2), 0))})
-
+    kubo(-0.25, 0.65, stage)
     bush(-1.95, 1.9, 0.36)
     bloom(-0.4, -1.8)
     bloom(1.2, -1.5)
@@ -486,20 +498,10 @@ def kasosyo(stage):
         bush(-1.25, 2.05, 0.34)
         bush(-2.05, 1.25, 0.3)
     if stage >= 3:
-        # the co-op hall, its door facing the yard
-        hx, hy = 1.75, 0.05
-        box((hx, hy, 0.48), (0.95, 0.95, 0.94), 'f2e8d0')
-        for x in (hx - 0.48, hx + 0.48):
-            box((x, hy - 0.48, 0.48), (0.09, 0.09, 0.96), '6e4a2c')
-        for i, w in enumerate([0.8, 0.52, 0.24]):
-            box((hx, hy - 0.46, 1.02 + i * 0.13), (w, 0.07, 0.14), 'f2e8d0')
-        gable(hx, hy, 0.93, 1.3, 0.95, 'c24a30', '9c3420')
-        box((hx, hy - 0.49, 0.36), (0.32, 0.07, 0.68), '6e4a2c')
-        cyl((hx, hy - 0.52, 0.98), 0.15, 0.06, 'b9813f', 10, rx=1.5708)
         bench(0.95, -1.15, 0.0)
-        bush(2.05, -0.9, 0.3)
+        bush(2.05, 1.9, 0.38)
+        tree((2.0, 0.6, 0), 0.8, sway=0.4)
     if stage == 4:
-        tree((2.0, 1.75, 0), 0.95, sway=0.4)
         tree((-2.0, 0.1, 0), 0.7, sway=0.8)
         bush(1.5, -2.0, 0.27, True)
         fence((0.4, 2.4), (2.4, 2.4), 7)
@@ -507,6 +509,53 @@ def kasosyo(stage):
         bloom(1.95, -1.55)
         bloom(-1.5, -1.5)
         butterfly((-1.7, -0.9, 1.4), 0.3, 'ffcf02', 0.25)
+
+
+# ---------------------------------------------------------------- SEDPI: the welcome plaza where the tour starts
+
+def sedpi(stage=1):
+    island()
+    # a small white office with a teal roof, its door facing the plaza
+    ox, oy = 0.55, 1.35
+    box((ox, oy, 0.75), (2.2, 1.1, 1.5), 'f4f1e8')
+    box((ox, oy, 1.55), (2.35, 1.25, 0.12), '1f8a8f')
+    for k in range(3):
+        box((ox, oy, 1.68 + k * 0.14), (2.0 - k * 0.6, 1.0 - k * 0.25, 0.14), '27a3a8' if k % 2 == 0 else '1f8a8f')
+    box((ox - 0.55, oy - 0.56, 0.5), (0.5, 0.06, 0.95), '1f6f74')
+    for x in (ox + 0.25, ox + 0.85):
+        box((x, oy - 0.56, 0.9), (0.42, 0.05, 0.42), '9fd8f0')
+    # the six programme colours along the eaves
+    for i, c in enumerate(['e81e26', 'f36b36', 'ffcf02', 'b3d334', '00aaad', '8a5882']):
+        box((ox - 0.92 + i * 0.37, oy - 0.62, 1.45), (0.37, 0.05, 0.12), c)
+    # a little stage where Sir Vince talks to the town, benches facing it
+    sx, sy = -1.35, 0.55
+    box((sx, sy, 0.15), (1.35, 1.05, 0.3), 'b9813f')
+    for i in range(5):
+        box((sx - 0.55 + i * 0.27, sy - 0.53, 0.15), (0.05, 0.03, 0.3), '8f5c34')
+    box((sx, sy + 0.45, 0.95), (1.3, 0.1, 1.0), '1f6f74')
+    box((sx, sy + 0.39, 0.98), (1.05, 0.04, 0.7), 'fdf3dc')
+    for i, c in enumerate(['e81e26', 'ffcf02', '00aaad']):
+        box((sx - 0.3 + i * 0.3, sy + 0.36, 1.1 - i * 0.12), (0.2, 0.03, 0.08), c)
+    cyl((sx + 0.35, sy - 0.1, 0.55), 0.03, 0.55, '2b2b33', 6)
+    ball((sx + 0.35, sy - 0.1, 0.86), 0.06, '2b2b33', 1)
+    for i in range(2):
+        bench(sx + 0.15 + i * 0.05, sy - 1.25 - i * 0.55, 0.0)
+    # plaza fountain where the path meets the office
+    cyl((0.25, -0.2, 0.12), 0.55, 0.24, 'c9b9a0', 12)
+    cyl((0.25, -0.2, 0.2), 0.45, 0.1, '58b7e8', 12)
+    cyl((0.25, -0.2, 0.42), 0.09, 0.45, 'c9b9a0', 8)
+    spout = empty((0.25, -0.2, 0.7))
+    ball((0.25, -0.2, 0.72), (0.14, 0.14, 0.1), '9fd8f0', 2, parent=spout)
+    animate(spout, lambda t, b: {'scale': Vector((1, 1, 0.75 + 0.35 * (1 + wave(t)) / 2))})
+    tree((2.0, -0.2, 0), 0.85, sway=0.3)
+    tree((-2.05, 2.0, 0), 0.7, sway=0.6)
+    lamp(1.25, -1.0)
+    lamp(-0.55, -1.6)
+    bush(2.1, 2.05, 0.34, True)
+    bush(-2.15, -0.6, 0.3, True)
+    bloom(1.7, -1.7)
+    bloom(-1.0, 1.7)
+    board(1.95, 0.9)
 
 
 def build(name, fn):
@@ -527,4 +576,5 @@ def build(name, fn):
 for name, fn in (('usapang', usapang), ('kanegosyo', kanegosyo), ('kasosyo', kasosyo)):
     for stage in (1, 2, 3, 4):
         build(f'{name}-{stage}', lambda fn=fn, s=stage: fn(s))
+build('sedpi-1', sedpi)
 print('ISLANDS DONE')

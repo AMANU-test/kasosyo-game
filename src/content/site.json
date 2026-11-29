@@ -2195,6 +2195,8 @@
   "arena": {
     "goal": {"tl": "Unang ₱10K", "en": "First ₱10K"},
     "continue": {"tl": "Ituloy ang aral", "en": "Continue learning"},
+    "tour": {"tl": "Simulan dito: Ano ang SEDPI?", "en": "Start here: What is SEDPI?"},
+    "sedpi_line": {"tl": "Kilalanin si Sir Vince at ang SEDPI, saka bisitahin ang tatlong isla.", "en": "Meet Sir Vince and SEDPI, then visit the three islands."},
     "how": {"tl": "Paano ito gumagana", "en": "See how it works"},
     "prev": {"tl": "Naunang isla", "en": "Previous island"},
     "more": {"tl": "Susunod na isla", "en": "Next island"},

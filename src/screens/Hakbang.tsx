@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import sizes from '../data/islands.json'
 import { Check, ChevronLeft, ChevronRight, Play, X } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Screen, SEXY, SettingsLink, SexyBadge, TopBar } from '../components/ui'
+import { Screen, SEXY, SexyBadge, TopBar } from '../components/ui'
 import { doneCount, lessons, nextLesson, units, type Unit } from '../data/syllabus'
 import { embed } from './Course'
 import { treeStage, useDemo, useT } from '../state'
@@ -81,17 +81,44 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
 const TALLEST = Math.max(...Object.values(sizes).map(([, h]) => h))
 
 const places = [
+  { id: 'sedpi', name: 'SEDPI', logo: 'sedpi-logo.png' },
   { id: 'usapang', name: 'Usapang Pera', logo: 'mark-usapang.png' },
   { id: 'kanegosyo', name: 'KaNegosyo', logo: 'mark-kanegosyo.png' },
   { id: 'kasosyo', name: 'KaSosyo', logo: 'mark-kasosyo.png' },
 ] as const
 
-// where an island sits: in focus, or further away to the right / left
+// where an island sits: in focus, further away to the right, out of sight behind, or further away to the left
 const spots = [
   'z-10 translate-x-0 translate-y-0 scale-100',
   'translate-x-[46%] -translate-y-[28%] scale-[.36] brightness-90',
+  'translate-y-[-34%] scale-[.2] opacity-0',
   '-translate-x-[46%] -translate-y-[28%] scale-[.36] brightness-90',
 ]
+
+// Townsfolk on the SEDPI island (pixel-tinyquest sprites, 16-frame walks in 4 facings). They pace between two
+// points along the island's grid, in art pixels of sedpi-1: [sheet, frame w, h, from x,y, to x,y, seconds].
+const walkers = [
+  ['vince', 21, 27, 90, 124, 126, 142, 7],
+  ['ana', 19, 27, 150, 152, 206, 180, 9],
+  ['ramon', 21, 27, 228, 128, 284, 156, 8],
+] as const
+
+function Walkers({ w, h }: { w: number; h: number }) {
+  return walkers.map(([who, fw, fh, x0, y0, x1, y1, secs]) => (
+    // the feet (anchor 10, 24) ride the path; the sheet faces right going out and left coming back
+    <span
+      key={who}
+      className="walker absolute"
+      style={{
+        width: `${(fw / w) * 100}%`, height: `${(fh / h) * 100}%`, animationDuration: `${secs}s`,
+        ['--x0' as string]: `${((x0 - 10) / w) * 100}%`, ['--y0' as string]: `${((y0 - 24) / h) * 100}%`,
+        ['--x1' as string]: `${((x1 - 10) / w) * 100}%`, ['--y1' as string]: `${((y1 - 24) / h) * 100}%`,
+      } as CSSProperties}
+    >
+      <span className="walk block size-full" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}town/${who}.png)`, animationDuration: `1s, ${secs}s` }} />
+    </span>
+  ))
+}
 
 const STRIPS = 14
 
@@ -128,6 +155,7 @@ function Island({ name, logo }: { name: keyof typeof sizes; logo: string }) {
         <span className="absolute -left-[3%] -top-[3%] size-[13%] rounded-full border border-black bg-[#ffcf02]" />
         <Flag logo={logo} />
       </span>
+      {name === 'sedpi-1' && <Walkers w={w} h={h} />}
     </span>
   )
 }
@@ -145,16 +173,19 @@ export default function Hakbang() {
   const lesson = nextLesson(state.lessonsDone)
   const place = places[at]
   // how far each island has grown: Usapang Pera with lessons, KaNegosyo and KaSosyo with joining and the first JVS
-  const grow = { usapang: done < 2 ? 1 : done < 8 ? 2 : done < lessons.length ? 3 : 4, kanegosyo: stage, kasosyo: stage } as const
+  const grow = { sedpi: 1, usapang: done < 2 ? 1 : done < 8 ? 2 : done < lessons.length ? 3 : 4, kanegosyo: stage, kasosyo: stage } as const
   const turn = (d: number) => setAt(x => (x + d + places.length) % places.length)
 
   // One action per island. Progress only where there is something real to count.
-  const action = {
+  const action: { to: string; label: string; sheet?: boolean } = {
+    sedpi: { to: '', label: t('arena.tour'), sheet: true },
     usapang: { to: `/aralin/${lesson.id}`, label: t('arena.continue') },
     kanegosyo: { to: '/about/kanegosyo', label: t('arena.how') },
     kasosyo: stage >= 3 ? { to: '/invest', label: t('hakbang.plan_first_jvs') } : { to: '/sumali', label: t('hakbang.hero_join') },
   }[place.id]
+  const go = () => (action.sheet ? setSheet('sedpi') : nav(action.to))
   const bar = {
+    sedpi: null,
     usapang: { value: done / lessons.length, left: t('course.progress'), right: `${done}/${lessons.length}` },
     kanegosyo: null,
     // four steps to a first JVS: start, learn, join, invest
@@ -163,18 +194,9 @@ export default function Hakbang() {
 
   return (
     <Screen className="fit arena-bg">
-      <TopBar
-        right={
-          <>
-            <button onClick={() => setSheet('sedpi')} className={`${block} mr-1 min-h-10 shrink-0 gap-1 bg-[#ffcf02] px-2.5 text-[12.5px] text-ink`}>
-              <Play size={13} fill="currentColor" /> {t('hakbang.sedpi_video')}
-            </button>
-            <SettingsLink />
-          </>
-        }
-      />
+      <TopBar />
 
-      {/* Three island towns: swipe, use the arrows, or tap one in the distance */}
+      {/* Four island towns: swipe, use the arrows, or tap one in the distance */}
       <section
         aria-roledescription="carousel"
         className="relative min-h-0 flex-1 touch-pan-y select-none overflow-hidden"
@@ -192,10 +214,10 @@ export default function Hakbang() {
             <button
               key={p.id}
               aria-label={p.name}
-              onClick={() => { if (!swiped.current) { if (spot) setAt(i); else nav(action.to) } }}
+              onClick={() => { if (!swiped.current) { if (spot) setAt(i); else go() } }}
               className={`absolute inset-x-1 bottom-4 top-[7%] flex origin-center items-end justify-center [container-type:size] transition-transform duration-500 ease-out ${spots[spot]}`}
             >
-              <Island name={`${p.id}-${grow[p.id]}`} logo={p.logo} />
+              <Island name={`${p.id}-${grow[p.id]}` as keyof typeof sizes} logo={p.logo} />
             </button>
           )
         })}
@@ -209,7 +231,8 @@ export default function Hakbang() {
       {/* Same height on every island, so the island never jumps */}
       <div className="flex h-[222px] shrink-0 bg-gradient-to-t from-[#0f2f52]/80 via-[#0f2f52]/45 to-transparent [text-shadow:0_1px_2px_rgb(0_0_0/.6)] flex-col items-center justify-end gap-2 px-4 pb-4 [@media(max-height:700px)]:h-[196px] [@media(max-height:700px)]:gap-1.5">
         <h1 className={`${block} gap-2 bg-[#fdf3dc] px-5 py-1 text-[19px] text-ink [text-shadow:none]`} aria-live="polite">
-          <img src={`${import.meta.env.BASE_URL}photos/${place.logo}`} alt="" className="h-6 w-auto" /> {place.name}
+          {/* the SEDPI logo already spells its name */}
+          <img src={`${import.meta.env.BASE_URL}photos/${place.logo}`} alt={place.id === 'sedpi' ? place.name : ''} className="h-6 w-auto" /> {place.id !== 'sedpi' && place.name}
         </h1>
         {bar ? (
           <div className="w-full text-white">
@@ -219,7 +242,7 @@ export default function Hakbang() {
             </div>
           </div>
         ) : (
-          <p className="text-center text-[13px] font-bold text-white">{t('about.kanegosyo_line')}</p>
+          <p className="text-center text-[13px] font-bold text-white">{t(place.id === 'sedpi' ? 'arena.sedpi_line' : 'about.kanegosyo_line')}</p>
         )}
         {place.id === 'usapang' && (
           // the same SEXY badges as on the lessons screen; tap one for its lessons
@@ -227,7 +250,9 @@ export default function Hakbang() {
             <Badges onPick={setSheet} />
           </div>
         )}
-        <Link to={action.to} className={`${block} min-h-12 w-full max-w-[300px] bg-[#ffb31a] text-[17px] text-[#14294a] [text-shadow:none]`}>{action.label}</Link>
+        <button onClick={go} className={`${block} min-h-12 w-full max-w-[300px] gap-2 bg-[#ffb31a] text-[17px] text-[#14294a] [text-shadow:none]`}>
+          {action.sheet && <Play size={16} fill="currentColor" />} {action.label}
+        </button>
       </div>
 
       {sheet === 'sedpi' && (
