@@ -40,7 +40,7 @@ export function TopBar({ title, back, right }: { title?: ReactNode; back?: strin
   const nav = useNavigate()
   const { t } = useT()
   return (
-    <header className="arena-bg sticky top-0 z-30 flex h-14 shrink-0 items-center gap-1 px-2 text-white">
+    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-1 bg-[#10263f] px-2 text-white">
       {back ? (
         <button
           aria-label={t('ui.back')}

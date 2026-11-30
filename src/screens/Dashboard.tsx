@@ -13,12 +13,12 @@ import { addMonths, termLabel } from './Invest'
 function AppHeader() {
   const { t } = useT()
   return (
-    <header className="arena-bg sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-1 px-2 text-white">
+    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-1 bg-[#10263f] px-2 text-white">
       <Wordmark />
       <span className="flex-1" />
       <button aria-label={t('dashboard.notifications')} className="relative grid size-11 place-items-center rounded-full">
         <Bell size={20} />
-        <span className="absolute right-2.5 top-2.5 size-2.5 rounded-full border-2 border-[#2470a8] bg-[#ffcf02]" />
+        <span className="absolute right-2.5 top-2.5 size-2.5 rounded-full border-2 border-[#10263f] bg-[#ffcf02]" />
       </button>
       <SettingsLink />
     </header>

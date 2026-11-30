@@ -22,6 +22,8 @@ export type DemoState = {
   jvs: { goal: 'near' | 'medium' | 'far'; termMonths: number; amount: number } | null
   /** Pitch demo: a brand-new Usapang Pera viewer, or a member who joined but never invested. */
   journey: 'viewer' | 'member'
+  /** Opened the SEDPI explainer from the tutorial island. */
+  watched: boolean
 }
 
 export const KEY = 'kasosyo-game-v1'
@@ -39,6 +41,7 @@ export const initialState: DemoState = {
   messengerOptIn: false,
   jvs: null,
   journey: 'viewer',
+  watched: false,
 }
 
 /** Tree of Wisdom stage, 1 (seed) to 4 (tree): grows with lessons, joining and a first JVS. */

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import sizes from '../data/islands.json'
-import { Check, ChevronLeft, ChevronRight, Play, X } from 'lucide-react'
+import { BookOpen, Check, ChevronLeft, ChevronRight, Info, MessageCircle, Play, Sprout, Store, UserPlus, Wallet, X, type LucideIcon } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Screen, SEXY, SexyBadge, TopBar } from '../components/ui'
+import { Screen, SEXY, SexyBadge, TopBar, useMessenger } from '../components/ui'
 import { doneCount, lessons, nextLesson, units, type Unit } from '../data/syllabus'
 import { embed } from './Course'
 import { treeStage, useDemo, useT } from '../state'
@@ -41,7 +41,7 @@ export function Badges({ onPick }: { onPick?: (u: Unit) => void }) {
               </span>
               {state.unitsPassed.includes(u.id) && <Check size={18} strokeWidth={3.5} className="absolute -bottom-1 -right-1 rounded-full bg-[#2e7d32] p-0.5 text-white" />}
             </span>
-            <span className={`text-[11px] font-semibold leading-tight ${onPick ? 'text-white [@media(max-height:700px)]:hidden' : 'text-ink'}`}>{tx(u.badge)}</span>
+            <span className={`text-[11px] font-semibold leading-tight ${onPick ? 'h-[2.4em] text-white [@media(max-height:700px)]:hidden' : 'text-ink'}`}>{tx(u.badge)}</span>
             {!onPick && <span className="text-[11px] text-muted">{done}/{u.lessons.length}</span>}
             </Tag>
           </li>
@@ -73,6 +73,55 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
       </div>
       <div className="pb-6">{children}</div>
     </dialog>
+  )
+}
+
+/** The island card: pops up from the middle like a game window, with a red X in the corner. */
+function Popup({ title, logo, onClose, children }: { title: string; logo: string; onClose: () => void; children: ReactNode }) {
+  const { t } = useT()
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => { ref.current?.showModal() }, [])
+  return (
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      onClick={e => { if (e.target === ref.current) onClose() }}
+      aria-label={title}
+      className="popup m-auto w-[calc(100%-28px)] max-w-[400px] overflow-visible bg-transparent p-0 backdrop:bg-[#0a1a2e]/70"
+    >
+      <div className="pixel relative max-h-[86dvh] overflow-y-auto bg-[#e4eff8] pb-4 text-ink">
+        <div className="flex items-center gap-2 border-b-[3px] border-black bg-[#10263f] px-4 py-3 pr-14 text-white">
+          <img src={`${import.meta.env.BASE_URL}photos/${logo}`} alt="" className={`h-7 w-auto ${logo === 'sedpi-logo.png' ? 'brightness-0 invert' : ''}`} />
+          <h2 className="text-[19px] font-extrabold leading-tight">{logo === 'sedpi-logo.png' ? '' : title}</h2>
+        </div>
+        {children}
+      </div>
+      <button onClick={onClose} aria-label={t('arena.close')} className={`${block} absolute -right-1.5 -top-2.5 size-11 bg-[#e8402e] text-white`}><X size={24} strokeWidth={3.5} /></button>
+    </dialog>
+  )
+}
+
+type TileItem = { icon: LucideIcon; label: string; to?: string; run?: () => void; done?: boolean }
+
+/** Four square buttons under each island, the same size and place as the SEXY badges on Usapang Pera. */
+function Tiles({ items, colour }: { items: TileItem[]; colour: string }) {
+  const nav = useNavigate()
+  return (
+    <ul className="grid w-full grid-cols-4 gap-2">
+      {items.map(it => (
+        <li key={it.label}>
+          <button onClick={() => (it.run ? it.run() : nav(it.to!))} className="flex w-full flex-col items-center gap-1 text-center">
+            <span className="relative">
+              <span className={`grid size-11 place-items-center rounded-xl border-[2.5px] border-black text-white shadow-[0_4px_0_rgb(0_0_0/.45)] ${it.done === false ? 'bg-[#163a5c]' : colour}`}>
+                <it.icon size={21} strokeWidth={2.4} />
+              </span>
+              {it.done && <Check size={18} strokeWidth={3.5} className="absolute -bottom-1 -right-1 rounded-full bg-[#2e7d32] p-0.5 text-white" />}
+            </span>
+            <span className="text-[11px] font-semibold leading-tight h-[2.4em] text-white [@media(max-height:700px)]:hidden">{it.label}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -164,7 +213,10 @@ export default function Hakbang() {
   const { state } = useDemo()
   const { t, tx } = useT()
   const nav = useNavigate()
-  const [sheet, setSheet] = useState<Unit | 'sedpi' | null>(null)
+  const { set } = useDemo()
+  const messenger = useMessenger()
+  const [sheet, setSheet] = useState<Unit | null>(null)
+  const [card, setCard] = useState(false)
   const [at, setAt] = useState(0)
   const startX = useRef<number | null>(null)
   const swiped = useRef(false)
@@ -178,19 +230,41 @@ export default function Hakbang() {
 
   // One action per island. Progress only where there is something real to count.
   const action: { to: string; label: string; sheet?: boolean } = {
-    sedpi: { to: '', label: t('arena.tour'), sheet: true },
+    sedpi: { to: '/aralin', label: t('arena.tour'), sheet: true },
     usapang: { to: `/aralin/${lesson.id}`, label: t('arena.continue') },
     kanegosyo: { to: '/about/kanegosyo', label: t('arena.how') },
     kasosyo: stage >= 3 ? { to: '/invest', label: t('hakbang.plan_first_jvs') } : { to: '/sumali', label: t('hakbang.hero_join') },
   }[place.id]
-  const go = () => (action.sheet ? setSheet('sedpi') : nav(action.to))
+  const open = () => { setCard(true); if (place.id === 'sedpi') set({ watched: true }) }
+  const go = () => (action.sheet ? open() : nav(action.to))
+  const steps = [state.watched, done > 0, stage >= 3, stage >= 4]
   const bar = {
-    sedpi: null,
+    sedpi: { value: steps.filter(Boolean).length / 4, left: t('arena.steps'), right: `${steps.filter(Boolean).length}/4` },
     usapang: { value: done / lessons.length, left: t('course.progress'), right: `${done}/${lessons.length}` },
-    kanegosyo: null,
-    // four steps to a first JVS: start, learn, join, invest
+    // KaNegosyo and KaSosyo grow in four steps: start, learn, join, invest
+    kanegosyo: { value: (stage - 1) / 3, left: t('arena.grows'), right: `${t('arena.stage')} ${stage}/4` },
     kasosyo: { value: (stage - 1) / 3, left: t(`hakbang.stage_${stage}`), right: t('arena.goal') },
   }[place.id]
+  const tiles: Record<'sedpi' | 'kanegosyo' | 'kasosyo', { colour: string; items: TileItem[] }> = {
+    sedpi: { colour: 'bg-[#00918f]', items: [
+      { icon: Play, label: t('arena.watch'), run: open, done: steps[0] },
+      { icon: BookOpen, label: t('arena.learn'), to: '/aralin', done: steps[1] },
+      { icon: UserPlus, label: t('arena.join'), to: '/sumali', done: steps[2] },
+      { icon: Sprout, label: t('arena.invest'), to: stage >= 3 ? '/invest' : '/sumali', done: steps[3] },
+    ] },
+    kanegosyo: { colour: 'bg-[#d4161d]', items: [
+      { icon: Info, label: t('arena.how_short'), to: '/about/kanegosyo' },
+      { icon: Store, label: t('arena.stories'), to: '/app/kwento' },
+      { icon: MessageCircle, label: t('arena.ask'), run: messenger },
+      { icon: UserPlus, label: t('arena.join'), to: '/sumali' },
+    ] },
+    kasosyo: { colour: 'bg-[#2e7d32]', items: [
+      { icon: Info, label: t('arena.about'), to: '/about/kasosyo' },
+      { icon: UserPlus, label: t('arena.join'), to: '/sumali', done: stage >= 3 },
+      { icon: Sprout, label: t('arena.first_jvs'), to: stage >= 3 ? '/invest' : '/sumali', done: stage >= 4 },
+      { icon: Wallet, label: t('arena.savings'), to: '/app' },
+    ] },
+  }
 
   return (
     <Screen className="fit arena-bg">
@@ -214,7 +288,7 @@ export default function Hakbang() {
             <button
               key={p.id}
               aria-label={p.name}
-              onClick={() => { if (!swiped.current) { if (spot) setAt(i); else go() } }}
+              onClick={() => { if (!swiped.current) { if (spot) setAt(i); else open() } }}
               className={`absolute inset-x-1 bottom-4 top-[7%] flex origin-center items-end justify-center [container-type:size] transition-transform duration-500 ease-out ${spots[spot]}`}
             >
               <Island name={`${p.id}-${grow[p.id]}` as keyof typeof sizes} logo={p.logo} />
@@ -234,37 +308,46 @@ export default function Hakbang() {
           {/* the SEDPI logo already spells its name */}
           <img src={`${import.meta.env.BASE_URL}photos/${place.logo}`} alt={place.id === 'sedpi' ? place.name : ''} className="h-6 w-auto" /> {place.id !== 'sedpi' && place.name}
         </h1>
-        {bar ? (
-          <div className="w-full text-white">
-            <div className="flex justify-between text-[12px] font-bold"><span>{bar.left}</span><span className="text-[#ffcf02]">{bar.right}</span></div>
-            <div className="mt-0.5 h-3 border-2 border-black bg-black/40" role="progressbar" aria-label={bar.left} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(bar.value * 100)}>
-              <div className="h-full bg-[#7ed321]" style={{ width: `${bar.value * 100}%` }} />
-            </div>
+        <div className="w-full text-white">
+          <div className="flex justify-between text-[12px] font-bold"><span>{bar.left}</span><span className="text-[#ffcf02]">{bar.right}</span></div>
+          <div className="mt-0.5 h-3 border-2 border-black bg-black/40" role="progressbar" aria-label={bar.left} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(bar.value * 100)}>
+            <div className="h-full bg-[#7ed321]" style={{ width: `${bar.value * 100}%` }} />
           </div>
-        ) : (
-          <p className="text-center text-[13px] font-bold text-white">{t(place.id === 'sedpi' ? 'arena.sedpi_line' : 'about.kanegosyo_line')}</p>
-        )}
-        {place.id === 'usapang' && (
+        </div>
+        {place.id === 'usapang' ? (
           // the same SEXY badges as on the lessons screen; tap one for its lessons
-          <div className="w-full [text-shadow:0_1px_2px_rgb(0_0_0/.6)]" aria-label={t('hakbang.badges_title')}>
+          <div className="w-full" aria-label={t('hakbang.badges_title')}>
             <Badges onPick={setSheet} />
           </div>
+        ) : (
+          <Tiles {...tiles[place.id]} />
         )}
         <button onClick={go} className={`${block} min-h-12 w-full max-w-[300px] gap-2 bg-[#ffb31a] text-[17px] text-[#14294a] [text-shadow:none]`}>
           {action.sheet && <Play size={16} fill="currentColor" />} {action.label}
         </button>
       </div>
 
-      {sheet === 'sedpi' && (
-        <Sheet title={t('hakbang.sedpi_video')} onClose={() => setSheet(null)}>
-          <iframe className="aspect-video w-full" src={embed('TP02AggWXGo')} title={t('hakbang.sedpi_video')} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
-          <p className="px-5 pt-4 text-[15px] leading-relaxed">{t('hakbang.hero_overview')}</p>
-          <div className="px-4 pt-4">
-            <Link to="/sumali" className={`${block} min-h-12 bg-[#f8961d] text-[#14294a]`}>{t('hakbang.hero_join')}</Link>
+      {card && (
+        <Popup title={place.name} logo={place.logo} onClose={() => setCard(false)}>
+          {place.id === 'sedpi' ? (
+            <>
+              <iframe className="aspect-video w-full border-b-[3px] border-black" src={embed('TP02AggWXGo')} title={t('hakbang.sedpi_video')} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+              <p className="px-5 pt-4 text-[15px] leading-relaxed">{t('hakbang.hero_overview')}</p>
+            </>
+          ) : (
+            <>
+              <div className="mx-auto mt-2 h-[230px] w-[78%] [container-type:size]">
+                <span className="flex size-full items-end justify-center"><Island name={`${place.id}-${grow[place.id]}` as keyof typeof sizes} logo={place.logo} /></span>
+              </div>
+              <p className="px-5 pt-1 text-center text-[15px] leading-relaxed">{t(`about.${place.id}_line` as 'about.usapang_line')}</p>
+            </>
+          )}
+          <div className="grid gap-2 px-4 pt-4">
+            <Link to={place.id === 'sedpi' ? '/sumali' : action.to} className={`${block} min-h-12 bg-[#ffb31a] text-[16px] text-[#14294a]`}>{place.id === 'sedpi' ? t('hakbang.hero_join') : action.label}</Link>
           </div>
-        </Sheet>
+        </Popup>
       )}
-      {sheet && sheet !== 'sedpi' && (
+      {sheet && (
         <Sheet title={`${SEXY[sheet.letter].word} · ${tx(sheet.title)}`} onClose={() => setSheet(null)}>
           <div className="flex items-center gap-3 px-4 pt-3">
             <SexyBadge letter={sheet.letter} size="lg" />

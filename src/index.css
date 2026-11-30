@@ -92,6 +92,12 @@ h1, h2, h3, .font-display {
 .float { animation: float 4s ease-in-out infinite; }
 @keyframes wave { 0%, 100% { transform: translateY(calc(var(--lift) * -1)); filter: brightness(1); } 50% { transform: translateY(var(--lift)); filter: brightness(.86); } }
 .wave { animation: wave 1.3s ease-in-out infinite; }
+/* island card: pops open with a little bounce, like a game window */
+@keyframes pop { 0% { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 80% { transform: scale(.97); } 100% { transform: scale(1); } }
+@keyframes fade { from { opacity: 0; } }
+.popup[open] { animation: pop .38s cubic-bezier(.2, .9, .3, 1.2); }
+.popup[open]::backdrop { animation: fade .25s ease-out; }
+
 /* townsfolk: pace from --x0,--y0 to --x1,--y1 and back; frames step through a 16-frame walk, rows switch facing */
 @keyframes pace { 0%, 100% { left: var(--x0); top: var(--y0); } 50% { left: var(--x1); top: var(--y1); } }
 .walker { animation: pace linear infinite; }
