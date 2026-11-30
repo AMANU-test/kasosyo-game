@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import sizes from '../data/islands.json'
-import { BookOpen, Check, Compass, HelpCircle, ChevronLeft, ChevronRight, Info, MessageCircle, Play, Sprout, Store, UserPlus, Wallet, X, type LucideIcon } from 'lucide-react'
+import { BookOpen, Check, Compass, HelpCircle, Info, MessageCircle, Play, Sprout, Store, UserPlus, Wallet, X, type LucideIcon } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Photo, Screen, SEXY, SexyBadge, TopBar, useMessenger } from '../components/ui'
 import { doneCount, lessons, nextLesson, thumb, units, type Unit } from '../data/syllabus'
@@ -307,7 +307,12 @@ export default function Hakbang() {
       <section
         aria-roledescription="carousel"
         className="relative min-h-0 flex-1 touch-pan-y select-none overflow-hidden"
-        onPointerDown={e => { e.stopPropagation(); startX.current = e.clientX; swiped.current = false }}
+        onPointerDown={e => {
+          // swipes that start near the screen's edges move between tabs; the middle turns the islands
+          const r = e.currentTarget.getBoundingClientRect()
+          if (e.clientX - r.left < r.width * 0.15 || r.right - e.clientX < r.width * 0.15) { startX.current = null; return }
+          e.stopPropagation(); startX.current = e.clientX; swiped.current = false
+        }}
         onPointerUp={e => {
           const dx = startX.current === null ? 0 : e.clientX - startX.current
           if (Math.abs(dx) > 40) { swiped.current = true; turn(dx < 0 ? 1 : -1) }
@@ -330,8 +335,8 @@ export default function Hakbang() {
           )
         })}
         {[-1, 1].map(d => (
-          <button key={d} onClick={() => turn(d)} aria-label={t(d < 0 ? 'arena.prev' : 'arena.more')} className={`${block} absolute top-1/2 z-20 size-10 bg-white text-ink ${d < 0 ? 'left-2' : 'right-2'}`}>
-            {d < 0 ? <ChevronLeft size={22} /> : <ChevronRight size={22} />}
+          <button key={d} onClick={() => turn(d)} aria-label={t(d < 0 ? 'arena.prev' : 'arena.more')} className={`absolute top-1/2 z-20 grid size-11 -translate-y-1/2 place-items-center ${d < 0 ? 'left-1' : 'right-1'}`}>
+            <span className={`nudge block h-7 w-5 bg-white/70 drop-shadow-[0_2px_0_rgb(0_0_0/.35)] ${d < 0 ? 'nudge-left [clip-path:polygon(100%_0,0_50%,100%_100%)]' : '[clip-path:polygon(0_0,100%_50%,0_100%)]'}`} />
           </button>
         ))}
         {/* shortcuts stacked in the top-right corner of the sky */}

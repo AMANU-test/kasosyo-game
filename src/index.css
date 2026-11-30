@@ -115,6 +115,13 @@ h1, h2, h3, .font-display {
 .in-right { animation: in-right .32s cubic-bezier(.2, .8, .3, 1); }
 .in-left { animation: in-left .32s cubic-bezier(.2, .8, .3, 1); }
 
+/* island arrows: soft triangles that nudge the way they point */
+@keyframes nudge { 50% { transform: translateX(5px); } }
+.nudge { animation: nudge 1.2s ease-in-out infinite; }
+.nudge-left { animation-direction: reverse; }
+@keyframes nudge-l { 50% { transform: translateX(-5px); } }
+.nudge-left { animation-name: nudge-l; animation-direction: normal; }
+
 /* townsfolk: pace from --x0,--y0 to --x1,--y1 and back; frames step through a 16-frame walk, rows switch facing */
 @keyframes pace { 0%, 100% { left: var(--x0); top: var(--y0); } 50% { left: var(--x1); top: var(--y1); } }
 .walker { animation: pace linear infinite; }
