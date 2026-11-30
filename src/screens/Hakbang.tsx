@@ -304,7 +304,7 @@ export default function Hakbang() {
 
       {/* Same height on every island, so the island never jumps */}
       <div className="flex h-[222px] shrink-0 bg-gradient-to-t from-[#0f2f52]/80 via-[#0f2f52]/45 to-transparent [text-shadow:0_1px_2px_rgb(0_0_0/.6)] flex-col items-center justify-end gap-2 px-4 pb-4 [@media(max-height:700px)]:h-[196px] [@media(max-height:700px)]:gap-1.5">
-        <h1 className={`${block} gap-2 bg-[#fdf3dc] px-5 py-1 text-[19px] text-ink [text-shadow:none]`} aria-live="polite">
+        <h1 className={`${block} min-h-10 gap-2 bg-[#fdf3dc] px-5 py-1 text-[19px] text-ink [text-shadow:none]`} aria-live="polite">
           {/* the SEDPI logo already spells its name */}
           <img src={`${import.meta.env.BASE_URL}photos/${place.logo}`} alt={place.id === 'sedpi' ? place.name : ''} className="h-6 w-auto" /> {place.id !== 'sedpi' && place.name}
         </h1>
