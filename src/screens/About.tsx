@@ -4,7 +4,7 @@ import type { PhotoSlot } from '../data/photos'
 import { useT, type CopyKey } from '../state'
 import { Video } from './Course'
 
-const programs = [
+export const programs = [
   { id: 'usapang', name: 'Usapang Pera', logo: 'mark-usapang.png', photo: 'vince-ofw', to: '/aralin', video: '',  line: 'about.usapang_line', source: 'https://sedpi.com/' },
   { id: 'kanegosyo', name: 'KaNegosyo', logo: 'mark-kanegosyo.png', photo: 'kanegosyo-staff', to: '/app/kwento', video: '3tuHx6yZlEM', line: 'about.kanegosyo_line', source: 'https://sedpi.com/en/sedpi-kanegosyo-opens-17th-branch-expanding-support-for-nanoenterprises/' },
   { id: 'kasosyo', name: 'KaSosyo', logo: 'mark-kasosyo.png', photo: 'sedpi-community', to: '/sumali', video: 'mwtleYBpgZs', line: 'about.kasosyo_line', source: 'https://sedpi.com/en/about-us/sedpi-sri-frequently-asked-questions-faqs/' },

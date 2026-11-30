@@ -161,7 +161,7 @@ function Holdings({ fresh }: { fresh: boolean }) {
 
 /* ---------- G. Kwento ---------- */
 
-const stories = [
+export const stories = [
   { video: '3tuHx6yZlEM', title: 'dashboard.video1' },
   { video: '-s1o6LdN5IU', title: 'dashboard.video2' },
   { video: 'mwtleYBpgZs', title: 'dashboard.video3' },

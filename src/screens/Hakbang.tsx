@@ -2,10 +2,12 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import sizes from '../data/islands.json'
 import { BookOpen, Check, ChevronLeft, ChevronRight, Info, MessageCircle, Play, Sprout, Store, UserPlus, Wallet, X, type LucideIcon } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Screen, SEXY, SexyBadge, TopBar, useMessenger } from '../components/ui'
-import { doneCount, lessons, nextLesson, units, type Unit } from '../data/syllabus'
-import { embed } from './Course'
-import { treeStage, useDemo, useT } from '../state'
+import { Photo, Screen, SEXY, SexyBadge, TopBar, useMessenger } from '../components/ui'
+import { doneCount, lessons, nextLesson, thumb, units, type Unit } from '../data/syllabus'
+import { embed, Video } from './Course'
+import { programs } from './About'
+import { stories } from './Dashboard'
+import { peso, treeStage, useDemo, useT } from '../state'
 
 const tile = { S: 'bg-[#00918f]', E: 'bg-[#8a5882]', X: 'bg-[#e0601f]', Y: 'bg-[#d4161d]' } as const
 
@@ -54,30 +56,10 @@ export function Badges({ onPick }: { onPick?: (u: Unit) => void }) {
 /** Blocky button, like the island: square corners, dark outline, a solid side underneath. */
 const block = 'pixel flex items-center justify-center font-extrabold active:translate-y-0.5'
 
-/** A sheet that slides over the arena (native dialog: Esc and focus come free). */
-function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
-  const { t } = useT()
-  const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => { ref.current?.showModal() }, [])
-  return (
-    <dialog
-      ref={ref}
-      onClose={onClose}
-      onClick={e => { if (e.target === ref.current) onClose() }}
-      aria-label={title}
-      className="mx-auto mb-0 mt-auto max-h-[88dvh] w-full max-w-[430px] overflow-y-auto rounded-t-3xl bg-paper p-0 text-ink backdrop:bg-black/60"
-    >
-      <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-line bg-paper px-4 py-2">
-        <h2 className="text-[18px] font-extrabold leading-tight">{title}</h2>
-        <button onClick={onClose} aria-label={t('arena.close')} className="grid size-11 shrink-0 place-items-center rounded-full"><X size={22} /></button>
-      </div>
-      <div className="pb-6">{children}</div>
-    </dialog>
-  )
-}
+type Pop = { k: 'island' | 'learn' | 'join' | 'invest' | 'stories' | 'ask' | 'savings' } | { k: 'unit'; u: Unit } | { k: 'about'; id: 'kanegosyo' | 'kasosyo' }
 
 /** The island card: pops up from the middle like a game window, with a red X in the corner. */
-function Popup({ title, logo, onClose, children }: { title: string; logo: string; onClose: () => void; children: ReactNode }) {
+function Popup({ title, logo, onClose, children }: { title: string; logo?: string; onClose: () => void; children: ReactNode }) {
   const { t } = useT()
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => { ref.current?.showModal() }, [])
@@ -91,7 +73,7 @@ function Popup({ title, logo, onClose, children }: { title: string; logo: string
     >
       <div className="pixel relative max-h-[86dvh] overflow-y-auto bg-[#e4eff8] pb-4 text-ink">
         <div className="flex items-center gap-2 border-b-[3px] border-black bg-[#10263f] px-4 py-3 pr-14 text-white">
-          <img src={`${import.meta.env.BASE_URL}photos/${logo}`} alt="" className={`h-7 w-auto ${logo === 'sedpi-logo.png' ? 'brightness-0 invert' : ''}`} />
+          {logo && <img src={`${import.meta.env.BASE_URL}photos/${logo}`} alt="" className={`h-7 w-auto ${logo === 'sedpi-logo.png' ? 'brightness-0 invert' : ''}`} />}
           <h2 className="text-[19px] font-extrabold leading-tight">{logo === 'sedpi-logo.png' ? '' : title}</h2>
         </div>
         {children}
@@ -215,8 +197,8 @@ export default function Hakbang() {
   const nav = useNavigate()
   const { set } = useDemo()
   const messenger = useMessenger()
-  const [sheet, setSheet] = useState<Unit | null>(null)
-  const [card, setCard] = useState(false)
+  // which game window is open: the island card, a unit's lessons, or one of the four buttons
+  const [pop, setPop] = useState<Pop | null>(null)
   const [at, setAt] = useState(0)
   const startX = useRef<number | null>(null)
   const swiped = useRef(false)
@@ -235,7 +217,7 @@ export default function Hakbang() {
     kanegosyo: { to: '/about/kanegosyo', label: t('arena.how') },
     kasosyo: stage >= 3 ? { to: '/invest', label: t('hakbang.plan_first_jvs') } : { to: '/sumali', label: t('hakbang.hero_join') },
   }[place.id]
-  const open = () => { setCard(true); if (place.id === 'sedpi') set({ watched: true }) }
+  const open = () => { setPop({ k: 'island' }); if (place.id === 'sedpi') set({ watched: true }) }
   const go = () => (action.sheet ? open() : nav(action.to))
   const steps = [state.watched, done > 0, stage >= 3, stage >= 4]
   const bar = {
@@ -248,21 +230,21 @@ export default function Hakbang() {
   const tiles: Record<'sedpi' | 'kanegosyo' | 'kasosyo', { colour: string; items: TileItem[] }> = {
     sedpi: { colour: 'bg-[#00918f]', items: [
       { icon: Play, label: t('arena.watch'), run: open, done: steps[0] },
-      { icon: BookOpen, label: t('arena.learn'), to: '/aralin', done: steps[1] },
-      { icon: UserPlus, label: t('arena.join'), to: '/sumali', done: steps[2] },
-      { icon: Sprout, label: t('arena.invest'), to: stage >= 3 ? '/invest' : '/sumali', done: steps[3] },
+      { icon: BookOpen, label: t('arena.learn'), run: () => setPop({ k: 'learn' }), done: steps[1] },
+      { icon: UserPlus, label: t('arena.join'), run: () => setPop({ k: 'join' }), done: steps[2] },
+      { icon: Sprout, label: t('arena.invest'), run: () => setPop({ k: 'invest' }), done: steps[3] },
     ] },
     kanegosyo: { colour: 'bg-[#d4161d]', items: [
-      { icon: Info, label: t('arena.how_short'), to: '/about/kanegosyo' },
-      { icon: Store, label: t('arena.stories'), to: '/app/kwento' },
-      { icon: MessageCircle, label: t('arena.ask'), run: messenger },
-      { icon: UserPlus, label: t('arena.join'), to: '/sumali' },
+      { icon: Info, label: t('arena.how_short'), run: () => setPop({ k: 'about', id: 'kanegosyo' }) },
+      { icon: Store, label: t('arena.stories'), run: () => setPop({ k: 'stories' }) },
+      { icon: MessageCircle, label: t('arena.ask'), run: () => setPop({ k: 'ask' }) },
+      { icon: UserPlus, label: t('arena.join'), run: () => setPop({ k: 'join' }) },
     ] },
     kasosyo: { colour: 'bg-[#2e7d32]', items: [
-      { icon: Info, label: t('arena.about'), to: '/about/kasosyo' },
-      { icon: UserPlus, label: t('arena.join'), to: '/sumali', done: stage >= 3 },
-      { icon: Sprout, label: t('arena.first_jvs'), to: stage >= 3 ? '/invest' : '/sumali', done: stage >= 4 },
-      { icon: Wallet, label: t('arena.savings'), to: '/app' },
+      { icon: Info, label: t('arena.about'), run: () => setPop({ k: 'about', id: 'kasosyo' }) },
+      { icon: UserPlus, label: t('arena.join'), run: () => setPop({ k: 'join' }), done: stage >= 3 },
+      { icon: Sprout, label: t('arena.first_jvs'), run: () => setPop({ k: 'invest' }), done: stage >= 4 },
+      { icon: Wallet, label: t('arena.savings'), run: () => setPop({ k: 'savings' }) },
     ] },
   }
 
@@ -317,7 +299,7 @@ export default function Hakbang() {
         {place.id === 'usapang' ? (
           // the same SEXY badges as on the lessons screen; tap one for its lessons
           <div className="w-full" aria-label={t('hakbang.badges_title')}>
-            <Badges onPick={setSheet} />
+            <Badges onPick={u => setPop({ k: 'unit', u })} />
           </div>
         ) : (
           <Tiles {...tiles[place.id]} />
@@ -327,50 +309,184 @@ export default function Hakbang() {
         </button>
       </div>
 
-      {card && (
-        <Popup title={place.name} logo={place.logo} onClose={() => setCard(false)}>
-          {place.id === 'sedpi' ? (
-            <>
-              <iframe className="aspect-video w-full border-b-[3px] border-black" src={embed('TP02AggWXGo')} title={t('hakbang.sedpi_video')} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
-              <p className="px-5 pt-4 text-[15px] leading-relaxed">{t('hakbang.hero_overview')}</p>
-            </>
-          ) : (
-            <>
-              <div className="mx-auto mt-2 h-[230px] w-[78%] [container-type:size]">
-                <span className="flex size-full items-end justify-center"><Island name={`${place.id}-${grow[place.id]}` as keyof typeof sizes} logo={place.logo} /></span>
+      {pop && (() => {
+        const close = () => setPop(null)
+        const cta = (label: string, run: () => void) => <button onClick={run} className={`${block} mx-4 mt-4 min-h-12 w-[calc(100%-32px)] bg-[#ffb31a] text-[16px] text-[#14294a]`}>{label}</button>
+        const card = 'pixel mx-4 bg-white'
+        switch (pop.k) {
+          case 'island': return (
+            <Popup title={place.name} logo={place.logo} onClose={close}>
+              {place.id === 'sedpi' ? (
+                <>
+                  <iframe className="aspect-video w-full border-b-[3px] border-black" src={embed('TP02AggWXGo')} title={t('hakbang.sedpi_video')} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+                  <p className="px-5 pt-4 text-[15px] leading-relaxed">{t('hakbang.hero_overview')}</p>
+                  {cta(t('hakbang.hero_join'), () => setPop({ k: 'join' }))}
+                </>
+              ) : (
+                <>
+                  <div className="mx-auto mt-2 h-[230px] w-[78%] [container-type:size]">
+                    <span className="flex size-full items-end justify-center"><Island name={`${place.id}-${grow[place.id]}` as keyof typeof sizes} logo={place.logo} /></span>
+                  </div>
+                  <p className="px-5 pt-1 text-center text-[15px] leading-relaxed">{t(`about.${place.id}_line` as 'about.usapang_line')}</p>
+                  {cta(action.label, () => nav(action.to))}
+                </>
+              )}
+            </Popup>
+          )
+          case 'about': {
+            const p = programs.find(x => x.id === pop.id)!
+            return (
+              <Popup title={p.name} logo={p.logo} onClose={close}>
+                <Photo slot={p.photo} quiet className="h-40 border-b-[3px] border-black" />
+                <h3 className="px-5 pt-4 text-[20px] font-extrabold leading-tight">{t(`about.${p.id}_title`)}</h3>
+                <p className="px-5 pt-2 text-[14.5px] leading-relaxed">{t(`about.${p.id}_body`)}</p>
+                <ul className="grid grid-cols-3 gap-2 px-4 pt-4">
+                  {([1, 2, 3] as const).map(n => {
+                    const [figure, label] = t(`about.${p.id}_f${n}`).split('|')
+                    return (
+                      <li key={n} className="pixel bg-[#10263f] p-2 text-white">
+                        <p className="font-display text-[17px] font-extrabold leading-tight text-[#ffcf02]">{figure}</p>
+                        <p className="mt-0.5 text-[11px] leading-snug">{label}</p>
+                      </li>
+                    )
+                  })}
+                </ul>
+                {p.id === 'kasosyo' ? cta(t('arena.join'), () => setPop({ k: 'join' })) : cta(t('arena.stories'), () => setPop({ k: 'stories' }))}
+                <a href={p.source} target="_blank" rel="noreferrer" className="mt-2 block text-center text-[12.5px] text-muted underline">{t('about.source')}</a>
+              </Popup>
+            )
+          }
+          case 'stories': return (
+            <Popup title={t('dashboard.watch_their_stories')} logo="mark-kanegosyo.png" onClose={close}>
+              <div className="grid grid-cols-2 gap-2 px-4 pt-4">
+                {(['stat_partners', 'stat_lent'] as const).map(k => (
+                  <div key={k} className="pixel bg-[#d4161d] p-3 text-white">
+                    <p className="font-display text-[24px] font-extrabold leading-tight text-[#ffcf02]">{t(`dashboard.${k}`)}</p>
+                    <p className="text-[12px] leading-snug">{t(`dashboard.${k}_label`)}</p>
+                  </div>
+                ))}
               </div>
-              <p className="px-5 pt-1 text-center text-[15px] leading-relaxed">{t(`about.${place.id}_line` as 'about.usapang_line')}</p>
-            </>
-          )}
-          <div className="grid gap-2 px-4 pt-4">
-            <Link to={place.id === 'sedpi' ? '/sumali' : action.to} className={`${block} min-h-12 bg-[#ffb31a] text-[16px] text-[#14294a]`}>{place.id === 'sedpi' ? t('hakbang.hero_join') : action.label}</Link>
-          </div>
-        </Popup>
-      )}
-      {sheet && (
-        <Sheet title={`${SEXY[sheet.letter].word} · ${tx(sheet.title)}`} onClose={() => setSheet(null)}>
-          <div className="flex items-center gap-3 px-4 pt-3">
-            <SexyBadge letter={sheet.letter} size="lg" />
-            <p className="text-[14px] leading-snug">
-              <b className="block">{tx(sheet.badge)}</b>
-              {t(`course.sexy_${sheet.letter.toLowerCase() as 's' | 'e' | 'x' | 'y'}`)}
-            </p>
-          </div>
-          <ul className="grid gap-2 px-4 pt-3">
-            {sheet.lessons.map(l => (
-              <li key={l.id}>
-                <Link to={`/aralin/${l.id}`} className="flex min-h-12 items-center gap-3 pixel bg-card px-3 py-2 text-[14px] font-semibold leading-snug">
-                  <span className={`grid size-7 shrink-0 place-items-center rounded-full ${state.lessonsDone.includes(l.id) ? 'bg-[#2e7d32] text-white' : 'bg-placeholder'}`}>
-                    {state.lessonsDone.includes(l.id) ? <Check size={16} /> : <Play size={12} fill="currentColor" />}
+              <div className="grid gap-3 px-4 pt-4">
+                {stories.map(v => (
+                  <div key={v.video} className={`${card} overflow-hidden !mx-0`}>
+                    <Video id={v.video} title={t(v.title)} />
+                    <p className="px-3 py-2 text-[14px] font-semibold leading-snug">{t(v.title)}</p>
+                  </div>
+                ))}
+              </div>
+            </Popup>
+          )
+          case 'ask': return (
+            <Popup title={t('ui.chat_with_zion')} onClose={close}>
+              <div className="flex items-start gap-3 px-5 pt-5">
+                <span className="grid size-14 shrink-0 place-items-center rounded-xl border-[2.5px] border-black bg-[#ffcf02]"><MessageCircle size={28} /></span>
+                <p className="text-[14.5px] leading-relaxed">{t('ui.zion_is_sedpi_coops_member_relations')}</p>
+              </div>
+              {cta(t('ui.message_zion'), () => { messenger(); close() })}
+            </Popup>
+          )
+          case 'learn': {
+            return (
+              <Popup title="Usapang Pera" logo="mark-usapang.png" onClose={close}>
+                <div className="px-4 pt-4">
+                  <div className="flex justify-between text-[12.5px] font-bold"><span>{t('course.progress')}</span><span>{done}/{lessons.length}</span></div>
+                  <div className="mt-0.5 h-3 border-2 border-black bg-[#163a5c]"><div className="h-full bg-[#7ed321]" style={{ width: `${(done / lessons.length) * 100}%` }} /></div>
+                </div>
+                <button onClick={() => nav(`/aralin/${lesson.id}`)} className="pixel mx-4 mt-4 flex w-[calc(100%-32px)] items-center gap-3 bg-white p-2 text-left">
+                  <img src={thumb(lesson.video)} alt="" className="h-14 w-20 shrink-0 rounded-md border-2 border-black object-cover" />
+                  <span className="flex-1">
+                    <span className="block text-[11px] font-bold uppercase text-muted">{t('arena.continue')}</span>
+                    <span className="block text-[14.5px] font-extrabold leading-snug">{tx(lesson.title)}</span>
                   </span>
-                  {tx(l.title)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link to={`/aralin/quiz/${sheet.id}`} className="mx-4 mt-3 flex min-h-12 items-center justify-center rounded-full bg-[#274b7f] text-[14.5px] font-bold text-white">{t('course.unit_quiz')}</Link>
-        </Sheet>
-      )}
+                  <Play size={18} fill="currentColor" className="mr-1 shrink-0" />
+                </button>
+                <ul className="grid gap-2 px-4 pt-3">
+                  {units.map(u => (
+                    <li key={u.id}>
+                      <button onClick={() => setPop({ k: 'unit', u })} className="pixel flex w-full items-center gap-3 bg-white p-2 text-left">
+                        <span className={`grid size-10 shrink-0 place-items-center rounded-lg border-2 border-black font-display text-[18px] font-extrabold text-white ${tile[u.letter]}`}>{u.letter}</span>
+                        <span className="flex-1 text-[14px] font-bold leading-snug">{tx(u.title)}</span>
+                        <span className="text-[12px] font-bold text-muted">{u.lessons.filter(l => state.lessonsDone.includes(l.id)).length}/{u.lessons.length}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </Popup>
+            )
+          }
+          case 'unit': {
+            const u = pop.u
+            return (
+              <Popup title={`${SEXY[u.letter].word} · ${tx(u.title)}`} onClose={close}>
+                <div className="flex items-center gap-3 px-4 pt-4">
+                  <span className={`grid size-12 shrink-0 place-items-center rounded-xl border-[2.5px] border-black font-display text-[22px] font-extrabold text-white ${tile[u.letter]}`}>{u.letter}</span>
+                  <p className="text-[14px] leading-snug"><b className="block">{tx(u.badge)}</b>{t(`course.sexy_${u.letter.toLowerCase() as 's' | 'e' | 'x' | 'y'}`)}</p>
+                </div>
+                <ul className="grid gap-2 px-4 pt-3">
+                  {u.lessons.map(l => (
+                    <li key={l.id}>
+                      <Link to={`/aralin/${l.id}`} className="pixel flex min-h-12 items-center gap-3 bg-white px-3 py-2 text-[14px] font-semibold leading-snug">
+                        <span className={`grid size-7 shrink-0 place-items-center rounded-full ${state.lessonsDone.includes(l.id) ? 'bg-[#2e7d32] text-white' : 'bg-placeholder'}`}>
+                          {state.lessonsDone.includes(l.id) ? <Check size={16} /> : <Play size={12} fill="currentColor" />}
+                        </span>
+                        {tx(l.title)}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                {cta(t('course.unit_quiz'), () => nav(`/aralin/quiz/${u.id}`))}
+              </Popup>
+            )
+          }
+          case 'join': return (
+            <Popup title={t('sumali.join_kasosyo')} logo="mark-kasosyo.png" onClose={close}>
+              <ol className="grid grid-cols-4 gap-2 px-4 pt-5">
+                {(['learn', 'you', 'terms', 'pay'] as const).map((k, i) => (
+                  <li key={k} className="flex flex-col items-center gap-1 text-center">
+                    <span className={`grid size-11 place-items-center rounded-xl border-[2.5px] border-black font-display text-[18px] font-extrabold text-white ${stage >= 3 ? 'bg-[#2e7d32]' : 'bg-[#163a5c]'}`}>{stage >= 3 ? <Check size={20} /> : i + 1}</span>
+                    <span className="text-[12px] font-bold">{t(`sumali.${k}`)}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="px-5 pt-4 text-[14.5px] leading-relaxed">{t('hakbang.free_desc')}</p>
+              {stage >= 3 ? cta(t('arena.first_jvs'), () => setPop({ k: 'invest' })) : cta(t('hakbang.hero_join'), () => nav('/sumali'))}
+            </Popup>
+          )
+          case 'invest': return (
+            <Popup title={t('arena.first_jvs')} logo="mark-kasosyo.png" onClose={close}>
+              <div className="mx-auto mt-2 h-[190px] w-[64%] [container-type:size]">
+                <span className="flex size-full items-end justify-center"><Island name={`kasosyo-${grow.kasosyo}` as keyof typeof sizes} logo="mark-kasosyo.png" /></span>
+              </div>
+              <h3 className="px-5 pt-2 text-center text-[19px] font-extrabold">{t('hakbang.plan_first_jvs')}</h3>
+              <p className="px-5 pt-1 text-center text-[14.5px] leading-relaxed">{t(stage >= 3 ? 'hakbang.plan_first_jvs_desc' : 'locked.body')}</p>
+              {stage >= 3 ? cta(t('arena.first_jvs'), () => nav('/invest')) : cta(t('arena.join'), () => setPop({ k: 'join' }))}
+            </Popup>
+          )
+          case 'savings': return (
+            <Popup title={t('dashboard.your_investments')} logo="mark-kasosyo.png" onClose={close}>
+              {stage >= 3 ? (
+                <>
+                  <div className="pixel mx-4 mt-4 bg-[#2e7d32] p-4 text-white">
+                    <p className="text-[13px] font-bold">{t('dashboard.total_in_kasosyo')}</p>
+                    <p className="font-display text-[30px] font-extrabold">{peso(1000 + (state.jvs?.amount ?? 0))}</p>
+                  </div>
+                  <ul className="grid gap-2 px-4 pt-3">
+                    <li className="pixel flex justify-between bg-white p-3 text-[14px] font-bold"><span>Share capital</span><span>{peso(1000)}</span></li>
+                    {state.jvs && <li className="pixel flex justify-between bg-white p-3 text-[14px] font-bold"><span>JVS</span><span>{peso(state.jvs.amount)}</span></li>}
+                  </ul>
+                  {state.jvs ? cta(t('arena.savings'), () => nav('/app')) : cta(t('arena.first_jvs'), () => setPop({ k: 'invest' }))}
+                </>
+              ) : (
+                <>
+                  <h3 className="px-5 pt-5 text-[19px] font-extrabold leading-tight">{t('locked.title')}</h3>
+                  <p className="px-5 pt-2 text-[14.5px] leading-relaxed">{t('locked.body')}</p>
+                  {cta(t('arena.join'), () => setPop({ k: 'join' }))}
+                </>
+              )}
+            </Popup>
+          )
+        }
+      })()}
     </Screen>
   )
 }
