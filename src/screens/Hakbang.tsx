@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import sizes from '../data/islands.json'
-import { BookOpen, Check, ChevronLeft, ChevronRight, Info, MessageCircle, Play, Sprout, Store, UserPlus, Wallet, X, type LucideIcon } from 'lucide-react'
+import { BookOpen, Check, Compass, Share2, Clapperboard, ChevronLeft, ChevronRight, Info, MessageCircle, Play, Sprout, Store, UserPlus, Wallet, X, type LucideIcon } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Photo, Screen, SEXY, SexyBadge, TopBar, useMessenger } from '../components/ui'
 import { doneCount, lessons, nextLesson, thumb, units, type Unit } from '../data/syllabus'
-import { embed, Video } from './Course'
+import { Video } from './Course'
 import { programs } from './About'
 import { stories } from './Dashboard'
 import { peso, treeStage, useDemo, useT } from '../state'
@@ -31,10 +31,10 @@ export function Badges({ onPick }: { onPick?: (u: Unit) => void }) {
     <span aria-label={SEXY[u.letter].word} className={`grid size-11 place-items-center rounded-xl border-[2.5px] border-black font-display text-[20px] font-extrabold text-white ${lit ? tile[u.letter] : 'bg-[#163a5c] shadow-[0_4px_0_rgb(0_0_0/.45)]'}`}>{u.letter}</span>
   return (
     <ul ref={list} className={`grid grid-cols-4 gap-2 ${onPick ? '' : 'mt-3'}`}>
-      {units.map(u => {
+      {units.map((u, i) => {
         const done = u.lessons.filter(l => state.lessonsDone.includes(l.id)).length
         return (
-          <li key={u.id}>
+          <li key={u.id} data-tour={onPick ? i + 1 : undefined}>
             <Tag onClick={onPick && (() => onPick(u))} className="flex w-full flex-col items-center gap-1 text-center">
             <span className="relative">
               <span className="block">{face(u, false)}</span>
@@ -56,7 +56,7 @@ export function Badges({ onPick }: { onPick?: (u: Unit) => void }) {
 /** Blocky button, like the island: square corners, dark outline, a solid side underneath. */
 const block = 'pixel flex items-center justify-center font-extrabold active:translate-y-0.5'
 
-type Pop = { k: 'island' | 'learn' | 'join' | 'invest' | 'stories' | 'ask' | 'savings' } | { k: 'unit'; u: Unit } | { k: 'about'; id: 'kanegosyo' | 'kasosyo' }
+type Pop = { k: 'island' | 'learn' | 'join' | 'invest' | 'stories' | 'ask' | 'savings' | 'reel' } | { k: 'unit'; u: Unit } | { k: 'about'; id: 'kanegosyo' | 'kasosyo' }
 
 /** The island card: pops up from the middle like a game window, with a red X in the corner. */
 function Popup({ title, logo, onClose, children }: { title: string; logo?: string; onClose: () => void; children: ReactNode }) {
@@ -83,6 +83,55 @@ function Popup({ title, logo, onClose, children }: { title: string; logo?: strin
   )
 }
 
+/** Round side buttons, like the shortcuts beside a game arena. */
+function Side({ icon: Icon, label, onClick, colour }: { icon: LucideIcon; label: string; onClick: () => void; colour: string }) {
+  return (
+    <button onClick={onClick} className="flex w-[58px] flex-col items-center gap-0.5 active:translate-y-0.5">
+      <span className={`grid size-12 place-items-center rounded-full border-[3px] border-[#ffcf02] text-white shadow-[0_0_0_2.5px_#000,0_4px_0_2px_rgb(0_0_0/.4)] ${colour}`}><Icon size={22} strokeWidth={2.4} /></span>
+      <span className="pixel bg-[#10263f] px-1.5 text-[10.5px] font-extrabold leading-tight text-white">{label}</span>
+    </button>
+  )
+}
+
+/**
+ * Guided tour of an island: dims the screen, spotlights one thing at a time (the island, its four buttons, the main
+ * button) and Sir Vince explains it. Targets are marked with data-tour="0".."5".
+ */
+function Tour({ texts, onDone }: { texts: string[]; onDone: () => void }) {
+  const { t } = useT()
+  const [step, setStep] = useState(0)
+  const [rect, setRect] = useState<DOMRect | null>(null)
+  const [frame, setFrame] = useState<DOMRect | null>(null)
+  useLayoutEffect(() => {
+    const el = document.querySelector(`[data-tour="${step}"]`)
+    setRect(el?.getBoundingClientRect() ?? null)
+    setFrame(document.querySelector('.fit')?.getBoundingClientRect() ?? null)
+  }, [step])
+  const last = step === texts.length - 1
+  const next = () => (last ? onDone() : setStep(step + 1))
+  if (!rect || !frame) return null
+  const pad = 6
+  const below = rect.top < 330
+  return (
+    <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={t('arena.side_guide')} onClick={next}>
+      <span className="spot pointer-events-none absolute rounded-xl border-[3px] border-[#ffcf02] shadow-[0_0_0_9999px_rgb(10_26_46/.74)] transition-all duration-300"
+        style={{ left: rect.left - pad, top: rect.top - pad, width: rect.width + pad * 2, height: rect.height + pad * 2 }} />
+      <div className="window absolute flex gap-2 px-3" key={step}
+        style={{ left: frame.left, width: frame.width, ...(below ? { top: rect.bottom + 14 } : { bottom: window.innerHeight - rect.top + 14 }) }}>
+        <span className="sprite-still mt-auto block h-[54px] w-[42px] shrink-0" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}town/vince.png)` }} />
+        <div className="pixel flex-1 bg-white p-3 text-ink" onClick={e => e.stopPropagation()}>
+          <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#00918f]">Sir Vince · {step + 1}/{texts.length}</p>
+          <p className="mt-0.5 text-[14.5px] font-semibold leading-snug">{texts[step]}</p>
+          <div className="mt-2 flex items-center justify-between">
+            <button onClick={onDone} className="min-h-10 text-[13px] font-bold text-muted underline underline-offset-4">{t('arena.skip')}</button>
+            <button onClick={next} className={`${block} min-h-10 bg-[#ffb31a] px-4 text-[14px] text-[#14294a]`}>{t(last ? 'arena.done' : 'arena.next')}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 type TileItem = { icon: LucideIcon; label: string; to?: string; run?: () => void; done?: boolean }
 
 /** Four square buttons under each island, the same size and place as the SEXY badges on Usapang Pera. */
@@ -90,8 +139,8 @@ function Tiles({ items, colour }: { items: TileItem[]; colour: string }) {
   const nav = useNavigate()
   return (
     <ul className="grid w-full grid-cols-4 gap-2">
-      {items.map(it => (
-        <li key={it.label}>
+      {items.map((it, i) => (
+        <li key={it.label} data-tour={i + 1}>
           <button onClick={() => (it.run ? it.run() : nav(it.to!))} className="flex w-full flex-col items-center gap-1 text-center">
             <span className="relative">
               <span className={`grid size-11 place-items-center rounded-xl border-[2.5px] border-black text-white shadow-[0_4px_0_rgb(0_0_0/.45)] ${it.done === false ? 'bg-[#163a5c]' : colour}`}>
@@ -195,10 +244,11 @@ export default function Hakbang() {
   const { state } = useDemo()
   const { t, tx } = useT()
   const nav = useNavigate()
-  const { set } = useDemo()
+  const { set, toast } = useDemo()
   const messenger = useMessenger()
   // which game window is open: the island card, a unit's lessons, or one of the four buttons
   const [pop, setPop] = useState<Pop | null>(null)
+  const [touring, setTouring] = useState(false)
   const [at, setAt] = useState(0)
   const startX = useRef<number | null>(null)
   const swiped = useRef(false)
@@ -217,6 +267,16 @@ export default function Hakbang() {
     kanegosyo: { to: '/about/kanegosyo', label: t('arena.how') },
     kasosyo: stage >= 3 ? { to: '/invest', label: t('hakbang.plan_first_jvs') } : { to: '/sumali', label: t('hakbang.hero_join') },
   }[place.id]
+  // the phone's own share menu; nothing is sent from here
+  const share = async () => {
+    const url = `${location.origin}${import.meta.env.BASE_URL}hakbang`
+    try {
+      if (navigator.share) await navigator.share({ title: 'SEDPI', url })
+      else { await navigator.clipboard.writeText(url); toast(t('arena.copied')) }
+    } catch { /* share menu closed */ }
+  }
+  const video = { sedpi: 'TP02AggWXGo', usapang: units[0].lessons[0].video, kanegosyo: '3tuHx6yZlEM', kasosyo: 'mwtleYBpgZs' }[place.id]
+  const reel = lessons.find(l => l.id === '1-2')!
   const open = () => { setPop({ k: 'island' }); if (place.id === 'sedpi') set({ watched: true }) }
   const go = () => (action.sheet ? open() : nav(action.to))
   const steps = [state.watched, done > 0, stage >= 3, stage >= 4]
@@ -270,6 +330,7 @@ export default function Hakbang() {
             <button
               key={p.id}
               aria-label={p.name}
+              data-tour={spot === 0 ? 0 : undefined}
               onClick={() => { if (!swiped.current) { if (spot) setAt(i); else open() } }}
               className={`absolute inset-x-1 bottom-4 top-[7%] flex origin-center items-end justify-center [container-type:size] transition-transform duration-500 ease-out ${spots[spot]}`}
             >
@@ -282,6 +343,15 @@ export default function Hakbang() {
             {d < 0 ? <ChevronLeft size={22} /> : <ChevronRight size={22} />}
           </button>
         ))}
+        {/* shortcuts at the bottom corners, where the sky is empty */}
+        <div className="absolute bottom-3 left-1.5 z-20 flex flex-col gap-2">
+          <Side icon={Clapperboard} label={t('arena.side_reel')} colour="bg-[#d4161d]" onClick={() => setPop({ k: 'reel' })} />
+          <Side icon={MessageCircle} label={t('arena.side_ask')} colour="bg-[#8a5882]" onClick={() => setPop({ k: 'ask' })} />
+        </div>
+        <div className="absolute bottom-3 right-1.5 z-20 flex flex-col gap-2">
+          <Side icon={Compass} label={t('arena.side_guide')} colour="bg-[#00918f]" onClick={() => setTouring(true)} />
+          <Side icon={Share2} label={t('arena.side_share')} colour="bg-[#f36b36]" onClick={share} />
+        </div>
       </section>
 
       {/* Same height on every island, so the island never jumps */}
@@ -304,11 +374,12 @@ export default function Hakbang() {
         ) : (
           <Tiles {...tiles[place.id]} />
         )}
-        <button onClick={go} className={`${block} min-h-12 w-full max-w-[300px] gap-2 bg-[#ffb31a] text-[17px] text-[#14294a] [text-shadow:none]`}>
+        <button onClick={go} data-tour={5} className={`${block} min-h-12 w-full max-w-[300px] gap-2 bg-[#ffb31a] text-[17px] text-[#14294a] [text-shadow:none]`}>
           {action.sheet && <Play size={16} fill="currentColor" />} {action.label}
         </button>
       </div>
 
+      {touring && <Tour key={place.id} texts={[0, 1, 2, 3, 4, 5].map(n => t(`arena.t_${place.id}_${n}` as 'arena.t_sedpi_0'))} onDone={() => setTouring(false)} />}
       {pop && (() => {
         const close = () => setPop(null)
         const cta = (label: string, run: () => void) => <button onClick={run} className={`${block} mx-4 mt-4 min-h-12 w-[calc(100%-32px)] bg-[#ffb31a] text-[16px] text-[#14294a]`}>{label}</button>
@@ -316,21 +387,19 @@ export default function Hakbang() {
         switch (pop.k) {
           case 'island': return (
             <Popup title={place.name} logo={place.logo} onClose={close}>
-              {place.id === 'sedpi' ? (
-                <>
-                  <iframe className="aspect-video w-full border-b-[3px] border-black" src={embed('TP02AggWXGo')} title={t('hakbang.sedpi_video')} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
-                  <p className="px-5 pt-4 text-[15px] leading-relaxed">{t('hakbang.hero_overview')}</p>
-                  {cta(t('hakbang.hero_join'), () => setPop({ k: 'join' }))}
-                </>
-              ) : (
-                <>
-                  <div className="mx-auto mt-2 h-[230px] w-[78%] [container-type:size]">
-                    <span className="flex size-full items-end justify-center"><Island name={`${place.id}-${grow[place.id]}` as keyof typeof sizes} logo={place.logo} /></span>
-                  </div>
-                  <p className="px-5 pt-1 text-center text-[15px] leading-relaxed">{t(`about.${place.id}_line` as 'about.usapang_line')}</p>
-                  {cta(action.label, () => nav(action.to))}
-                </>
-              )}
+              <div className="px-3 pt-3"><Video id={video} title={place.name} /></div>
+              <p className="px-5 pt-3 text-[15px] leading-relaxed">{place.id === 'sedpi' ? t('hakbang.hero_overview') : t(`about.${place.id}_line` as 'about.usapang_line')}</p>
+              <button onClick={() => { close(); setTouring(true) }} className={`${block} mx-4 mt-4 min-h-12 w-[calc(100%-32px)] gap-2 bg-[#00918f] text-[16px] text-white`}>
+                <Compass size={18} /> {t('arena.show_around')}
+              </button>
+              {place.id === 'sedpi' ? cta(t('hakbang.hero_join'), () => setPop({ k: 'join' })) : cta(action.label, () => nav(action.to))}
+            </Popup>
+          )
+          case 'reel': return (
+            <Popup title={t('arena.side_reel')} logo="mark-usapang.png" onClose={close}>
+              <div className="px-3 pt-3"><Video id={reel.video} title={tx(reel.title)} /></div>
+              <p className="px-5 pt-3 text-[16px] font-extrabold leading-snug">{tx(reel.title)}</p>
+              {cta(t('arena.reel_lesson'), () => nav(`/aralin/${reel.id}?from=reel`))}
             </Popup>
           )
           case 'about': {

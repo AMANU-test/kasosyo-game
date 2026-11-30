@@ -1,6 +1,6 @@
 import { useEffect, useState, type ButtonHTMLAttributes, type ComponentType, type ReactNode } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { BookOpen, Check, ChevronLeft, Lock, MessageCircle, Settings, Sprout, X, Image as ImageIcon, type LucideProps } from 'lucide-react'
+import { BookOpen, Check, ChevronLeft, ChevronRight, Lock, Menu, MessageCircle, RotateCcw, Sprout, X, Image as ImageIcon, type LucideProps } from 'lucide-react'
 import { treeStage, useDemo, useT } from '../state'
 import { photos, type PhotoSlot } from '../data/photos'
 
@@ -100,13 +100,61 @@ export function Wordmark() {
   )
 }
 
-/** Gear button to the one settings page (language lives there). */
+/** Menu button (three lines): a panel slides in from the right with language, links and the pitch switches. */
 export function SettingsLink() {
   const { t } = useT()
+  const { state, set, reset, toast } = useDemo()
+  const [open, setOpen] = useState(false)
+  const links = [
+    { to: '/app/ako', label: t('ui.tab_me'), logo: 'mark-me.svg' },
+    { to: '/aralin', label: 'Usapang Pera', logo: 'mark-usapang.png' },
+    { to: '/app/kwento', label: 'KaNegosyo', logo: 'mark-kanegosyo.png' },
+    { to: '/app', label: 'KaSosyo', logo: 'mark-kasosyo.png' },
+  ]
   return (
-    <Link to="/app/ako" aria-label={t('ui.settings')} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-white/15">
-      <Settings size={21} />
-    </Link>
+    <>
+      <button onClick={() => setOpen(true)} aria-label={t('arena.menu')} aria-expanded={open} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-white/15">
+        <Menu size={26} strokeWidth={2.6} />
+      </button>
+      {open && (
+        <div className="fixed inset-0 z-50 text-ink" role="dialog" aria-modal="true" aria-label={t('arena.menu')}>
+          <button aria-label={t('arena.close')} onClick={() => setOpen(false)} className="fade absolute inset-0 bg-[#0a1a2e]/60" />
+          <nav className="drawer pixel absolute inset-y-0 right-0 flex w-[min(80%,320px)] flex-col gap-4 overflow-y-auto rounded-r-none border-r-0 bg-[#e4eff8] pb-6">
+            <div className="flex items-center justify-between bg-[#10263f] py-2 pl-4 pr-2 text-white">
+              <span className="text-[18px] font-extrabold">{t('arena.menu')}</span>
+              <button onClick={() => setOpen(false)} aria-label={t('arena.close')} className="pixel grid size-10 place-items-center bg-[#e8402e]"><X size={22} strokeWidth={3.5} /></button>
+            </div>
+            <div className="px-4">
+              <p className="mb-1.5 text-[12px] font-bold uppercase tracking-wide text-muted">{t('arena.language')}</p>
+              <LangToggle />
+            </div>
+            <ul className="grid gap-2 px-4">
+              {links.map(l => (
+                <li key={l.to}>
+                  <Link to={l.to} onClick={() => setOpen(false)} className="pixel flex min-h-12 items-center gap-3 bg-white px-3 text-[15px] font-bold">
+                    <img src={`${import.meta.env.BASE_URL}photos/${l.logo}`} alt="" className="h-7 w-9 object-contain" />
+                    <span className="flex-1">{l.label}</span>
+                    <ChevronRight size={18} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="px-4">
+              <p className="mb-1.5 text-[12px] font-bold uppercase tracking-wide text-muted">{t('arena.pitch')}</p>
+              <div className="grid grid-cols-2 gap-2">
+                {(['viewer', 'member'] as const).map(j => (
+                  <button key={j} onClick={() => set({ journey: j })} aria-pressed={state.journey === j}
+                    className={`pixel min-h-11 text-[13.5px] font-bold ${state.journey === j ? 'bg-[#10263f] text-white' : 'bg-white'}`}>{t(`arena.${j}`)}</button>
+                ))}
+              </div>
+              <button onClick={() => { reset(); setOpen(false); toast(t('settings.reset_done')) }} className="mt-3 flex min-h-11 items-center gap-2 text-[13.5px] font-semibold text-muted underline underline-offset-4">
+                <RotateCcw size={16} /> {t('settings.reset')}
+              </button>
+            </div>
+          </nav>
+        </div>
+      )}
+    </>
   )
 }
 

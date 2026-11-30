@@ -604,7 +604,10 @@
       "tl": "napagtutulungan.",
       "en": "together."
     },
-    "sedpi_video": {"tl": "Ano ang SEDPI? (6 min)", "en": "What is SEDPI? (6 min)"},
+    "sedpi_video": {
+      "tl": "Ano ang SEDPI? (6 min)",
+      "en": "What is SEDPI? (6 min)"
+    },
     "hero_overview": {
       "tl": "Social enterprise ang SEDPI: libreng aral sa pera sa Usapang Pera, puhunan para sa maliliit na kabuhayan sa KaNegosyo, at pagiging co-owner sa KaSosyo.",
       "en": "SEDPI is a social enterprise: free money lessons through Usapang Pera, capital for small livelihoods through KaNegosyo, and co-ownership through KaSosyo."
@@ -2193,26 +2196,245 @@
     }
   },
   "arena": {
-    "goal": {"tl": "Unang ₱10K", "en": "First ₱10K"},
-    "continue": {"tl": "Ituloy ang aral", "en": "Continue learning"},
-    "steps": {"tl": "Mga unang hakbang", "en": "Your first steps"},
-    "watch": {"tl": "Panoorin", "en": "Watch"},
-    "learn": {"tl": "Matuto", "en": "Learn"},
-    "join": {"tl": "Sumali", "en": "Join"},
-    "invest": {"tl": "Mag-invest", "en": "Invest"},
-    "grows": {"tl": "Lumalago habang sumasali at nag-iipon", "en": "Grows as you join and save"},
-    "stage": {"tl": "Antas", "en": "Stage"},
-    "how_short": {"tl": "Paano", "en": "How it works"},
-    "stories": {"tl": "Kwento", "en": "Stories"},
-    "ask": {"tl": "Magtanong", "en": "Ask Zion"},
-    "about": {"tl": "Alamin", "en": "About"},
-    "first_jvs": {"tl": "Unang JVS", "en": "First JVS"},
-    "savings": {"tl": "Ipon ko", "en": "My savings"},
-    "tour": {"tl": "Simulan dito: Ano ang SEDPI?", "en": "Start here: What is SEDPI?"},
-    "sedpi_line": {"tl": "Kilalanin si Sir Vince at ang SEDPI, saka bisitahin ang tatlong isla.", "en": "Meet Sir Vince and SEDPI, then visit the three islands."},
-    "how": {"tl": "Paano ito gumagana", "en": "See how it works"},
-    "prev": {"tl": "Naunang isla", "en": "Previous island"},
-    "more": {"tl": "Susunod na isla", "en": "Next island"},
-    "close": {"tl": "Isara", "en": "Close"}
+    "goal": {
+      "tl": "Unang ₱10K",
+      "en": "First ₱10K"
+    },
+    "continue": {
+      "tl": "Ituloy ang aral",
+      "en": "Continue learning"
+    },
+    "steps": {
+      "tl": "Mga unang hakbang",
+      "en": "Your first steps"
+    },
+    "watch": {
+      "tl": "Panoorin",
+      "en": "Watch"
+    },
+    "learn": {
+      "tl": "Matuto",
+      "en": "Learn"
+    },
+    "join": {
+      "tl": "Sumali",
+      "en": "Join"
+    },
+    "invest": {
+      "tl": "Mag-invest",
+      "en": "Invest"
+    },
+    "grows": {
+      "tl": "Lumalago habang sumasali at nag-iipon",
+      "en": "Grows as you join and save"
+    },
+    "stage": {
+      "tl": "Antas",
+      "en": "Stage"
+    },
+    "how_short": {
+      "tl": "Paano",
+      "en": "How it works"
+    },
+    "stories": {
+      "tl": "Kwento",
+      "en": "Stories"
+    },
+    "ask": {
+      "tl": "Magtanong",
+      "en": "Ask Zion"
+    },
+    "about": {
+      "tl": "Alamin",
+      "en": "About"
+    },
+    "first_jvs": {
+      "tl": "Unang JVS",
+      "en": "First JVS"
+    },
+    "savings": {
+      "tl": "Ipon ko",
+      "en": "My savings"
+    },
+    "tour": {
+      "tl": "Simulan dito: Ano ang SEDPI?",
+      "en": "Start here: What is SEDPI?"
+    },
+    "sedpi_line": {
+      "tl": "Kilalanin si Sir Vince at ang SEDPI, saka bisitahin ang tatlong isla.",
+      "en": "Meet Sir Vince and SEDPI, then visit the three islands."
+    },
+    "how": {
+      "tl": "Paano ito gumagana",
+      "en": "See how it works"
+    },
+    "prev": {
+      "tl": "Naunang isla",
+      "en": "Previous island"
+    },
+    "more": {
+      "tl": "Susunod na isla",
+      "en": "Next island"
+    },
+    "close": {
+      "tl": "Isara",
+      "en": "Close"
+    },
+    "menu": {
+      "tl": "Menu",
+      "en": "Menu"
+    },
+    "language": {
+      "tl": "Wika",
+      "en": "Language"
+    },
+    "pitch": {
+      "tl": "Para sa pitch",
+      "en": "For the pitch"
+    },
+    "viewer": {
+      "tl": "Bagong manonood",
+      "en": "New viewer"
+    },
+    "member": {
+      "tl": "Member na",
+      "en": "Member"
+    },
+    "side_reel": {
+      "tl": "Reel",
+      "en": "Reel"
+    },
+    "side_ask": {
+      "tl": "Zion",
+      "en": "Ask Zion"
+    },
+    "side_guide": {
+      "tl": "Gabay",
+      "en": "Guide"
+    },
+    "side_share": {
+      "tl": "I-share",
+      "en": "Share"
+    },
+    "copied": {
+      "tl": "Nakopya ang link. Ipadala sa kaibigan.",
+      "en": "Link copied. Send it to a friend."
+    },
+    "reel_lesson": {
+      "tl": "Buksan ang aralin",
+      "en": "Open the full lesson"
+    },
+    "show_around": {
+      "tl": "Ipakita ang paligid",
+      "en": "Show me around"
+    },
+    "skip": {
+      "tl": "Laktawan",
+      "en": "Skip"
+    },
+    "next": {
+      "tl": "Susunod",
+      "en": "Next"
+    },
+    "done": {
+      "tl": "Sige!",
+      "en": "Got it"
+    },
+    "t_sedpi_0": {
+      "tl": "Ito ang isla ng SEDPI, dito nagsisimula ang lahat. I-swipe pakaliwa o pakanan para bisitahin ang ibang isla.",
+      "en": "This is the SEDPI island, where your journey starts. Swipe left or right to visit the other islands."
+    },
+    "t_sedpi_1": {
+      "tl": "Panoorin: 6 na minutong video kung ano ang SEDPI at paano ito tumutulong sa mga pamilyang Pilipino.",
+      "en": "Watch: a 6-minute video on what SEDPI is and how it helps Filipino families."
+    },
+    "t_sedpi_2": {
+      "tl": "Matuto: libreng maiikling aralin ng Usapang Pera, wala pang 10 minuto bawat isa.",
+      "en": "Learn: free short lessons from Usapang Pera, under 10 minutes each."
+    },
+    "t_sedpi_3": {
+      "tl": "Sumali: ang apat na hakbang para maging KaSosyo member, kapag handa ka na.",
+      "en": "Join: the four steps to become a KaSosyo member, whenever you feel ready."
+    },
+    "t_sedpi_4": {
+      "tl": "Mag-invest: planuhin ang unang ₱10,000 na JVS mo kapag member ka na.",
+      "en": "Invest: plan your first ₱10,000 Joint Venture Savings once you are a member."
+    },
+    "t_sedpi_5": {
+      "tl": "Pindutin ito anumang oras para makita ulit ang video at ang gabay na ito.",
+      "en": "Tap this any time to see this island’s video and guide again."
+    },
+    "t_usapang_0": {
+      "tl": "Isla ng Usapang Pera: lumalaki ang puno habang natatapos mo ang mga aralin.",
+      "en": "Usapang Pera island: the tree grows as you finish lessons."
+    },
+    "t_usapang_1": {
+      "tl": "Secure: ligtas ba ang pera ko, scam ba ito? Napupuno ang bawat badge habang tinatapos mo ang mga aralin nito. Pindutin para makita.",
+      "en": "Secure: is my money safe, is this a scam? Each badge fills as you finish its lessons. Tap one to see them."
+    },
+    "t_usapang_2": {
+      "tl": "Encashable: makukuha ko ba ang pera kapag kailangan ko?",
+      "en": "Encashable: can I get my money back when I need it?"
+    },
+    "t_usapang_3": {
+      "tl": "X-factor: sino ang natutulungan o napipinsala ng pera ko?",
+      "en": "X-factor: who does my money help or harm?"
+    },
+    "t_usapang_4": {
+      "tl": "Yield: magkano ang posibleng kita? Huli ito, at hindi kailanman garantisado.",
+      "en": "Yield: what might it earn? It comes last and is never guaranteed."
+    },
+    "t_usapang_5": {
+      "tl": "Itinutuloy nito ang susunod mong aralin.",
+      "en": "This picks up your next lesson."
+    },
+    "t_kanegosyo_0": {
+      "tl": "Isla ng KaNegosyo: ang livelihood program ng SEDPI. Natatapos ang tindahan habang sumasali at nag-iipon ka.",
+      "en": "KaNegosyo island: SEDPI’s livelihood program. The store gets built as you join and save."
+    },
+    "t_kanegosyo_1": {
+      "tl": "Paano nagbibigay ang KaNegosyo ng puhunan sa maliliit na negosyo, walang interes.",
+      "en": "How KaNegosyo gives capital to small businesses, with no interest."
+    },
+    "t_kanegosyo_2": {
+      "tl": "Mga totoong KaNegosyo member, sa sarili nilang salita.",
+      "en": "Real KaNegosyo members, in their own words."
+    },
+    "t_kanegosyo_3": {
+      "tl": "May tanong? Sasagot si Zion ng SEDPI, totoong tao.",
+      "en": "Questions? Zion from SEDPI answers, a real person."
+    },
+    "t_kanegosyo_4": {
+      "tl": "Ang apat na hakbang para maging member.",
+      "en": "The four steps to become a member."
+    },
+    "t_kanegosyo_5": {
+      "tl": "Buksan ang buong kwento ng KaNegosyo.",
+      "en": "Opens the full story of KaNegosyo."
+    },
+    "t_kasosyo_0": {
+      "tl": "Isla ng KaSosyo: magkakapitbahay na nagtatayo ng bahay kubo, gaya ng mga member na nag-iipon nang sama-sama.",
+      "en": "KaSosyo island: neighbours raising a bahay kubo together, like members pooling their savings."
+    },
+    "t_kasosyo_1": {
+      "tl": "Ano ang KaSosyo, magkano ang pagsali, at gaano katagal ang pera.",
+      "en": "What KaSosyo is, what joining costs, and how long your money stays in."
+    },
+    "t_kasosyo_2": {
+      "tl": "Ang apat na hakbang para maging co-owner.",
+      "en": "The four steps to become a co-owner."
+    },
+    "t_kasosyo_3": {
+      "tl": "Planuhin ang unang Joint Venture Savings mo. Hati ang kita at lugi, hindi garantisado.",
+      "en": "Plan your first Joint Venture Savings. Profits and losses are shared; nothing is guaranteed."
+    },
+    "t_kasosyo_4": {
+      "tl": "Ang share capital at ipon mo, kapag member ka na.",
+      "en": "Your share capital and savings, once you are a member."
+    },
+    "t_kasosyo_5": {
+      "tl": "Ipinapakita nito ang susunod mong hakbang: sumali muna, saka ang unang JVS.",
+      "en": "This shows your next step: join first, then your first JVS."
+    }
   }
 }

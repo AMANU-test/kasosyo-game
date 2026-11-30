@@ -98,6 +98,14 @@ h1, h2, h3, .font-display {
 .popup[open], .window { animation: pop .38s cubic-bezier(.2, .9, .3, 1.2); }
 .popup[open]::backdrop { animation: fade .25s ease-out; }
 
+/* menu panel slides in from the right; the tour's Sir Vince is the first frame of his walk */
+@keyframes slide { from { transform: translateX(100%); } }
+.drawer { animation: slide .28s cubic-bezier(.2, .8, .3, 1); }
+.fade { animation: fade .25s ease-out; }
+.sprite-still { background-size: 1600% 400%; background-position: 0 0; image-rendering: pixelated; }
+@keyframes spot { 50% { border-color: #fff; } }
+.spot { animation: spot 1.2s ease-in-out infinite; }
+
 /* townsfolk: pace from --x0,--y0 to --x1,--y1 and back; frames step through a 16-frame walk, rows switch facing */
 @keyframes pace { 0%, 100% { left: var(--x0); top: var(--y0); } 50% { left: var(--x1); top: var(--y1); } }
 .walker { animation: pace linear infinite; }
