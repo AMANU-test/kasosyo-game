@@ -132,9 +132,6 @@ h1, h2, h3, .font-display {
 .walker { animation: pace linear infinite; }
 @keyframes stride { from { background-position-x: 0%; } to { background-position-x: 100%; } }
 @keyframes facing { 0%, 49.9% { background-position-y: 100%; } 50%, 100% { background-position-y: 33.333%; } }
-/* standing townsfolk: 8-frame idle at 6 fps; glances right and left every few seconds (rows: down, left, up, right) */
-@keyframes look { 0%, 55% { background-position-y: 0%; } 56%, 70% { background-position-y: 100%; } 71%, 85% { background-position-y: 0%; } 86%, 100% { background-position-y: 33.333%; } }
-.idle { background-size: 800% 400%; image-rendering: pixelated; animation-name: stride, look; animation-duration: 1.333s, 11s; animation-timing-function: steps(8, jump-none), linear; animation-iteration-count: infinite; }
 .walk { background-size: 1600% 400%; image-rendering: pixelated; animation-name: stride, facing; animation-timing-function: steps(16, jump-none), linear; animation-iteration-count: infinite; }
 
 /* badge colour revealed clockwise up to --p */

@@ -189,7 +189,7 @@ const spots = [
 
 // Townsfolk on every island (pixel-tinyquest sprites, 16-frame walks in 4 facings). Where they walk comes from
 // scripts/town-paths.py, which only allows open grass with nothing in front of the figure, per island and stage:
-// [x0, y0, x1, y1] feet positions in art pixels from the top-left. Too little room to walk: they stand still.
+// [x0, y0, x1, y1] feet positions in art pixels from the top-left. Everyone placed has room to walk.
 const cast: Record<string, readonly (readonly [string, number])[]> = {
   sedpi: [['vince', 21], ['ana', 19], ['ramon', 21]],
   usapang: [['lina', 19], ['rosa', 19], ['jun', 21]],
@@ -201,25 +201,21 @@ function Walkers({ name, w, h }: { name: string; w: number; h: number }) {
   const who = cast[name.split('-')[0]] ?? []
   return (paths[name as keyof typeof paths] ?? []).map(([x0, y0, x1, y1], i) => {
     const [sheet, fw] = who[i % who.length]
-    const still = Math.abs(x1 - x0) < 12
     const secs = 6 + Math.abs(x1 - x0) / 10 + i
     return (
       // the feet (anchor 10, 24 of a 27 px frame) ride the path; the sheet faces right going out and left coming back
-      // someone standing plays the idle (breathing, a blink) and now and then looks around
       <span
         key={sheet + i}
         aria-hidden
-        className={`absolute ${still ? '' : 'walker'}`}
+        className="walker absolute"
         style={{
-          width: `${((still ? 19 : fw) / w) * 100}%`, height: `${(27 / h) * 100}%`, animationDuration: `${secs}s`,
-          left: `${((x0 - (still ? 9 : 10)) / w) * 100}%`, top: `${((y0 - 24) / h) * 100}%`,
+          width: `${(fw / w) * 100}%`, height: `${(27 / h) * 100}%`, animationDuration: `${secs}s`,
+          left: `${((x0 - 10) / w) * 100}%`, top: `${((y0 - 24) / h) * 100}%`,
           ['--x0' as string]: `${((x0 - 10) / w) * 100}%`, ['--y0' as string]: `${((y0 - 24) / h) * 100}%`,
           ['--x1' as string]: `${((x1 - 10) / w) * 100}%`, ['--y1' as string]: `${((y1 - 24) / h) * 100}%`,
         } as CSSProperties}
       >
-        {still
-          ? <span className="idle block size-full" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}town/${sheet}-idle.png)`, animationDelay: `0s, ${-i * 3}s` }} />
-          : <span className="walk block size-full" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}town/${sheet}.png)`, animationDuration: `1s, ${secs}s` }} />}
+        <span className="walk block size-full" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}town/${sheet}.png)`, animationDuration: `1s, ${secs}s` }} />
       </span>
     )
   })

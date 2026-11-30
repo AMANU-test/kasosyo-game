@@ -14,7 +14,8 @@ from PIL import Image, ImageFilter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Only the ground under the feet and in front of the figure must be open: figures are drawn on top, so anything
 # behind them (higher up the picture) is correctly hidden by the figure.
-FIG_W, FIG_UP, FIG_DOWN = 20, 4, 14     # box around the feet: width, pixels above, open ground needed in front
+FIG_W, FIG_UP, FIG_DOWN = 18, 3, 10     # box around the feet: width, pixels above, open ground needed in front
+MIN_WALK = 20                           # shorter than this and nobody is placed there: everyone keeps walking
 
 
 def open_ground(rgb):
@@ -72,7 +73,7 @@ def clear(m, x, y):
     x0, x1, y0, y1 = x - FIG_W // 2, x + FIG_W // 2, y - FIG_UP, y + FIG_DOWN
     if x0 < 0 or y0 < 0 or x1 >= w or y1 >= h:
         return False
-    return m[y0:y1, x0:x1].mean() > 0.95
+    return m[y0:y1, x0:x1].mean() > 0.93
 
 
 def paths(m):
@@ -86,16 +87,18 @@ def paths(m):
                 n = 0
                 while clear(m, x + 2 * (n + 1), y + d * (n + 1)):
                     n += 1
-                # a walk if there is room, otherwise a spot to stand on (same start and end)
-                found.append((min(n * 2, 64), x, y, x + 2 * min(n, 32), y + d * min(n, 32)))
+                if n * 2 >= MIN_WALK:
+                    found.append((min(n * 2, 64), x, y, x + 2 * min(n, 32), y + d * min(n, 32)))
     found.sort(reverse=True)
-    picked = []
-    for L, x0, y0, x1, y1 in found:
-        box = (min(x0, x1) - FIG_W, max(x0, x1) + FIG_W, min(y0, y1) - FIG_UP, max(y0, y1) + FIG_DOWN)
-        if all(box[1] < b[0] or box[0] > b[1] or box[3] < b[2] or box[2] > b[3] for b in (p[1] for p in picked)):
-            picked.append(((x0, y0, x1, y1), box))
-        if len(picked) == 3:
-            break
+    # spread the walks out as far as the island allows: try wide spacing first, then closer
+    for gap in (90, 64, 48, 34):
+        picked = []
+        for L, x0, y0, x1, y1 in found:
+            mid = ((x0 + x1) / 2, (y0 + y1) / 2)
+            if all(abs(mid[0] - b[0]) + 2 * abs(mid[1] - b[1]) > gap for b in (p[1] for p in picked)):
+                picked.append(((x0, y0, x1, y1), mid))
+            if len(picked) == 3:
+                return [list(map(int, p[0])) for p in picked]
     return [list(map(int, p[0])) for p in picked]
 
 
