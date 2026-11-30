@@ -1,0 +1,822 @@
+{
+ "lessons": {
+  "1-1": {
+   "points": [
+    "Magsimula sa layunin mo: pagreretiro, pag-aaral ng anak, bahay.",
+    "S, Secure: iwas-scam; nakakatulog ka nang mahimbing dahil alam mong nandiyan pa ang pera.",
+    "E, Encashable: puwede mo itong gawing cash pagdating ng oras na kailangan mo.",
+    "X, X-factor: ang mabuti (o masama) na nagagawa ng pera mo sa tao at kalikasan.",
+    "Y, Yield: ang kinikita nito. Ito ang huling itanong.",
+    "Kung hindi ito secure, hindi encashable at walang naitutulong, hindi ito maililigtas ng malaking yield."
+   ],
+   "practice": [
+    {
+     "q": "Aling tanong ang dapat mong unahin?",
+     "options": [
+      "Magkano ang kikitain ko?",
+      "Ligtas ba ang pera ko rito?",
+      "Kasali ba ang mga kaibigan ko?"
+     ],
+     "why": "Secure ang una; walang silbi ang kita kung mawawala ang pera."
+    },
+    {
+     "q": "Ano ang ibig sabihin ng \"Encashable\"?",
+     "options": [
+      "Puwede mo itong gawing cash kapag kailangan mo",
+      "Cash lang ang puwedeng pambayad",
+      "May cash prize ito"
+     ],
+     "why": "Tungkol ito sa pagbawi ng pera mo sa tamang oras para sa layunin mo."
+    },
+    {
+     "q": "Ano ang X-factor?",
+     "options": [
+      "Sikretong paraan para kumita nang mas malaki",
+      "Ang epekto ng pera mo sa tao at kalikasan",
+      "Ang bayad para makasali"
+     ],
+     "why": "Sabi ni Sir Vince, hindi tayo dapat kumita mula sa paghihirap ng iba o pagsira sa kalikasan."
+    },
+    {
+     "q": "Kailangan ni Bea ng pang-tuition sa susunod na taon. Ano ang dapat unang gumabay sa pagpili niya?",
+     "options": [
+      "Ang layunin niya at kung kailan niya ito kailangan",
+      "Kung ano ang uso",
+      "Ang pinakamataas na rate sa ads"
+     ],
+     "why": "Ang patakaran ni Sir Vince: layunin muna."
+    }
+   ]
+  },
+  "1-2": {
+   "points": [
+    "Gabay ni Sir Vince: kapag higit sa 12% kada taon ang pangako, babala na iyon.",
+    "\"5% o 10% kada buwan\"? Umalis ka na.",
+    "Kung kumikita pangunahin sa pag-recruit ng tao, hindi iyon totoong negosyo.",
+    "Itanong kung paano eksaktong kinikita ang pera at sino ang nagbabayad nito.",
+    "Huwag mangutang para ilagay ang pera sa bagay na hindi mo naiintindihan.",
+    "Huwag pindutin ang link sa text o ibigay ang one-time password (OTP), kahit mukhang galing sa bangko o e-wallet mo."
+   ],
+   "practice": [
+    {
+     "q": "\"Kikita ka ng 8% kada buwan.\" Ano ang gagawin mo?",
+     "options": [
+      "Maglagay ng kaunti para subukan",
+      "Umalis",
+      "Mangutang para mas malaki ang kita"
+     ],
+     "why": "Sabi ni Sir Vince, senyales ng pagtakbo palayo ang ganitong buwanang alok."
+    },
+    {
+     "q": "Alin ang red flag?",
+     "options": [
+      "Nakasulat ang paliwanag nila sa mga risk",
+      "Kumikita ka pangunahin sa pag-imbita ng iba",
+      "Sinasabi nilang hindi garantisado ang kita"
+     ],
+     "why": "Hindi negosyo ang pag-recruit lang."
+    },
+    {
+     "q": "May text na nagsasabing may pinadalang pera sa iyo at pinapipindot ka ng link. Ano ang gagawin mo?",
+     "options": [
+      "Pindutin at tingnan",
+      "Sagutin ng OTP mo",
+      "Huwag pindutin; ikaw mismo ang tumingin sa opisyal na app"
+     ],
+     "why": "Ginagamit ang pekeng link para maagaw ang account mo."
+    },
+    {
+     "q": "Nakakuha na ng payout ang officemate mo sa isang \"double your money\" na grupo. Patunay ba ito na ligtas?",
+     "options": [
+      "Oo",
+      "Hindi"
+     ],
+     "why": "Puwedeng galing sa pera ng mas bagong miyembro ang maagang payout."
+    }
+   ]
+  },
+  "1-3": {
+   "points": [
+    "Kung ₱25,000 o mas mababa ang kita mo kada buwan, subukan ang 5-10-85: 5% insurance, 10% ipon, 85% gastos.",
+    "Kung mas malaki ang kita mo, sikaping mas malaking bahagi ang maipon at maprotektahan.",
+    "Hindi pa kaya ang 10%? Magsimula sa mas maliit at taasan ito kada ilang buwan.",
+    "Gawing awtomatiko ang pag-iipon sa araw ng sweldo o padala.",
+    "Sa simula, mas mahalaga ang tuloy-tuloy kaysa sa laki."
+   ],
+   "practice": [
+    {
+     "q": "Sa ₱20,000 kada buwan, magkano ang 10% na ipon?",
+     "options": [
+      "₱200",
+      "₱2,000",
+      "₱5,000"
+     ],
+     "why": "Ang 10% ng 20,000 ay 2,000."
+    },
+    {
+     "q": "Hindi mo pa kayang mag-ipon ng ₱2,000. Ano ang pinakamainam?",
+     "options": [
+      "Maghintay hanggang lumaki ang kita",
+      "Magsimula sa ₱500 at taasan mamaya",
+      "Mangutang ng ₱2,000 para maipon"
+     ],
+     "why": "Mas madaling panatilihin ang maliit pero tuloy-tuloy na habit."
+    },
+    {
+     "q": "Ano ang makakatulong para hindi mo makalimutan?",
+     "options": [
+      "Awtomatikong transfer sa araw ng sweldo",
+      "Ipunin ang matitira sa katapusan ng buwan"
+     ],
+     "why": "Ang perang itinabi muna ay hindi nauunang magastos."
+    }
+   ]
+  },
+  "1-4": {
+   "points": [
+    "Target: 9 na buwan ng gastos mo.",
+    "Para ito sa totoong emergency: sakit, aksidente, pagpanaw sa pamilya, pagkawala ng trabaho.",
+    "Ang biyahe at mga treat ay galing sa hiwalay na \"happy fund\".",
+    "Kapag nagamit mo, punuin ulit.",
+    "Ang pinakamagandang oras para maghanda ay bago dumating ang krisis.",
+    "Panatilihing madaling i-withdraw."
+   ],
+   "practice": [
+    {
+     "q": "₱12,000 ang buwanang gastos. Magkano ang target para sa 9 na buwan?",
+     "options": [
+      "₱36,000",
+      "₱108,000",
+      "₱12,000"
+     ],
+     "why": "12,000 × 9 = 108,000."
+    },
+    {
+     "q": "Alin ang tamang gamit ng emergency fund?",
+     "options": [
+      "Sale ng cellphone",
+      "Bayarin sa ospital ng kapamilya",
+      "Biyahe sa beach"
+     ],
+     "why": "Para ito sa biglaan at seryosong pangangailangan."
+    },
+    {
+     "q": "Nagamit mo ang bahagi nito. Ano ang susunod?",
+     "options": [
+      "Punuin ulit",
+      "Hayaan na; nagawa na nito ang trabaho niya"
+     ],
+     "why": "Hindi maghihintay ang susunod na emergency."
+    },
+    {
+     "q": "Saan dapat manggaling ang pambakasyon?",
+     "options": [
+      "Emergency fund",
+      "Utang",
+      "Hiwalay na happy fund"
+     ],
+     "why": "Huwag galawin ang emergency fund at iwasang mangutang para sa gusto lang."
+    }
+   ]
+  },
+  "1-5": {
+   "points": [
+    "Ang PhilHealth, SSS at Pag-IBIG ay mga social safety net.",
+    "Pinagsasama ng PhilHealth ang mga kontribusyon para ang malulusog ang tumulong sa maysakit.",
+    "Para sa pagreretiro ang SSS; para sa pabahay ang Pag-IBIG.",
+    "Kung kaya, ituloy ang paghulog kahit gipit; ang self-employed na mas mababa ang kita ay puwedeng magbaba ng SSS bracket sa halip na tumigil.",
+    "Pinakamahalaga ang insurance kung may umaasa sa kita mo.",
+    "Huwag isakripisyo ang pangunahing pangangailangan para lang makabayad."
+   ],
+   "practice": [
+    {
+     "q": "Self-employed ka at bumaba ang kita mo. Ano ang payo ni Sir Vince sa SSS?",
+     "options": [
+      "Tumigil nang tuluyan",
+      "Ibaba ang contribution bracket pero ituloy ang paghulog",
+      "Mangutang para mabayaran ang pinakamataas na bracket"
+     ],
+     "why": "Kapag itinuloy, protektado ang kinabukasan mo."
+    },
+    {
+     "q": "Sino ang pinakanangangailangan ng life insurance?",
+     "options": [
+      "Taong umaasa sa kita niya ang pamilya",
+      "Mayayaman lang"
+     ],
+     "why": "Pinapalitan nito ang kitang mawawala sa pamilya mo."
+    },
+    {
+     "q": "Ano ang PhilHealth, sa salita ni Sir Vince?",
+     "options": [
+      "Lotto",
+      "Sama-samang ipon na tumutulong sa miyembrong nagkakasakit",
+      "Utang"
+     ],
+     "why": "Lahat nag-aambag; nakikinabang ang nangangailangan ng alaga."
+    }
+   ]
+  },
+  "2-1": {
+   "points": [
+    "Itanong kung ano ang nagpapasaya sa iyo at sa pamilya mo.",
+    "Bigyan ng budget ang bawat pangarap (magkano).",
+    "Bigyan ito ng timing (kailan).",
+    "Ang pera ay kasangkapan, hindi ang layunin.",
+    "Ang petsa ang magsasabi kung gaano kadali dapat ma-withdraw ang pera mo."
+   ],
+   "practice": [
+    {
+     "q": "Alin ang pinakamalinaw na layunin?",
+     "options": [
+      "\"Yumaman\"",
+      "\"₱60,000 para sa tuition pagdating ng Hunyo 2028\"",
+      "\"Mag-ipon\""
+     ],
+     "why": "May halaga at petsa ito."
+    },
+    {
+     "q": "Bakit mahalaga ang petsa?",
+     "options": [
+      "Sinasabi nito kung kailan dapat available ang pera",
+      "Ito ang nagtatakda ng edad mo"
+     ],
+     "why": "Ang perang kailangan agad ay dapat madaling makuha."
+    },
+    {
+     "q": "Bago pumili kung saan ilalagay ang pera, alamin muna:",
+     "options": [
+      "Ang layunin mo",
+      "Kung aling ad ang pinakamaganda"
+     ],
+     "why": "Layunin muna."
+    }
+   ]
+  },
+  "2-2": {
+   "points": [
+    "Dapat madaling makuha ang pang-emergency na pera.",
+    "Hatiin ito para hindi lahat naka-lock.",
+    "Halimbawa ni Sir Vince: one third sa bangko o digital bank na mabilis makuha, one third sa Pag-IBIG MP2, one third sa time deposit ng rural bank o co-op.",
+    "Ang \"puwedeng i-withdraw nang maaga\" ay puwedeng may kapalit pa rin. 5 taon ang MP2; kapag umalis nang maaga, puwedeng mabawasan ang dividend.",
+    "Alamin ang deposit insurance at patakaran ng bawat lugar."
+   ],
+   "practice": [
+    {
+     "q": "Saan dapat ang unang bahagi ng emergency fund mo?",
+     "options": [
+      "Sa lupang balak mong ibenta balang araw",
+      "Sa account na mabilis mong ma-withdraw",
+      "Ipinahiram sa kaibigan"
+     ],
+     "why": "Kailangan ng mabilis na cash sa emergency."
+    },
+    {
+     "q": "Ano ang \"holding period\"?",
+     "options": [
+      "Gaano katagal dapat manatili ang pera bago mo ito makuha nang walang bayad",
+      "Gaano kahaba ang pila sa bangko"
+     ],
+     "why": "Kapag umalis nang maaga, puwedeng may fee o mas mababang kita."
+    },
+    {
+     "q": "Bakit hinahati ang fund sa iba't ibang lugar?",
+     "options": [
+      "Para mabilis maabot ang isang bahagi habang naghihintay ang iba",
+      "Para makalimutan mo ito"
+     ],
+     "why": "Nababalanse nito ang access at paglago."
+    }
+   ]
+  },
+  "2-3": {
+   "points": [
+    "Unahin ang habit ng pag-iipon, saka ang habit ng pag-invest.",
+    "Buuin ang emergency fund bago i-lock ang pera.",
+    "Mag-invest lang ng sobrang pera na hindi mo kakailanganin agad.",
+    "Kapag handa ka, makakakilos ka pagdating ng pagkakataon.",
+    "Huwag yumaman mula sa hirap ng ibang tao."
+   ],
+   "practice": [
+    {
+     "q": "Wala kang emergency savings. Ano ang uunahin?",
+     "options": [
+      "Buuin ang emergency fund",
+      "I-invest lahat",
+      "Mangutang para mag-invest"
+     ],
+     "why": "Kung hindi, mapipilitan kang mag-withdraw nang maaga kapag may emergency."
+    },
+    {
+     "q": "Anong pera ang pinakamainam i-invest?",
+     "options": [
+      "Upa sa susunod na buwan",
+      "Sobrang pera na hindi mo kakailanganin agad",
+      "Inutang na pera"
+     ],
+     "why": "Kaya mo itong iwan sa buong term."
+    },
+    {
+     "q": "Okay lang bang magpasya na hindi ka pa handa?",
+     "options": [
+      "Oo",
+      "Hindi"
+     ],
+     "why": "Hakbang din ang pag-aaral muna."
+    }
+   ]
+  },
+  "2-4": {
+   "points": [
+    "Mangutang lang para sa mga bagay na may naibibigay na kita.",
+    "Buwanang hulog sa utang: hanggang 30% lang ng kita.",
+    "Huwag mangutang para magbayad ng ibang utang (\"tapal-tapal\").",
+    "Nahihirapan? Kausapin nang tapat ang nagpautang at makipag-ayos.",
+    "Huwag mangutang para sa biyahe o luho."
+   ],
+   "practice": [
+    {
+     "q": "₱30,000 ang kita. Magkano ang pinakamalaking dapat mong ihulog sa utang kada buwan?",
+     "options": [
+      "₱9,000",
+      "₱15,000",
+      "₱21,000"
+     ],
+     "why": "30% ng 30,000."
+    },
+    {
+     "q": "Alin ang mas makatwirang dahilan para mangutang?",
+     "options": [
+      "Bakasyon",
+      "Paninda na maibebenta mo sa tindahan",
+      "Bagong cellphone na pang-display"
+     ],
+     "why": "Kaya nitong kitain ang pambayad."
+    },
+    {
+     "q": "Hindi ka makakabayad ngayong buwan. Ano ang pinakamainam na unang hakbang?",
+     "options": [
+      "Magtago sa nagpautang",
+      "Kumuha ng bagong utang",
+      "Kausapin ang nagpautang at humingi ng bagong terms"
+     ],
+     "why": "Sa tapat na usapan, puwede kang mabigyan ng palugit o mabura ang multa."
+    }
+   ]
+  },
+  "3-1": {
+   "points": [
+    "Ang pag-invest ay paglalagay ng pera, pagod at oras, umaasang maganda ang resulta, alam na puwedeng malugi.",
+    "Ang socially responsible investment ay naghahanap din ng mabuting epekto sa tao at kalikasan.",
+    "Hindi lang ito para sa mayayaman: napag-aaralan at nagagawa nang sama-sama.",
+    "Tatlong pangunahing uri: pagpapautang, pagmamay-ari, pagpapatakbo ng sariling negosyo.",
+    "Isama ang pamilya sa pag-aaral."
+   ],
+   "practice": [
+    {
+     "q": "Ang isinasaalang-alang ng socially responsible investment:",
+     "options": [
+      "Kung magkano lang ang kikitain mo",
+      "Ang epekto sa tao at kalikasan, kasama ng kita"
+     ],
+     "why": "Sabi ni Sir Vince, hindi tayo dapat yumaman mula sa hirap ng iba."
+    },
+    {
+     "q": "Puwede bang malugi ang isang investment?",
+     "options": [
+      "Oo",
+      "Hindi, kahit kailan"
+     ],
+     "why": "May kaakibat na risk ang bawat investment."
+    },
+    {
+     "q": "Alin ang halimbawa ng lending investment?",
+     "options": [
+      "Time deposit",
+      "Pagmamay-ari ng sari-sari store"
+     ],
+     "why": "Ipinapahiram mo ang pera mo at kumikita ka ng interes."
+    }
+   ]
+  },
+  "3-2": {
+   "points": [
+    "Ang nanoenterprise ay napakaliit na kabuhayan: mga ₱3,000 hanggang ₱150,000 ang assets, kadalasang walang empleyado, karamihan hindi rehistrado.",
+    "Ayon sa SEDPI, mga 8.1 milyon sila sa Pilipinas (2022).",
+    "Karamihan sa nanoenterprise partners ng SEDPI ay kababaihan, karamihan taga-probinsya, sa retail at pagsasaka.",
+    "Paulit-ulit na dagok (bagyo, baha, inflation) ang nagpapaatras sa kanila.",
+    "Hindi sapat ang utang lang; kailangan din nila ng ipon, insurance at tulong sa sakuna."
+   ],
+   "practice": [
+    {
+     "q": "Alin ang bagay sa \"nanoenterprise\"?",
+     "options": [
+      "Chain ng mall",
+      "Ulam stall na pinapatakbo ng isang tao mula sa bahay",
+      "Bangko"
+     ],
+     "why": "Maliit ang assets, kadalasang may-ari at pamilya lang."
+    },
+    {
+     "q": "Natuklasan ng pag-aaral: ano ang kailangan ng mga kababaihang ito bukod sa utang?",
+     "options": [
+      "Mas malaking utang lang",
+      "Safety net gaya ng ipon at insurance"
+     ],
+     "why": "Hindi naprotektahan ng utang lang ang kabuhayan sa paulit-ulit na krisis."
+    },
+    {
+     "q": "Mga ilang nanoenterprise ang binanggit ng SEDPI (2022)?",
+     "options": [
+      "8.1 milyon",
+      "81,000"
+     ],
+     "why": "Malaking bahagi sila ng ekonomiya."
+    }
+   ]
+  },
+  "3-3": {
+   "points": [
+    "Nagbibigay ang KaNegosyo ng joint venture capital: magka-partner sa negosyo ang SEDPI at ang nanoentrepreneur.",
+    "Walang interes; may service charge na pantustos sa pagpapatakbo ng programa.",
+    "Walang multa kapag naantala dahil sa sakit, pagpanaw o sakuna; walang dagdag na singil pagkatapos ng maturity.",
+    "Ang KaTambayayong ay damayan: tulungan na kaunti lang ang papeles.",
+    "Ang pinagsama-samang pera ng mga miyembro ng KaSosyo ang sumusuporta sa gawaing ito (kasama ng ibang social enterprise at organisasyon).",
+    "Hindi ito risk-free: kapag nalugi ang isang partner venture, puwedeng malugi rin ang mga investor."
+   ],
+   "practice": [
+    {
+     "q": "Sa KaNegosyo, ang turing sa mga partner ay:",
+     "options": [
+      "Business partners",
+      "Mga may utang na dapat multahan"
+     ],
+     "why": "Joint venture model ito."
+    },
+    {
+     "q": "Ano ang singil ng KaNegosyo?",
+     "options": [
+      "Compounding na interes",
+      "Service charge, walang interes"
+     ],
+     "why": "Pantustos sa operasyon ng programa ang singil."
+    },
+    {
+     "q": "Ano ang KaTambayayong?",
+     "options": [
+      "Programang tulungan (damayan)",
+      "Raffle"
+     ],
+     "why": "Nagtutulungan ang mga miyembro sa panahon ng hirap."
+    },
+    {
+     "q": "Kapag nalugi ang isang joint venture, ang mga investor ay:",
+     "options": [
+      "Puwedeng mawalan ng bahagi ng pera nila",
+      "Laging buo ang balik"
+     ],
+     "why": "Hati-hati ang kita, risk at lugi."
+    }
+   ]
+  },
+  "3-4": {
+   "points": [
+    "Ang co-op ay pag-aari at pinapatakbo ng mga miyembro para sa kanilang sama-samang kapakanan.",
+    "Naglalagay ng share capital ang mga miyembro.",
+    "Idinedeklara ang dividend ng co-op kada taon, pagkatapos ng audit; hindi itinatakda nang maaga ang rate.",
+    "Sa SEDPI Coop, kailangan ng orientation, membership fee at share capital para makasali.",
+    "May kaakibat na responsibilidad ang pagiging miyembro: basahin ang updates, magtanong."
+   ],
+   "practice": [
+    {
+     "q": "Sino ang may-ari ng co-op?",
+     "options": [
+      "Ang mga miyembro nito",
+      "Isang investor"
+     ],
+     "why": "Sama-samang nagmamay-ari at nakikinabang ang mga miyembro."
+    },
+    {
+     "q": "Kailan nalalaman ang dividend rate ng co-op?",
+     "options": [
+      "Nakatakda na bago ka sumali",
+      "Pagkatapos masuri at ma-audit ang taon"
+     ],
+     "why": "Nakadepende ito sa aktwal na resulta."
+    },
+    {
+     "q": "Magandang itanong bago sumali:",
+     "options": [
+      "\"Rehistrado ba ito at naglalabas ba ng audited reports?\"",
+      "\"Yayaman ba ako sa isang buwan?\""
+     ],
+     "why": "Sinusuri nito ang S sa SEXY."
+    }
+   ]
+  },
+  "4-1": {
+   "points": [
+    "Ang inflation ay pagtaas ng presyo, kaya mas kaunti ang nabibili ng bawat piso.",
+    "Pinakaramdam ito ng mga consumer at empleyado kapag hindi sumasabay ang sweldo.",
+    "Minsan naaayos ng mga may negosyo ang presyo nila.",
+    "Kung kaya, magkaroon ng higit sa isang pinagkakakitaan.",
+    "May mga ipon at investment na sinisikap makasabay sa inflation, pero walang sigurado.",
+    "Kaligtasan at access pa rin ang una."
+   ],
+   "practice": [
+    {
+     "q": "Ang inflation ay:",
+     "options": [
+      "Tumataas ang presyo at mas kaunti ang nabibili ng pera",
+      "Dumodoble ang sweldo mo"
+     ],
+     "why": "Binabawasan nito ang purchasing power."
+    },
+    {
+     "q": "Alin ang makakatulong para makaraos?",
+     "options": [
+      "Magdagdag ng pangalawang pinagkakakitaan",
+      "Mangutang para mamili bago tumaas ang presyo"
+     ],
+     "why": "Nakakatulong ang dagdag na kita; nakakasama ang utang para sa konsumo."
+    },
+    {
+     "q": "Dahil takot sa inflation, laktawan na ba ang emergency fund?",
+     "options": [
+      "Oo",
+      "Hindi"
+     ],
+     "why": "Nauuna ang access sa emergency bago ang kita."
+    }
+   ]
+  },
+  "4-2": {
+   "points": [
+    "Sa joint venture, hati-hati ang kita, risk at lugi. Puwede kang mawalan ng kapital.",
+    "Hindi garantisado ang kita.",
+    "Nagsisimula ang KaSosyo JVS sa ₱10,000; ang dagdag ay kada ₱10,000.",
+    "2 taong holding period; 3% exit fee kapag na-withdraw nang mas maaga.",
+    "14 na araw ang proseso ng withdrawal: hindi ito bangko.",
+    "Tumatanggap ng pera ang mga proyekto first come, first served, hanggang mapuno."
+   ],
+   "practice": [
+    {
+     "q": "Sa joint venture, sino ang naghahati sa lugi?",
+     "options": [
+      "Walang tao",
+      "Ang mga partner, kasama ka"
+     ],
+     "why": "Hati-hati ang kita at lugi."
+    },
+    {
+     "q": "Nag-withdraw ka ng ₱10,000 sa loob ng 2 taong holding period. Magkano ang exit fee?",
+     "options": [
+      "₱0",
+      "₱300",
+      "₱3,000"
+     ],
+     "why": "3% ang fee."
+    },
+    {
+     "q": "Gaano katagal ang proseso ng withdrawal?",
+     "options": [
+      "14 na araw",
+      "Agad-agad sa kahit anong ATM"
+     ],
+     "why": "Magplano nang maaga at itabi sa ibang lugar ang pang-emergency."
+    },
+    {
+     "q": "May alok na nagsasabing \"guaranteed\" ang isang joint venture. Dapat mong:",
+     "options": [
+      "Kuwestiyunin ito",
+      "Ipagdiwang"
+     ],
+     "why": "Hindi makakapangako ng resulta ang venture na hati sa risk."
+    }
+   ]
+  },
+  "4-3": {
+   "points": [
+    "I-score ang bawat opsyon sa S, E, X, saka Y.",
+    "Walang opsyong panalo sa lahat.",
+    "Kasama sa mga opsyong suportado ng gobyerno para sa baguhan ang Pag-IBIG MP2 (mula ₱500) at SSS pension booster (mula ₱200), ayon sa artikulo noong Abril 2026; alamin ang kasalukuyang patakaran.",
+    "Magkakaiba ang tradeoff ng mga bangko, co-op at social investment.",
+    "Itugma ang opsyon sa layunin at petsa mo.",
+    "Puwedeng piliin ang \"hindi pa muna\"."
+   ],
+   "practice": [
+    {
+     "q": "Sa anong pagkakasunod ka magkukumpara?",
+     "options": [
+      "Y, saka S",
+      "S, E, X, saka Y"
+     ],
+     "why": "Huli ang kita."
+    },
+    {
+     "q": "Kailangan ni Ana ang pera niya sa loob ng 3 buwan. Ang 2 taong holding period ay:",
+     "options": [
+      "Bagay sa kanya",
+      "Hindi bagay sa kanya"
+     ],
+     "why": "Magbabayad siya ng fee o maghihintay."
+    },
+    {
+     "q": "May iisang pinakamagandang opsyon ba para sa lahat?",
+     "options": [
+      "Oo",
+      "Wala"
+     ],
+     "why": "Nakadepende ito sa layunin at timing."
+    }
+   ]
+  }
+ },
+ "quiz": {
+  "1": [
+   {
+    "q": "Sa SEXY, aling letra ang tungkol sa pag-iwas sa scam?",
+    "options": [
+     "S",
+     "E",
+     "Y"
+    ],
+    "why": "Ang S ay Secure."
+   },
+   {
+    "q": "\"15% kada taon, sure na sure!\" Ano ang dapat mong reaksyon?",
+    "options": [
+     "Sumali agad",
+     "Magduda at itanong kung paano ito kumikita",
+     "Mag-recruit ng kaibigan"
+    ],
+    "why": "Lampas ito sa 12% na babala at nangangako ng katiyakan."
+   },
+   {
+    "q": "Ang 85 sa 5-10-85 ay para sa:",
+    "options": [
+     "Gastos",
+     "Ipon",
+     "Insurance"
+    ],
+    "why": "5% insurance, 10% ipon, 85% gastos."
+   },
+   {
+    "q": "Ang target ng emergency fund ay mga:",
+    "options": [
+     "1 linggo",
+     "9 na buwan ng gastos",
+     "9 na taon"
+    ],
+    "why": "Binibigyan ka nito ng panahon para makabangon."
+   },
+   {
+    "q": "Alin ang bahagi ng safety net mo?",
+    "options": [
+     "PhilHealth",
+     "Lotto",
+     "\"Double your money\" na chat group"
+    ],
+    "why": "Tumutulong ito sa gastusing pangkalusugan."
+   }
+  ],
+  "2": [
+   {
+    "q": "Ang tanong ng \"Encashable\":",
+    "options": [
+     "Gaano kabilis ko mababawi ang pera ko?",
+     "Magkano ang kikitain ko?",
+     "Sino pa ang sumali?"
+    ],
+    "why": "Tungkol ito sa access."
+   },
+   {
+    "q": "Ang magandang layunin ay may:",
+    "options": [
+     "Pangarap lang",
+     "Halaga at petsa",
+     "Lucky number"
+    ],
+    "why": "Saka ka makakapagplano."
+   },
+   {
+    "q": "Ang pambili ng gamot sa susunod na linggo ay dapat nasa:",
+    "options": [
+     "2-taong term",
+     "Savings na mabilis makuha",
+     "5-taong account"
+    ],
+    "why": "Kailangan mo na ito."
+   },
+   {
+    "q": "Bago mag-invest, dapat mayroon kang:",
+    "options": [
+     "Emergency fund",
+     "Bagong utang",
+     "Maraming recruit"
+    ],
+    "why": "Para hindi mo kailanganing mag-withdraw nang maaga."
+   },
+   {
+    "q": "Ang 30% rule ay naglilimita sa:",
+    "options": [
+     "Ipon mo",
+     "Buwanang hulog sa utang",
+     "Kita mo"
+    ],
+    "why": "Para may matirang pera sa pangangailangan."
+   }
+  ],
+  "3": [
+   {
+    "q": "Ang X-factor ay tungkol sa:",
+    "options": [
+     "Epekto sa tao at kalikasan",
+     "Bilis ng withdrawal",
+     "Fees"
+    ],
+    "why": "Tinatanong nito kung sino ang naaapektuhan ng pera mo."
+   },
+   {
+    "q": "Ang nanoenterprise ay kadalasang:",
+    "options": [
+     "May 100 empleyado",
+     "Pinapatakbo ng may-ari, kadalasang hindi rehistrado",
+     "Nakalista sa stock market"
+    ],
+    "why": "Ito ang pinakamaliit na uri ng negosyo."
+   },
+   {
+    "q": "Ang kapital ng KaNegosyo ay:",
+    "options": [
+     "Joint venture capital",
+     "Credit card",
+     "Lotto"
+    ],
+    "why": "Tinatawag ito ng SEDPI na pag-invest, hindi pagpapautang."
+   },
+   {
+    "q": "Ang co-op ay pag-aari ng:",
+    "options": [
+     "Gobyerno",
+     "Mga miyembro nito",
+     "Isang bangko"
+    ],
+    "why": "Ang pagmamay-ari ng miyembro ang nagpapakilala rito."
+   },
+   {
+    "q": "Tama o mali: kapag tumutulong sa iba, hindi mawawala ang pera mo.",
+    "options": [
+     "Tama",
+     "Mali"
+    ],
+    "why": "Hindi inaalis ng mabuting layunin ang risk."
+   }
+  ],
+  "4": [
+   {
+    "q": "Ang yield ay sinusuri:",
+    "options": [
+     "Una",
+     "Huli",
+     "Hindi kailanman"
+    ],
+    "why": "Pagkatapos ng kaligtasan, access at epekto."
+   },
+   {
+    "q": "Ang inflation ay:",
+    "options": [
+     "Nagpapataas ng presyo",
+     "Nag-aalis ng risk",
+     "Savings account ng gobyerno"
+    ],
+    "why": "Mas kaunti ang nabibili ng pera."
+   },
+   {
+    "q": "Ang minimum na JVS placement sa KaSosyo ay:",
+    "options": [
+     "₱1,100",
+     "₱10,000",
+     "₱100,000"
+    ],
+    "why": "₱1,100 ang bayad para sumali; nagsisimula ang JVS sa ₱10,000."
+   },
+   {
+    "q": "Ang kita sa joint venture ay:",
+    "options": [
+     "Garantisado",
+     "Hindi garantisado"
+    ],
+    "why": "Hati-hati ang resulta, maganda man o hindi."
+   },
+   {
+    "q": "Pagkatapos matuto, ikaw ay:",
+    "options": [
+     "Kailangang mag-invest agad",
+     "Puwedeng sumali, o patuloy na matuto nang libre"
+    ],
+    "why": "Magpasya kapag handa ka na."
+   }
+  ]
+ }
+}

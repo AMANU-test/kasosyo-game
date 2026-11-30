@@ -191,7 +191,7 @@
       "en": "Me"
     },
     "sedpi_home": {
-      "tl": "SEDPI home",
+      "tl": "Home ng SEDPI",
       "en": "SEDPI home"
     },
     "tab_invest": {
@@ -301,6 +301,10 @@
     "opens_the_audited_financial_statements": {
       "tl": "Bubuksan ang audited financial statements.",
       "en": "Opens the audited financial statements."
+    },
+    "audited_fs": {
+      "tl": "Mga audited financial statement",
+      "en": "Audited financial statements"
     },
     "sedpi_coops_transparency_reports": {
       "tl": "Ang transparency reports ng SEDPI Coop",
@@ -1355,7 +1359,7 @@
       "en": "Where will you pay?"
     },
     "account_details": {
-      "tl": "Account details:",
+      "tl": "Detalye ng account:",
       "en": "Account details:"
     },
     "upload_your_receipt_here": {
@@ -1895,6 +1899,10 @@
     "language": {
       "tl": "Wika",
       "en": "Language"
+    },
+    "pick_language": {
+      "tl": "Anong wika ang gusto mo?",
+      "en": "Which language do you want?"
     },
     "language_hint": {
       "tl": "Taglish o English. Maaalala namin ang pinili mo.",
@@ -2475,6 +2483,10 @@
     "locked": {
       "tl": "Bubukas kapag sumali ka",
       "en": "Opens when you join"
+    },
+    "understood": {
+      "tl": "Naiintindihan ko!",
+      "en": "I understand!"
     },
     "read_more": {
       "tl": "Basahin ang tungkol sa SEDPI",

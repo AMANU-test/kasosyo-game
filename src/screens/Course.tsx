@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { Award, Check, ChevronDown, ChevronRight, ClipboardCheck, Play, X } from 'lucide-react'
 import { Button, Heading, LinkButton, ProgramHeader, Screen, SEXY, SexyBadge, GameScreen, TopBar } from '../components/ui'
-import { doneCount, lessonById, lessons, nextLesson, thumb, units, type Question } from '../data/syllabus'
+import { doneCount, lessonById, lessons, nextLesson, pointsIn, practiceIn, quizIn, thumb, units, type Question } from '../data/syllabus'
 import { useDemo, useT } from '../state'
 import { Badges } from './Hakbang'
 
@@ -185,7 +185,7 @@ export function LessonPage() {
 function LessonBody({ id }: { id?: string }) {
   const lesson = lessonById(id)
   const { set } = useDemo()
-  const { t, tx } = useT()
+  const { t, tx, lang } = useT()
   const [params] = useSearchParams()
   if (!lesson) return <Navigate to="/aralin" replace />
   const after = lessons[lessons.indexOf(lesson) + 1]
@@ -207,7 +207,7 @@ function LessonBody({ id }: { id?: string }) {
       <section className="px-5 pt-6">
         <div className={`flex min-h-14 items-center rounded-2xl px-4 py-2.5 text-white shadow-sm ${SEXY[lesson.unit.letter].color}`}><h2 className="font-display text-[22px] font-extrabold leading-tight">{t('course.learn')}</h2></div>
         <ol className="mt-3 grid gap-3">
-          {lesson.points.map((p, i) => (
+          {pointsIn(lesson, lang).map((p, i) => (
             <li key={p} className="flex gap-3 text-[15px] leading-relaxed">
               <span className={`grid size-7 shrink-0 place-items-center rounded-full text-[13px] font-bold text-white ${SEXY[lesson.unit.letter].color}`}>{i + 1}</span>
               <span>{p}</span>
@@ -229,7 +229,7 @@ function LessonBody({ id }: { id?: string }) {
             <p className="text-[13px] text-muted">{t('course.practice_sub')}</p>
           </div>
         </div>
-        <Graded questions={lesson.practice} need={Math.ceil(lesson.practice.length * 0.75)} onPass={pass} badge={t('course.mastered')}>
+        <Graded key={lang} questions={practiceIn(lesson, lang)} need={Math.ceil(lesson.practice.length * 0.75)} onPass={pass} badge={t('course.mastered')}>
           {unitEnds
             ? <LinkButton to={`/aralin/quiz/${lesson.unit.id}`} full>{t('course.unit_quiz')}</LinkButton>
             : <LinkButton to={`/aralin/${after.id}`} full>{t('course.next_lesson')}: {tx(after.title)}</LinkButton>}
@@ -246,7 +246,7 @@ function LessonBody({ id }: { id?: string }) {
 export function UnitQuiz() {
   const { id } = useParams()
   const { set } = useDemo()
-  const { t, tx } = useT()
+  const { t, tx, lang } = useT()
   const unit = units.find(u => u.id === id)
   if (!unit) return <Navigate to="/aralin" replace />
   const pass = () => set(s => ({ unitsPassed: s.unitsPassed.includes(unit.id) ? s.unitsPassed : [...s.unitsPassed, unit.id] }))
@@ -255,7 +255,7 @@ export function UnitQuiz() {
       <section className="px-4 pb-8 pt-5">
         <h1 className="text-[24px] font-extrabold leading-tight">{tx(unit.title)}</h1>
         <p className="mb-4 mt-1 text-[13.5px] text-muted">{t('course.unit_quiz_sub')}</p>
-        <Graded key={unit.id} questions={unit.quiz} need={4} onPass={pass} badge={`${t('course.badge_earned')}: ${tx(unit.badge)}`}>
+        <Graded key={unit.id + lang} questions={quizIn(unit, lang)} need={4} onPass={pass} badge={`${t('course.badge_earned')}: ${tx(unit.badge)}`}>
           <LinkButton to="/aralin" full>{t('course.all_lessons')}</LinkButton>
           <LinkButton to="/sumali" variant="ghost" full>{t('course.join_ready')}</LinkButton>
         </Graded>

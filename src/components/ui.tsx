@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ComponentType, type ReactNode } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { Bell, BookOpen, Check, ChevronLeft, ChevronRight, Lock, Menu, MessageCircle, RotateCcw, Sprout, X, Image as ImageIcon, type LucideProps } from 'lucide-react'
-import { DEMOS, demoOf, treeStage, useDemo, useT, type Demo } from '../state'
+import { copyText, DEMOS, demoOf, treeStage, useDemo, useT, type Demo } from '../state'
 import { photos, type PhotoSlot } from '../data/photos'
 
 /* ---------- Programme colours (from each logo) and section headings ---------- */
@@ -274,6 +274,29 @@ export function LangToggle({ className = '' }: { className?: string }) {
           {l === 'tl' ? 'Taglish' : 'English'}
         </button>
       ))}
+    </div>
+  )
+}
+
+/** First open only: asks Taglish or English before anything else (sits above Sir Vince's guide). */
+export function LangPicker() {
+  const { state, set } = useDemo()
+  if (state.langPicked) return null
+  const q = copyText('settings.pick_language')
+  return (
+    <div className="fixed inset-0 z-[60] grid place-items-center bg-[#0a1a2e]/80 p-6" role="dialog" aria-modal="true" aria-label={`${q.tl} / ${q.en}`}>
+      <div className="pixel w-full max-w-[340px] bg-white p-5 text-center text-ink">
+        <p className="text-[20px] font-extrabold leading-tight">{q.tl}</p>
+        <p className="mt-1 text-[15px] font-semibold text-muted">{q.en}</p>
+        <div className="mt-5 grid gap-3">
+          {(['tl', 'en'] as const).map(l => (
+            <button key={l} onClick={() => set({ lang: l, langPicked: true })}
+              className="pixel flex min-h-12 items-center justify-center bg-[#ffb31a] text-[17px] font-extrabold text-[#14294a] active:translate-y-0.5">
+              {l === 'tl' ? 'Taglish' : 'English'}
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   )
 }

@@ -200,7 +200,7 @@ export function Kwento() {
         <button onClick={() => toast(t('dashboard.opens_the_audited_financial_statements') + ' ' + t('tbc.audited_reports_link'))} className="flex w-full items-center gap-3 pixel bg-card p-4 text-left">
           <FileText size={20} className="shrink-0 text-teal" />
           <span className="flex-1">
-            <span className="block text-[14.5px] font-semibold">Audited financial statements</span>
+            <span className="block text-[14.5px] font-semibold">{t('dashboard.audited_fs')}</span>
             <span className="block text-[12.5px] text-muted">{t('dashboard.sedpi_coops_transparency_reports')}</span>
           </span>
           <ExternalLink size={17} className="text-teal" />

@@ -28,6 +28,8 @@ export type DemoState = {
   guided: boolean
   /** Islands whose guide has already been shown from the SEDPI first-steps buttons. */
   toured: string[]
+  /** Chose Taglish or English on the first open. */
+  langPicked: boolean
 }
 
 export const KEY = 'kasosyo-game-v1'
@@ -48,6 +50,7 @@ export const initialState: DemoState = {
   watched: false,
   guided: false,
   toured: [],
+  langPicked: false,
 }
 
 /** Tree of Wisdom stage, 1 (seed) to 4 (tree): grows with lessons, joining and a first JVS. */
@@ -110,6 +113,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     setState(s => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) }))
   }, [])
 
+  // langPicked resets too, so the language question comes back like a fresh start
   const reset = useCallback(() => setState(s => ({ ...initialState, lang: s.lang })), [])
 
   const toast = useCallback((msg: string) => {

@@ -56,8 +56,10 @@ export function Badges({ onPick }: { onPick?: (u: Unit) => void }) {
 
 /** Blocky button, like the island: square corners, dark outline, a solid side underneath. */
 const block = 'pixel flex items-center justify-center font-extrabold active:translate-y-0.5'
+// a step not done yet (or a programme not joined yet)
+const dark = 'bg-[#163a5c]'
 
-type Pop = { k: 'island' | 'learn' | 'join' | 'invest' | 'stories' | 'ask' | 'savings' | 'locked' } | { k: 'unit'; u: Unit } | { k: 'about'; id: 'kanegosyo' | 'kasosyo' }
+type Pop = { k: 'island' | 'learn' | 'join' | 'invest' | 'stories' | 'ask' | 'savings' } | { k: 'unit'; u: Unit } | { k: 'about'; id: 'kanegosyo' | 'kasosyo' }
 
 /** The island card: pops up from the middle like a game window, with a red X in the corner. */
 function Popup({ title, logo, onClose, children }: { title: string; logo?: string; onClose: () => void; children: ReactNode }) {
@@ -155,7 +157,7 @@ function Tiles({ items, colour }: { items: TileItem[]; colour: string }) {
         <li key={it.label} data-tour={i + 1}>
           <button onClick={() => (it.run ? it.run() : nav(it.to!))} className="flex w-full flex-col items-center gap-1 text-center">
             <span className="relative">
-              <span className={`grid size-11 place-items-center rounded-xl border-[2.5px] border-black text-white shadow-[0_4px_0_rgb(0_0_0/.45)] ${it.done === false ? 'bg-[#163a5c]' : colour}`}>
+              <span className={`grid size-11 place-items-center rounded-xl border-[2.5px] border-black text-white shadow-[0_4px_0_rgb(0_0_0/.45)] ${it.done === false ? dark : colour}`}>
                 <it.icon size={21} strokeWidth={2.4} />
               </span>
               {it.done && <Check size={18} strokeWidth={3.5} className="absolute -bottom-1 -right-1 rounded-full bg-[#2e7d32] p-0.5 text-white" />}
@@ -251,7 +253,7 @@ function Flag({ logo }: { logo: string }) {
   )
 }
 
-function Island({ name, logo, locked, onWhy }: { name: keyof typeof sizes; logo: string; locked?: boolean; onWhy?: () => void }) {
+function Island({ name, logo, locked }: { name: keyof typeof sizes; logo: string; locked?: boolean }) {
   const [w, h] = sizes[name]
   const { t } = useT()
   return (
@@ -263,10 +265,8 @@ function Island({ name, logo, locked, onWhy }: { name: keyof typeof sizes; logo:
       {locked && (
         <span className="absolute left-1/2 z-10 flex -translate-x-1/2 translate-y-1/2 flex-col items-center gap-1" style={{ bottom: `${(232 / h) * 100}%`, width: `${(64 / w) * 100}%` }}>
           <img src={`${import.meta.env.BASE_URL}islands/lock.svg`} alt="" aria-hidden className="w-full [image-rendering:pixelated] drop-shadow-[0_3px_0_rgb(0_0_0/.35)]" />
-          {onWhy && (
-            <button onClick={e => { e.stopPropagation(); onWhy() }}
-              className="pixel whitespace-nowrap bg-[#10263f] px-2.5 py-1 text-[12px] font-extrabold text-white active:translate-y-0.5">{t('arena.why_locked')}</button>
-          )}
+          {/* a label, not its own button: tapping the island opens its pop-up, which explains the lock */}
+          <span className="pixel whitespace-nowrap bg-[#10263f] px-3.5 py-1.5 text-[15px] font-extrabold text-white">{t('arena.why_locked')}</span>
         </span>
       )}
       {/* the programme's flag, planted on the left corner of the grass (art pixels: x 46, 226 up from the bottom) */}
@@ -290,20 +290,21 @@ export default function Hakbang() {
   const [pop, setPop] = useState<Pop | null>(null)
   // a first-time visitor lands on the SEDPI island with Sir Vince's guide already open
   const [touring, setTouring] = useState(() => !state.guided)
-  // the first time a first-steps button is pressed, fly to that island and start its guide; after that, open the pop-up
-  const visit = (id: (typeof places)[number]['id'], then: Pop) => {
-    if (state.toured.includes(id)) return setPop(then)
-    set({ toured: [...state.toured, id] })
+  const [at, setAt] = useState(0)
+  // Learn, Join and Invest always fly to their island; its guide opens only the first time
+  const fly = (id: (typeof places)[number]['id']) => {
     setAt(places.findIndex(p => p.id === id))
+    if (state.toured.includes(id)) return
+    set({ toured: [...state.toured, id] })
     window.setTimeout(() => setTouring(true), 560) // after the islands finish turning, so the spotlight lands right
   }
-  const [at, setAt] = useState(0)
   const startX = useRef<number | null>(null)
   const swiped = useRef(false)
   const stage = treeStage(state)
   const done = doneCount(state.lessonsDone)
   const lesson = nextLesson(state.lessonsDone)
   const place = places[at]
+  const locked = (place.id === 'kanegosyo' || place.id === 'kasosyo') && stage < 3
   // how far each island has grown: Usapang Pera with lessons, KaNegosyo and KaSosyo with joining and the first JVS
   const grow = { sedpi: 1, usapang: done < 2 ? 1 : done < 8 ? 2 : done < lessons.length ? 3 : 4, kanegosyo: stage, kasosyo: stage } as const
   const turn = (d: number) => setAt(x => (x + d + places.length) % places.length)
@@ -329,17 +330,17 @@ export default function Hakbang() {
   const tiles: Record<'sedpi' | 'kanegosyo' | 'kasosyo', { colour: string; items: TileItem[] }> = {
     sedpi: { colour: 'bg-[#00918f]', items: [
       { icon: Play, label: t('arena.watch'), run: open, done: steps[0] },
-      { icon: BookOpen, label: t('arena.learn'), run: () => visit('usapang', { k: 'learn' }), done: steps[1] },
-      { icon: UserPlus, label: t('arena.join'), run: () => visit('kanegosyo', { k: 'join' }), done: steps[2] },
-      { icon: Sprout, label: t('arena.invest'), run: () => visit('kasosyo', { k: 'invest' }), done: steps[3] },
+      { icon: BookOpen, label: t('arena.learn'), run: () => fly('usapang'), done: steps[1] },
+      { icon: UserPlus, label: t('arena.join'), run: () => fly('kanegosyo'), done: steps[2] },
+      { icon: Sprout, label: t('arena.invest'), run: () => fly('kasosyo'), done: steps[3] },
     ] },
-    kanegosyo: { colour: 'bg-[#d4161d]', items: [
+    kanegosyo: { colour: stage < 3 ? dark : 'bg-[#d4161d]', items: [
       { icon: Info, label: t('arena.how_short'), run: () => setPop({ k: 'about', id: 'kanegosyo' }) },
       { icon: Store, label: t('arena.stories'), run: () => setPop({ k: 'stories' }) },
       { icon: MessageCircle, label: t('arena.ask'), run: () => setPop({ k: 'ask' }) },
       { icon: UserPlus, label: t('arena.join'), run: () => setPop({ k: 'join' }) },
     ] },
-    kasosyo: { colour: 'bg-[#2e7d32]', items: [
+    kasosyo: { colour: stage < 3 ? dark : 'bg-[#2e7d32]', items: [
       { icon: Info, label: t('arena.about'), run: () => setPop({ k: 'about', id: 'kasosyo' }) },
       { icon: UserPlus, label: t('arena.join'), run: () => setPop({ k: 'join' }), done: stage >= 3 },
       { icon: Sprout, label: t('arena.first_jvs'), run: () => setPop({ k: 'invest' }), done: stage >= 4 },
@@ -371,15 +372,14 @@ export default function Hakbang() {
         {places.map((p, i) => {
           const spot = (i - at + places.length) % places.length
           return (
-            // a tappable picture: the same actions also have real buttons (arrows, the main button), so the
-            // "why locked?" tag inside can be a real button of its own
+            // a tappable picture: the same actions also have real buttons (arrows, the main button)
             <div
               key={p.id}
               data-tour={spot === 0 ? 0 : undefined}
               onClick={() => { if (!swiped.current) { if (spot) setAt(i); else open() } }}
               className={`absolute inset-x-1 bottom-4 top-[7%] flex cursor-pointer origin-center items-end justify-center [container-type:size] transition-transform duration-500 ease-out ${spots[spot]}`}
             >
-              <Island name={`${p.id}-${grow[p.id]}` as keyof typeof sizes} logo={p.logo} locked={(p.id === 'kanegosyo' || p.id === 'kasosyo') && stage < 3} onWhy={spot === 0 ? () => setPop({ k: 'locked' }) : undefined} />
+              <Island name={`${p.id}-${grow[p.id]}` as keyof typeof sizes} logo={p.logo} locked={(p.id === 'kanegosyo' || p.id === 'kasosyo') && stage < 3} />
             </div>
           )
         })}
@@ -449,6 +449,15 @@ export default function Hakbang() {
           case 'island': return (
             <Popup title={place.name} logo={place.logo} onClose={close}>
               <div className="px-3 pt-3"><Video id={video} title={place.name} /></div>
+              {locked && (
+                <div className="pixel mx-4 mt-3 flex items-start gap-3 bg-white p-3">
+                  <img src={`${import.meta.env.BASE_URL}islands/lock.svg`} alt="" className="w-10 shrink-0 [image-rendering:pixelated]" />
+                  <div>
+                    <p className="text-[15px] font-extrabold leading-snug">{t('arena.why_title')}</p>
+                    <p className="mt-0.5 text-[14px] leading-relaxed">{t('arena.why_body')}</p>
+                  </div>
+                </div>
+              )}
               <p className="px-5 pt-3 text-[15px] leading-relaxed">{place.id === 'sedpi' ? t('hakbang.hero_overview') : t(`about.${place.id}_line` as 'about.usapang_line')}</p>
               <button onClick={() => { close(); setTouring(true) }} className={`${block} mx-4 mt-4 min-h-12 w-[calc(100%-32px)] gap-2 bg-[#00918f] text-[16px] text-white`}>
                 <Compass size={18} /> {t('arena.show_around')}
@@ -471,17 +480,8 @@ export default function Hakbang() {
                   </ul>
                 </div>
               )}
-              {place.id === 'sedpi' ? cta(t('hakbang.hero_join'), () => setPop({ k: 'join' })) : cta(action.label, () => nav(action.to))}
-            </Popup>
-          )
-          case 'locked': return (
-            <Popup title={t('arena.why_title')} logo={place.logo} onClose={close}>
-              <div className="flex items-start gap-3 px-5 pt-5">
-                <img src={`${import.meta.env.BASE_URL}islands/lock.svg`} alt="" className="w-12 shrink-0 [image-rendering:pixelated]" />
-                <p className="text-[14.5px] leading-relaxed">{t('arena.why_body')}</p>
-              </div>
-              {cta(t('arena.join'), () => setPop({ k: 'join' }))}
-              <button onClick={() => nav('/aralin')} className="mx-auto mt-2 block min-h-11 text-[13.5px] font-bold text-muted underline underline-offset-4">{t('locked.learn')}</button>
+              {/* SEDPI's pop-up only explains; the next step is learning on Usapang Pera */}
+              {place.id === 'sedpi' ? cta(t('arena.understood'), () => { close(); fly('usapang') }) : cta(action.label, () => nav(action.to))}
             </Popup>
           )
           case 'about': {
