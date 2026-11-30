@@ -290,6 +290,13 @@ export default function Hakbang() {
   const [pop, setPop] = useState<Pop | null>(null)
   // a first-time visitor lands on the SEDPI island with Sir Vince's guide already open
   const [touring, setTouring] = useState(() => !state.guided)
+  // the first time a first-steps button is pressed, fly to that island and start its guide; after that, open the pop-up
+  const visit = (id: (typeof places)[number]['id'], then: Pop) => {
+    if (state.toured.includes(id)) return setPop(then)
+    set({ toured: [...state.toured, id] })
+    setAt(places.findIndex(p => p.id === id))
+    window.setTimeout(() => setTouring(true), 560) // after the islands finish turning, so the spotlight lands right
+  }
   const [at, setAt] = useState(0)
   const startX = useRef<number | null>(null)
   const swiped = useRef(false)
@@ -322,9 +329,9 @@ export default function Hakbang() {
   const tiles: Record<'sedpi' | 'kanegosyo' | 'kasosyo', { colour: string; items: TileItem[] }> = {
     sedpi: { colour: 'bg-[#00918f]', items: [
       { icon: Play, label: t('arena.watch'), run: open, done: steps[0] },
-      { icon: BookOpen, label: t('arena.learn'), run: () => setPop({ k: 'learn' }), done: steps[1] },
-      { icon: UserPlus, label: t('arena.join'), run: () => setPop({ k: 'join' }), done: steps[2] },
-      { icon: Sprout, label: t('arena.invest'), run: () => setPop({ k: 'invest' }), done: steps[3] },
+      { icon: BookOpen, label: t('arena.learn'), run: () => visit('usapang', { k: 'learn' }), done: steps[1] },
+      { icon: UserPlus, label: t('arena.join'), run: () => visit('kasosyo', { k: 'join' }), done: steps[2] },
+      { icon: Sprout, label: t('arena.invest'), run: () => visit('kanegosyo', { k: 'invest' }), done: steps[3] },
     ] },
     kanegosyo: { colour: 'bg-[#d4161d]', items: [
       { icon: Info, label: t('arena.how_short'), run: () => setPop({ k: 'about', id: 'kanegosyo' }) },

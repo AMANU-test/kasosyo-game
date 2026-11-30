@@ -26,6 +26,8 @@ export type DemoState = {
   watched: boolean
   /** Saw the beginners' guide that opens on the first visit. */
   guided: boolean
+  /** Islands whose guide has already been shown from the SEDPI first-steps buttons. */
+  toured: string[]
 }
 
 export const KEY = 'kasosyo-game-v1'
@@ -45,6 +47,7 @@ export const initialState: DemoState = {
   journey: 'viewer',
   watched: false,
   guided: false,
+  toured: [],
 }
 
 /** Tree of Wisdom stage, 1 (seed) to 4 (tree): grows with lessons, joining and a first JVS. */
