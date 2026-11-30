@@ -147,11 +147,12 @@ export function ProgramHeader({ colour, title, sub, value, label, to, action }: 
 }
 
 /** SEDPI logo (from sedpi.com). Links home. */
-export function Wordmark() {
+// dark: the logo's own colours, for light backgrounds (the laptop page beside the phone)
+export function Wordmark({ dark }: { dark?: boolean }) {
   const { t } = useT()
   return (
     <Link to="/hakbang" className="flex h-11 items-center px-2" aria-label={t('ui.sedpi_home')}>
-      <img src={`${import.meta.env.BASE_URL}photos/sedpi-logo.png`} alt="SEDPI" className="h-7 w-auto brightness-0 invert" />
+      <img src={`${import.meta.env.BASE_URL}photos/sedpi-logo.png`} alt="SEDPI" className={`h-7 w-auto ${dark ? '' : 'brightness-0 invert'}`} />
     </Link>
   )
 }

@@ -89,7 +89,7 @@ function PhoneStage({ start }: { start: string }) {
       </div>
 
       <aside className="max-w-[340px]">
-        <Wordmark />
+        <Wordmark dark />
         <h1 className="mt-4 text-[34px] font-extrabold leading-[1.05]">Usapang Pera: Unang Hakbang</h1>
         <p className="mt-3 text-[15.5px] leading-relaxed text-muted">
           {t('desktopShell.a_mobile_first_kasosyo_site_try')}
