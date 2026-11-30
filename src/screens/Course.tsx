@@ -1,10 +1,9 @@
 import { useState } from 'react'
-import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { Award, Droplets, Sprout, Check, ChevronDown, ChevronRight, ClipboardCheck, Play, X } from 'lucide-react'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { Award, Check, ChevronDown, ChevronRight, ClipboardCheck, Play, X } from 'lucide-react'
 import { Button, Heading, LinkButton, Screen, SEXY, SexyBadge, GameScreen, TopBar } from '../components/ui'
 import { doneCount, lessonById, lessons, nextLesson, thumb, units, type Question } from '../data/syllabus'
-import { treeStage, useDemo, useT } from '../state'
-import { WisdomTree } from '../components/Art'
+import { useDemo, useT } from '../state'
 import { Badges } from './Hakbang'
 
 /** A YouTube thumbnail that turns into the player when tapped, so nothing loads from YouTube's player until asked. */
@@ -28,40 +27,6 @@ export function Video({ id, title }: { id: string; title: string }) {
   )
 }
 
-/** Tree of Wisdom: grows with lessons, joining and a first JVS. Watering opens the next lesson. */
-function TreeCard() {
-  const { state } = useDemo()
-  const { t, tx } = useT()
-  const nav = useNavigate()
-  const today = nextLesson(state.lessonsDone)
-  const stage = treeStage(state)
-  const [watering, setWatering] = useState(false)
-  const water = () => { setWatering(true); window.setTimeout(() => nav(`/aralin/${today.id}`), 550) }
-  return (
-    <>
-      {/* Tree of Wisdom: grows with lessons, joining, and a first JVS */}
-      <section className="mx-4 mt-5 rounded-3xl border border-[#E6DFC8] bg-gradient-to-b from-[#FFFDF7] to-[#F7F3E6] p-4">
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-tint px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-teal-deep">
-            <Sprout size={14} /> {t(`hakbang.stage_${stage}`)}
-          </span>
-          <button onClick={water} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-teal px-3.5 text-[13px] font-bold text-white active:scale-95">
-            <Droplets size={15} className="text-mangga" /> {t('hakbang.water_learn')}
-          </button>
-        </div>
-        <button onClick={water} className="block w-full py-1" aria-label={t('hakbang.water_learn')}>
-          <WisdomTree stage={stage} watering={watering} label={`${t('hakbang.tree_title')}: ${t(`hakbang.stage_${stage}`)}`} />
-        </button>
-        <div className="rounded-2xl border border-line bg-white/95 p-3">
-          <p className="text-[11px] font-extrabold uppercase tracking-wide text-sexy-x">{t('hakbang.grow_through_learning')}</p>
-          <p className="mt-0.5 text-[14px] font-semibold leading-snug">{t('hakbang.finish_to_grow').replace('{lesson}', tx(today.title))}</p>
-          <p className="mt-1 text-[12.5px] leading-snug text-muted">{t('hakbang.tree_grows_with_you')}</p>
-        </div>
-      </section>
-    </>
-  )
-}
-
 /* ---------- Course map (Lessons tab) ---------- */
 
 export function Course() {
@@ -82,7 +47,6 @@ export function Course() {
         <LinkButton to={`/aralin/${next.id}`} full>{t('course.continue')}</LinkButton>
       </section>
 
-      <TreeCard />
 
       <section className="px-4 pt-6">
         <Heading tone="usapang">{t('hakbang.badges_title')}</Heading>

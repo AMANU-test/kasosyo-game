@@ -34,7 +34,7 @@ export function About() {
         <p className="mt-3 text-[13px] font-bold uppercase tracking-[0.14em] opacity-90">{p.name}</p>
         <h1 className="mt-1 text-[25px] font-extrabold leading-tight">{t(`about.${p.id}_title`)}</h1>
       </section>
-      <section className="px-5 pt-5">
+      <section className="pixel mx-4 mt-5 bg-paper px-4 py-3">
         <p className="text-[15px] leading-relaxed">{t(`about.${p.id}_body`)}</p>
       </section>
       <ul className="grid grid-cols-3 gap-2 px-4 pt-5">

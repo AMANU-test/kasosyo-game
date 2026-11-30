@@ -29,7 +29,7 @@ export function Heading({ children, tone = 'sedpi', right }: { children: ReactNo
 /** Phone-width column. On desktop it sits centred on a quiet backdrop. */
 export function Screen({ children, className = '', bare }: { children: ReactNode; className?: string; bare?: boolean }) {
   return (
-    <div className={`relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col bg-paper shadow-[0_0_0_1px_rgba(0,0,0,.04)] ${bare ? '[--tabs:0px]' : ''} ${className}`}>
+    <div className={`relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col sky shadow-[0_0_0_1px_rgba(0,0,0,.04)] ${bare ? '[--tabs:0px]' : ''} ${className}`}>
       <div className="flex flex-1 flex-col">{children}</div>
       {!bare && <TabBar />}
     </div>

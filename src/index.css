@@ -75,7 +75,7 @@ h1, h2, h3, .font-display {
 /* Home fits one screen: the page is exactly as tall as the phone and the arena absorbs the difference */
 #root:has(.fit) { display: flex; flex-direction: column; height: 100dvh; }
 #root .fit { flex: 1; min-height: 0; }
-[role="note"] { background: #10263f; }
+[role="note"] { background: #10263f; position: relative; z-index: 40; }
 .fit > div { min-height: 0; }
 
 /* one button style on Home: black outline and a solid lip */
@@ -84,6 +84,9 @@ h1, h2, h3, .font-display {
 /* home "arena": the pixel sky picture (Gemini-generated) */
 .arena-bg { background: #7cc3f2 url(/islands/sky.webp) center top / cover no-repeat; }
 .fit .arena-bg { background: transparent; }
+/* the same sky behind every tab; it stays put while the page scrolls */
+.sky { background: #7cc3f2; isolation: isolate; }
+.sky::before { content: ''; position: fixed; inset: 0; z-index: -1; width: 100%; max-width: 430px; margin: 0 auto; background: url(/islands/sky.webp) center top / cover no-repeat; }
 
 /* island towns: 8-frame strips that float gently; flags wave */
 @keyframes sprite { from { background-position-x: 0%; } to { background-position-x: 100%; } }

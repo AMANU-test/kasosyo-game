@@ -34,7 +34,7 @@ function Locked() {
   return (
     <Screen>
       <TopBar />
-      <section className="flex flex-1 flex-col items-center justify-center px-8 py-10 text-center">
+      <section className="pixel mx-4 my-auto flex flex-col items-center bg-paper px-6 py-8 text-center">
         <span className="stone grid size-24 place-items-center bg-[#2e7d32] text-white"><Lock size={40} /></span>
         <h1 className="mt-5 text-[24px] font-extrabold leading-tight">{t('locked.title')}</h1>
         <p className="mt-2 text-[14.5px] leading-snug text-muted">{t('locked.body')}</p>
@@ -194,7 +194,7 @@ export function Kwento() {
         {stories.map(s => (
           <article key={s.video}>
             <Video id={s.video} title={t(s.title)} />
-            <p className="mt-2 px-1 text-[14.5px] font-semibold leading-snug">{t(s.title)}</p>
+            <p className="mt-2 px-1 text-[14.5px] font-semibold leading-snug text-white [text-shadow:0_1px_2px_rgb(0_0_0/.6)]">{t(s.title)}</p>
           </article>
         ))}
       </section>
@@ -343,7 +343,7 @@ export function Ako() {
     <Screen>
       <AppHeader />
       <section className="px-5 pt-5">
-        <h1 className="text-[28px] font-extrabold">{t('settings.title')}</h1>
+        <h1 className="text-[28px] font-extrabold text-white [text-shadow:0_2px_0_rgb(0_0_0/.45)]">{t('settings.title')}</h1>
         <Card className="mt-4 flex items-center gap-3">
           <span className="grid size-12 shrink-0 place-items-center rounded-full bg-mangga font-display text-[20px] font-bold">B</span>
           <div className="min-w-0">
@@ -381,8 +381,8 @@ export function Ako() {
 
       {/* Pitch controls, kept out of the way at the bottom of settings */}
       <section className="px-4 pb-8 pt-6">
-        <p className="px-1 text-[12px] font-bold uppercase tracking-wide text-muted">{t('settings.demo_title')}</p>
-        <div className="mt-2 rounded-2xl border border-dashed border-line p-4">
+        <p className="px-1 text-[12px] font-bold uppercase tracking-wide text-white [text-shadow:0_1px_2px_rgb(0_0_0/.6)]">{t('settings.demo_title')}</p>
+        <div className="pixel mt-2 bg-paper p-4">
           <p className="text-[13.5px] text-muted">{t('settings.demo_desc')}</p>
           <div role="radiogroup" className="mt-2 grid gap-2">
             {(['viewer', 'member'] as const).map(j => (
