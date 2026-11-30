@@ -1,5 +1,5 @@
 [
-  { "id": "A", "label": "A · Landing", "path": "/", "group": "Phase 1 · Matuto at sumali" },
+  { "id": "A", "label": "A · Home", "path": "/hakbang", "group": "Phase 1 · Matuto at sumali" },
   { "id": "B", "label": "B · Unang Hakbang hub", "path": "/hakbang", "group": "Phase 1 · Matuto at sumali" },
   { "id": "C1", "label": "C · Course map", "path": "/aralin", "group": "Phase 1 · Matuto at sumali" },
   { "id": "C2", "label": "C · Lesson", "path": "/aralin/1-2", "group": "Phase 1 · Matuto at sumali" },

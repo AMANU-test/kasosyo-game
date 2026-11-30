@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { DemoProvider } from './state'
-import Landing from './screens/Landing'
 import Hakbang from './screens/Hakbang'
 import { Course, LessonPage, UnitQuiz } from './screens/Course'
 import { About } from './screens/About'
@@ -26,7 +25,7 @@ export default function App() {
         <ScrollTop />
         <DesktopShell>
         <Routes>
-          <Route path="/" element={<Landing />} />
+          <Route path="/" element={<Navigate to="/hakbang" replace />} />
           <Route path="/hakbang" element={<Hakbang />} />
           <Route path="/aralin" element={<Course />} />
           <Route path="/aralin/:id" element={<LessonPage />} />

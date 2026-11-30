@@ -288,7 +288,8 @@ export default function Hakbang() {
   const messenger = useMessenger()
   // which game window is open: the island card, a unit's lessons, or one of the four buttons
   const [pop, setPop] = useState<Pop | null>(null)
-  const [touring, setTouring] = useState(false)
+  // a first-time visitor lands on the SEDPI island with Sir Vince's guide already open
+  const [touring, setTouring] = useState(() => !state.guided)
   const [at, setAt] = useState(0)
   const startX = useRef<number | null>(null)
   const swiped = useRef(false)
@@ -419,7 +420,7 @@ export default function Hakbang() {
       {touring && (
         <Tour
           key={place.id}
-          onDone={() => setTouring(false)}
+          onDone={() => { setTouring(false); if (!state.guided) set({ guided: true }) }}
           steps={place.id === 'usapang' ? [
             { at: '0', text: t('arena.t_usapang_0') },
             { at: 'bar', text: t('arena.tu_bar') },
