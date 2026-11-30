@@ -49,8 +49,11 @@ export function Course() {
       </section>
 
       {/* What SEXY means, right before the four units that follow it */}
-      <section className="px-4 pt-6">
-        <Heading tone="usapang">{t('course.sexy_title')}</Heading>
+      {/* collapsed by default: tap the heading to open it, like the units below */}
+      <details className="group px-4 pt-6">
+        <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+          <Heading tone="usapang" right={<ChevronDown size={24} className="shrink-0 transition-transform group-open:rotate-180" />}>{t('course.sexy_title')}</Heading>
+        </summary>
         <div className="mt-3 pixel bg-card p-4">
           <p className="text-[14.5px] leading-relaxed">{t('course.sexy_intro')}</p>
           <ol className="mt-3 grid gap-2.5">
@@ -66,7 +69,7 @@ export function Course() {
           </ol>
           <p className="mt-3 rounded-2xl bg-mangga-soft px-3 py-2 text-[13.5px] font-semibold leading-snug">{t('course.sexy_order')}</p>
         </div>
-      </section>
+      </details>
 
       <div className="grid gap-4 px-4 pb-8 pt-5">
         {units.map(u => {
