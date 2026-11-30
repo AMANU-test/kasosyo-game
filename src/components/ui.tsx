@@ -1,5 +1,5 @@
-import { useEffect, useState, type ButtonHTMLAttributes, type ComponentType, type ReactNode } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ComponentType, type ReactNode } from 'react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { BookOpen, Check, ChevronLeft, ChevronRight, Lock, Menu, MessageCircle, RotateCcw, Sprout, X, Image as ImageIcon, type LucideProps } from 'lucide-react'
 import { treeStage, useDemo, useT } from '../state'
 import { photos, type PhotoSlot } from '../data/photos'
@@ -27,10 +27,41 @@ export function Heading({ children, tone = 'sedpi', right }: { children: ReactNo
 /* ---------- Layout ---------- */
 
 /** Phone-width column. On desktop it sits centred on a quiet backdrop. */
+/** The bottom tabs, left to right. Swiping moves one tab along this row. */
+export const TABS = ['/app/ako', '/app', '/hakbang', '/aralin', '/app/kwento'] as const
+// which way the next tab slides in: 1 from the right, -1 from the left, 0 no slide (set just before navigating)
+let slide = 0
+function aim(to: string) {
+  const from = TABS.indexOf(location.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') as (typeof TABS)[number])
+  const next = TABS.indexOf(to as (typeof TABS)[number])
+  slide = from < 0 || next < 0 || from === next ? 0 : Math.sign(next - from)
+}
+
 export function Screen({ children, className = '', bare }: { children: ReactNode; className?: string; bare?: boolean }) {
+  const nav = useNavigate()
+  const start = useRef<{ x: number; y: number } | null>(null)
+  const swiped = useRef(false)
+  const [dir] = useState(() => { const d = slide; slide = 0; return d })
+  const here = TABS.indexOf(useLocation().pathname as (typeof TABS)[number])
+  // a sideways swipe anywhere on a tab page moves to the neighbouring tab (Home's island strip keeps its own swipe)
+  const swipe = (x: number, y: number) => {
+    if (!start.current || here < 0) return
+    const dx = x - start.current.x, dy = y - start.current.y
+    start.current = null
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return
+    const to = TABS[here + (dx < 0 ? 1 : -1)]
+    if (to) { swiped.current = true; aim(to); nav(to) }
+  }
   return (
-    <div className={`relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col sky shadow-[0_0_0_1px_rgba(0,0,0,.04)] ${bare ? '[--tabs:0px]' : ''} ${className}`}>
-      <div className="flex flex-1 flex-col">{children}</div>
+    <div
+      className={`relative mx-auto flex min-h-dvh w-full max-w-[430px] touch-pan-y flex-col overflow-x-clip sky shadow-[0_0_0_1px_rgba(0,0,0,.04)] ${bare ? '[--tabs:0px]' : ''} ${className}`}
+      onPointerDown={e => { start.current = { x: e.clientX, y: e.clientY } }}
+      onPointerUp={e => swipe(e.clientX, e.clientY)}
+      onPointerCancel={() => { start.current = null }}
+      // a swipe that ends on a button must not also press it
+      onClickCapture={e => { if (swiped.current) { swiped.current = false; e.preventDefault(); e.stopPropagation() } }}
+    >
+      <div className={`flex flex-1 flex-col ${dir > 0 ? 'in-right' : dir < 0 ? 'in-left' : ''}`}>{children}</div>
       {!bare && <TabBar />}
     </div>
   )
@@ -164,16 +195,16 @@ export function TabBar() {
   const { state } = useDemo()
   const locked = treeStage(state) < 3
   const tabs = [
-    { to: '/app/ako', label: t('ui.tab_me'), logo: 'mark-me.svg', end: false },
-    { to: '/aralin', label: t('ui.tab_lessons'), logo: 'mark-usapang.png', end: false },
-    { to: '/hakbang', label: t('ui.tab_home'), logo: 'mark-home.svg', end: true },
-    { to: '/app/kwento', label: t('ui.tab_stories'), logo: 'mark-kanegosyo.png', end: false },
-    { to: '/app', label: t('ui.tab_invest'), logo: 'mark-kasosyo.png', end: true, locked },
+    { to: TABS[0], label: t('ui.tab_me'), logo: 'mark-me.svg', end: false },
+    { to: TABS[1], label: t('ui.tab_invest'), logo: 'mark-kasosyo.png', end: true, locked },
+    { to: TABS[2], label: t('ui.tab_home'), logo: 'mark-home.svg', end: true },
+    { to: TABS[3], label: t('ui.tab_lessons'), logo: 'mark-usapang.png', end: false },
+    { to: TABS[4], label: t('ui.tab_stories'), logo: 'mark-kanegosyo.png', end: false },
   ]
   return (
     <nav className="sticky bottom-0 z-20 mt-auto grid h-[63px] grid-cols-5 bg-[#10263f]" aria-label="Main">
       {tabs.map((tab, i) => (
-        <NavLink key={tab.to} to={tab.to} end={tab.end}
+        <NavLink key={tab.to} to={tab.to} end={tab.end} onClick={() => aim(tab.to)}
           className={({ isActive }) => `flex flex-col items-center justify-end gap-0.5 border-r border-white/10 pb-1.5 text-[10.5px] font-bold leading-tight ${isActive ? 'bg-[#2470a8] text-white' : 'text-white/75'}`}>
           {({ isActive }) => (<>
             <span className={`transition-transform duration-300 ${isActive ? '-translate-y-2 scale-[1.3]' : ''}`}>

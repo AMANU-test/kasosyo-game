@@ -307,7 +307,7 @@ export default function Hakbang() {
       <section
         aria-roledescription="carousel"
         className="relative min-h-0 flex-1 touch-pan-y select-none overflow-hidden"
-        onPointerDown={e => { startX.current = e.clientX; swiped.current = false }}
+        onPointerDown={e => { e.stopPropagation(); startX.current = e.clientX; swiped.current = false }}
         onPointerUp={e => {
           const dx = startX.current === null ? 0 : e.clientX - startX.current
           if (Math.abs(dx) > 40) { swiped.current = true; turn(dx < 0 ? 1 : -1) }

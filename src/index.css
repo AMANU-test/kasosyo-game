@@ -109,6 +109,12 @@ h1, h2, h3, .font-display {
 @keyframes spot { 50% { border-color: #fff; } }
 .spot { animation: spot 1.2s ease-in-out infinite; }
 
+/* swiping between tabs: the new page slides in from the side it came from */
+@keyframes in-right { from { transform: translateX(100%); } }
+@keyframes in-left { from { transform: translateX(-100%); } }
+.in-right { animation: in-right .32s cubic-bezier(.2, .8, .3, 1); }
+.in-left { animation: in-left .32s cubic-bezier(.2, .8, .3, 1); }
+
 /* townsfolk: pace from --x0,--y0 to --x1,--y1 and back; frames step through a 16-frame walk, rows switch facing */
 @keyframes pace { 0%, 100% { left: var(--x0); top: var(--y0); } 50% { left: var(--x1); top: var(--y1); } }
 .walker { animation: pace linear infinite; }
