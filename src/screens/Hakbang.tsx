@@ -88,7 +88,7 @@ function Side({ icon: Icon, label, onClick, colour }: { icon: LucideIcon; label:
   return (
     <button onClick={onClick} className="flex w-[58px] flex-col items-center gap-0.5 active:translate-y-0.5">
       <span className={`grid size-12 place-items-center rounded-full border-[3px] border-[#ffcf02] text-white shadow-[0_0_0_2.5px_#000,0_4px_0_2px_rgb(0_0_0/.4)] ${colour}`}><Icon size={22} strokeWidth={2.4} /></span>
-      <span className="pixel bg-[#10263f] px-1.5 text-[10.5px] font-extrabold leading-tight text-white">{label}</span>
+      <span className="pixel whitespace-nowrap bg-[#10263f] px-1.5 text-[10.5px] font-extrabold leading-tight text-white">{label}</span>
     </button>
   )
 }
@@ -334,12 +334,10 @@ export default function Hakbang() {
             {d < 0 ? <ChevronLeft size={22} /> : <ChevronRight size={22} />}
           </button>
         ))}
-        {/* shortcuts in the top corners of the sky */}
-        <div className="absolute left-1.5 top-2 z-20">
-          <Side icon={MessageCircle} label={t('arena.side_ask')} colour="bg-[#8a5882]" onClick={() => setPop({ k: 'ask' })} />
-        </div>
-        <div className="absolute right-1.5 top-2 z-20">
+        {/* shortcuts stacked in the top-right corner of the sky */}
+        <div className="absolute right-1.5 top-2 z-20 flex flex-col gap-2">
           <Side icon={HelpCircle} label={t('arena.side_guide')} colour="bg-[#00918f]" onClick={() => setTouring(true)} />
+          <Side icon={MessageCircle} label={t('arena.side_ask')} colour="bg-[#8a5882]" onClick={() => setPop({ k: 'ask' })} />
         </div>
       </section>
 
