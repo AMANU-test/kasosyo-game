@@ -52,8 +52,10 @@ export function DesktopShell({ children }: { children: ReactNode }) {
 function PrototypeLabel() {
   const { t } = useT()
   return (
-    <div role="note" className="bg-ink px-4 py-1.5 text-center text-[11.5px] font-semibold leading-snug text-white">
-      {t('desktopShell.prototype_label')}
+    // phones get the short one-line version, so the label takes less room
+    <div role="note" className="bg-ink px-4 py-1 text-center text-[11px] font-semibold leading-snug text-white sm:py-1.5 sm:text-[11.5px]">
+      <span className="sm:hidden">{t('desktopShell.prototype_label_short')}</span>
+      <span className="hidden sm:inline">{t('desktopShell.prototype_label')}</span>
     </div>
   )
 }

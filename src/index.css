@@ -37,7 +37,7 @@
 
 html { -webkit-text-size-adjust: 100%; }
 /* Height of the bottom tab bar, so sticky buttons sit above it */
-:root { --tabs: 63px; }
+:root { --tabs: calc(63px + env(safe-area-inset-bottom)); } /* the tab bar clears the iPhone home bar when opened from the Home Screen */
 /* SEDPI's six colours as a thin signature line */
 .sedpi-stripe { background: linear-gradient(90deg, #e81e26 0 16.6%, #f36b36 0 33.3%, #ffcf02 0 50%, #b3d334 0 66.6%, #00aaad 0 83.3%, #8a5882 0); }
 body {

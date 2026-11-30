@@ -241,7 +241,7 @@ export function TabBar() {
     { to: TABS[4], label: t('ui.tab_stories'), logo: 'mark-kanegosyo.png', end: false },
   ]
   return (
-    <nav className="sticky bottom-0 z-20 mt-auto grid h-[63px] grid-cols-5 bg-[#10263f]" aria-label="Main">
+    <nav className="sticky bottom-0 z-20 mt-auto grid h-[63px] box-content grid-cols-5 bg-[#10263f] pb-[env(safe-area-inset-bottom)]" aria-label="Main">
       {tabs.map((tab, i) => (
         <NavLink key={tab.to} to={tab.to} end={tab.end} onClick={() => aim(tab.to)}
           className={({ isActive }) => `flex flex-col items-center justify-end gap-0.5 border-r border-white/10 pb-1.5 text-[10.5px] font-bold leading-tight ${isActive ? 'bg-[#2470a8] text-white' : 'text-white/75'}`}>

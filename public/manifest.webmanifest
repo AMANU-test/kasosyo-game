@@ -1,0 +1,14 @@
+{
+  "name": "SEDPI · Usapang Pera: Unang Hakbang",
+  "short_name": "SEDPI",
+  "description": "MKTG 113 prototype. No real payments or personal data are sent.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10263f",
+  "theme_color": "#10263f",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
