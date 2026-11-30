@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ComponentType, type ReactNode } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { BookOpen, Check, ChevronLeft, ChevronRight, Lock, Menu, MessageCircle, RotateCcw, Sprout, X, Image as ImageIcon, type LucideProps } from 'lucide-react'
+import { Bell, BookOpen, Check, ChevronLeft, ChevronRight, Lock, Menu, MessageCircle, RotateCcw, Sprout, X, Image as ImageIcon, type LucideProps } from 'lucide-react'
 import { treeStage, useDemo, useT } from '../state'
 import { photos, type PhotoSlot } from '../data/photos'
 
@@ -61,7 +61,7 @@ export function Screen({ children, className = '', bare }: { children: ReactNode
       // a swipe that ends on a button must not also press it
       onClickCapture={e => { if (swiped.current) { swiped.current = false; e.preventDefault(); e.stopPropagation() } }}
     >
-      <div className={`flex flex-1 flex-col ${dir > 0 ? 'in-right' : dir < 0 ? 'in-left' : ''}`}>{children}</div>
+      <div className={`flex flex-1 flex-col ${dir > 0 ? 'slide-r' : dir < 0 ? 'slide-l' : ''}`}>{children}</div>
       {!bare && <TabBar />}
     </div>
   )
@@ -116,8 +116,33 @@ export function TopBar({ title, back, right }: { title?: ReactNode; back?: strin
         <Wordmark />
       )}
       <div className="min-w-0 flex-1 line-clamp-2 text-[15px] font-semibold leading-tight">{title}</div>
-      {right ?? <SettingsLink />}
+      {right ?? (
+        <>
+          <button aria-label={t('dashboard.notifications')} className="relative grid size-11 shrink-0 place-items-center rounded-full">
+            <Bell size={20} />
+            <span className="absolute right-2.5 top-2.5 size-2.5 rounded-full border-2 border-[#10263f] bg-[#ffcf02]" />
+          </button>
+          <SettingsLink />
+        </>
+      )}
     </header>
+  )
+}
+
+/** The big coloured header at the top of each programme tab: title, one line, progress, and the main button. */
+export function ProgramHeader({ colour, title, sub, value, label, to, action }: { colour: string; title: ReactNode; sub: ReactNode; value?: number; label: ReactNode; to: string; action: ReactNode }) {
+  return (
+    <section className={`${colour} px-5 pb-5 pt-5 text-white`}>
+      <h1 className="text-[28px] font-extrabold leading-tight">{title}</h1>
+      <p className="mt-1 text-[14px] leading-snug text-white/80">{sub}</p>
+      {value !== undefined && (
+        <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-white/25" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value * 100)}>
+          <div className="h-full rounded-full bg-mangga" style={{ width: `${value * 100}%` }} />
+        </div>
+      )}
+      <p className={`mb-3 text-[12.5px] font-semibold text-mangga ${value !== undefined ? 'mt-1.5' : 'mt-3'}`}>{label}</p>
+      <LinkButton to={to} full>{action}</LinkButton>
+    </section>
   )
 }
 

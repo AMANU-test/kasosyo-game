@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { Award, Check, ChevronDown, ChevronRight, ClipboardCheck, Play, X } from 'lucide-react'
-import { Button, Heading, LinkButton, Screen, SEXY, SexyBadge, GameScreen, TopBar } from '../components/ui'
+import { Button, Heading, LinkButton, ProgramHeader, Screen, SEXY, SexyBadge, GameScreen, TopBar } from '../components/ui'
 import { doneCount, lessonById, lessons, nextLesson, thumb, units, type Question } from '../data/syllabus'
 import { useDemo, useT } from '../state'
 import { Badges } from './Hakbang'
@@ -37,15 +37,8 @@ export function Course() {
   return (
     <Screen>
       <TopBar />
-      <section className="bg-[#274b7f] px-5 pb-5 pt-5 text-white">
-        <h1 className="text-[28px] font-extrabold leading-tight">{t('course.title')}</h1>
-        <p className="mt-1 text-[14px] leading-snug text-white/80">{t('course.sub')}</p>
-        <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-white/25" role="progressbar" aria-valuemin={0} aria-valuemax={lessons.length} aria-valuenow={done}>
-          <div className="h-full rounded-full bg-mangga" style={{ width: `${(done / lessons.length) * 100}%` }} />
-        </div>
-        <p className="mb-3 mt-1.5 text-[12.5px] font-semibold text-mangga">{done}/{lessons.length} {t('course.progress')}</p>
-        <LinkButton to={`/aralin/${next.id}`} full>{t('course.continue')}</LinkButton>
-      </section>
+      <ProgramHeader colour="bg-[#274b7f]" title={t('course.title')} sub={t('course.sub')} value={done / lessons.length}
+        label={`${done}/${lessons.length} ${t('course.progress')}`} to={`/aralin/${next.id}`} action={t('course.continue')} />
 
 
       <section className="px-4 pt-6">

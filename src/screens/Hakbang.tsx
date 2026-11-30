@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import sizes from '../data/islands.json'
-import { BookOpen, Check, Compass, HelpCircle, Info, MessageCircle, Play, Sprout, Store, UserPlus, Wallet, X, type LucideIcon } from 'lucide-react'
+import { Award, BookOpen, Check, ClipboardCheck, Compass, HelpCircle, Info, MessageCircle, Play, Sprout, Store, UserPlus, Wallet, X, type LucideIcon } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Photo, Screen, SEXY, SexyBadge, TopBar, useMessenger } from '../components/ui'
 import { doneCount, lessons, nextLesson, thumb, units, type Unit } from '../data/syllabus'
@@ -97,31 +97,42 @@ function Side({ icon: Icon, label, onClick, colour }: { icon: LucideIcon; label:
  * Guided tour of an island: dims the screen, spotlights one thing at a time (the island, its four buttons, the main
  * button) and Sir Vince explains it. Targets are marked with data-tour="0".."5".
  */
-function Tour({ texts, onDone }: { texts: string[]; onDone: () => void }) {
+type Step = { at?: string; text: string; icon?: LucideIcon }
+
+function Tour({ steps, onDone }: { steps: Step[]; onDone: () => void }) {
   const { t } = useT()
   const [step, setStep] = useState(0)
   const [rect, setRect] = useState<DOMRect | null>(null)
   const [frame, setFrame] = useState<DOMRect | null>(null)
+  const cur = steps[step]
   useLayoutEffect(() => {
-    const el = document.querySelector(`[data-tour="${step}"]`)
-    setRect(el?.getBoundingClientRect() ?? null)
+    // steps without a target explain something that happens later (a lesson, a quiz) in the middle of the screen
+    setRect(cur.at ? document.querySelector(`[data-tour="${cur.at}"]`)?.getBoundingClientRect() ?? null : null)
     setFrame(document.querySelector('.fit')?.getBoundingClientRect() ?? null)
-  }, [step])
-  const last = step === texts.length - 1
+  }, [cur])
+  const last = step === steps.length - 1
   const next = () => (last ? onDone() : setStep(step + 1))
-  if (!rect || !frame) return null
+  if (!frame) return null
   const pad = 6
-  const below = rect.top < 330
+  const below = rect ? rect.top < 330 : false
+  const where = rect ? (below ? { top: rect.bottom + 14 } : { bottom: window.innerHeight - rect.top + 14 }) : { top: frame.top + frame.height * 0.3 }
+  const Icon = cur.icon
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={t('arena.side_guide')} onClick={next}>
-      <span className="spot pointer-events-none absolute rounded-xl border-[3px] border-[#ffcf02] shadow-[0_0_0_9999px_rgb(10_26_46/.74)] transition-all duration-300"
-        style={{ left: rect.left - pad, top: rect.top - pad, width: rect.width + pad * 2, height: rect.height + pad * 2 }} />
-      <div className="window absolute flex gap-2 px-3" key={step}
-        style={{ left: frame.left, width: frame.width, ...(below ? { top: rect.bottom + 14 } : { bottom: window.innerHeight - rect.top + 14 }) }}>
+      {rect ? (
+        <span className="spot pointer-events-none absolute rounded-xl border-[3px] border-[#ffcf02] shadow-[0_0_0_9999px_rgb(10_26_46/.74)] transition-all duration-300"
+          style={{ left: rect.left - pad, top: rect.top - pad, width: rect.width + pad * 2, height: rect.height + pad * 2 }} />
+      ) : (
+        <span className="pointer-events-none absolute inset-0 bg-[#0a1a2e]/74" />
+      )}
+      <div className="window absolute flex gap-2 px-3" key={step} style={{ left: frame.left, width: frame.width, ...where }}>
         <span className="sprite-still mt-auto block h-[54px] w-[42px] shrink-0" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}town/vince.png)` }} />
         <div className="pixel flex-1 bg-white p-3 text-ink" onClick={e => e.stopPropagation()}>
-          <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#00918f]">Sir Vince · {step + 1}/{texts.length}</p>
-          <p className="mt-0.5 text-[14.5px] font-semibold leading-snug">{texts[step]}</p>
+          <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#00918f]">Sir Vince · {step + 1}/{steps.length}</p>
+          <div className="mt-1 flex items-start gap-2.5">
+            {Icon && <span className="grid size-11 shrink-0 place-items-center rounded-xl border-[2.5px] border-black bg-[#274b7f] text-white"><Icon size={22} /></span>}
+            <p className="text-[14.5px] font-semibold leading-snug">{cur.text}</p>
+          </div>
           <div className="mt-2 flex items-center justify-between">
             <button onClick={onDone} className="min-h-10 text-[13px] font-bold text-muted underline underline-offset-4">{t('arena.skip')}</button>
             <button onClick={next} className={`${block} min-h-10 bg-[#ffb31a] px-4 text-[14px] text-[#14294a]`}>{t(last ? 'arena.done' : 'arena.next')}</button>
@@ -355,7 +366,7 @@ export default function Hakbang() {
           {/* the SEDPI logo already spells its name */}
           <img src={`${import.meta.env.BASE_URL}photos/${place.logo}`} alt={place.id === 'sedpi' ? place.name : ''} className="h-6 w-auto" /> {place.id !== 'sedpi' && place.name}
         </h1>
-        <div className="w-full text-white">
+        <div className="w-full text-white" data-tour="bar">
           <div className="flex justify-between text-[12px] font-bold"><span>{bar.left}</span><span className="text-[#ffcf02]">{bar.right}</span></div>
           <div className="mt-0.5 h-3 border-2 border-black bg-black/40" role="progressbar" aria-label={bar.left} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(bar.value * 100)}>
             <div className="h-full bg-[#7ed321]" style={{ width: `${bar.value * 100}%` }} />
@@ -374,7 +385,23 @@ export default function Hakbang() {
         </button>
       </div>
 
-      {touring && <Tour key={place.id} texts={[0, 1, 2, 3, 4, 5].map(n => t(`arena.t_${place.id}_${n}` as 'arena.t_sedpi_0'))} onDone={() => setTouring(false)} />}
+      {touring && (
+        <Tour
+          key={place.id}
+          onDone={() => setTouring(false)}
+          steps={place.id === 'usapang' ? [
+            { at: '0', text: t('arena.t_usapang_0') },
+            { at: 'bar', text: t('arena.tu_bar') },
+            { at: '1', text: t('arena.tu_badges') },
+            { icon: Play, text: t('arena.tu_video') },
+            { icon: BookOpen, text: t('arena.tu_points') },
+            { icon: ClipboardCheck, text: t('arena.tu_practice') },
+            { icon: Award, text: t('arena.tu_quiz') },
+            { at: '5', text: t('arena.tu_continue') },
+            { icon: Sprout, text: t('arena.tu_join') },
+          ] : [0, 1, 2, 3, 4, 5].map(n => ({ at: String(n), text: t(`arena.t_${place.id}_${n}` as 'arena.t_sedpi_0') }))}
+        />
+      )}
       {pop && (() => {
         const close = () => setPop(null)
         const cta = (label: string, run: () => void) => <button onClick={run} className={`${block} mx-4 mt-4 min-h-12 w-[calc(100%-32px)] bg-[#ffb31a] text-[16px] text-[#14294a]`}>{label}</button>

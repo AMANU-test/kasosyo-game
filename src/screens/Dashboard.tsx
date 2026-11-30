@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
   ArrowDownToLine, Bell, Eye, EyeOff, MessageCircle, ChevronRight, ExternalLink, FileText, House, Lock, MapPin, Plus, Quote, RefreshCw, Sprout, Sun, User,
 } from 'lucide-react'
-import { Button, Card, Heading, LinkButton, ChoiceCard, Eyebrow, LangToggle, Photo, Screen, SettingsLink, StickyBar, TBC, THEME, TopBar, Wordmark, useMessenger } from '../components/ui'
+import { Button, Card, Heading, ProgramHeader, LinkButton, ChoiceCard, Eyebrow, LangToggle, Photo, Screen, SettingsLink, StickyBar, TBC, THEME, TopBar, Wordmark, useMessenger } from '../components/ui'
 import { Badges } from './Hakbang'
 import { Video } from './Course'
 import type { PhotoSlot } from '../data/photos'
@@ -11,21 +11,22 @@ import { peso, treeStage, useDemo, useT, type CopyKey, type Txt } from '../state
 import { addMonths, termLabel } from './Invest'
 
 function AppHeader() {
-  const { t } = useT()
-  return (
-    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-1 bg-[#10263f] px-2 text-white">
-      <Wordmark />
-      <span className="flex-1" />
-      <button aria-label={t('dashboard.notifications')} className="relative grid size-11 place-items-center rounded-full">
-        <Bell size={20} />
-        <span className="absolute right-2.5 top-2.5 size-2.5 rounded-full border-2 border-[#10263f] bg-[#ffcf02]" />
-      </button>
-      <SettingsLink />
-    </header>
-  )
+  return <TopBar />
 }
 
 /* ---------- F. Home ---------- */
+
+/** KaSosyo's big header, matching Usapang Pera's: progress to the first JVS and the next step. */
+function KasosyoHeader() {
+  const { state } = useDemo()
+  const { t } = useT()
+  const stage = treeStage(state)
+  return (
+    <ProgramHeader colour="bg-[#2e7d32]" title="KaSosyo" sub={t('about.kasosyo_title')} value={(stage - 1) / 3}
+      label={`${t(`hakbang.stage_${stage}` as 'hakbang.stage_1')} · ${t('arena.goal')}`}
+      to={stage >= 3 ? '/invest' : '/sumali'} action={t(stage >= 3 ? 'hakbang.plan_first_jvs' : 'hakbang.hero_join')} />
+  )
+}
 
 /** What "My investments" shows before the person is a member. */
 function Locked() {
@@ -34,7 +35,8 @@ function Locked() {
   return (
     <Screen>
       <TopBar />
-      <section className="pixel mx-4 my-auto flex flex-col items-center bg-paper px-6 py-8 text-center">
+      <KasosyoHeader />
+      <section className="pixel mx-4 mb-6 mt-5 flex flex-col items-center bg-paper px-6 py-8 text-center">
         <span className="stone grid size-24 place-items-center bg-[#2e7d32] text-white"><Lock size={40} /></span>
         <h1 className="mt-5 text-[24px] font-extrabold leading-tight">{t('locked.title')}</h1>
         <p className="mt-2 text-[14.5px] leading-snug text-muted">{t('locked.body')}</p>
@@ -88,10 +90,7 @@ function Holdings({ fresh }: { fresh: boolean }) {
   return (
     <Screen>
       <AppHeader />
-      <section className="px-5 pt-5">
-        <p className="text-[14px] text-muted">{t('dashboard.good_day')}</p>
-        <h1 className="text-[30px] font-extrabold leading-tight">Hi Bea</h1>
-      </section>
+      <KasosyoHeader />
 
       {/* E-wallet style balance card with quick actions */}
       <section className={`mx-4 mt-4 overflow-hidden rounded-3xl shadow-md ${THEME.kasosyo.solid}`}>
@@ -173,10 +172,8 @@ export function Kwento() {
     return (
     <Screen>
       <AppHeader />
-      <section className={`px-5 pb-5 pt-5 ${THEME.kanegosyo.solid}`}>
-        <h1 className="text-[32px] font-extrabold leading-tight">{t('dashboard.stories')}</h1>
-        <p className="mt-1 text-[14.5px] leading-relaxed text-white/90">{t('dashboard.where_kasosyo_members_pooled_savings_go')}</p>
-      </section>
+      <ProgramHeader colour="bg-[#d4161d]" title="KaNegosyo" sub={t('about.kanegosyo_title')}
+        label={`${t('dashboard.stat_partners')} ${t('dashboard.stat_partners_label')}`} to="/about/kanegosyo" action={t('arena.how')} />
 
       <section className={`mx-4 mt-4 overflow-hidden rounded-3xl ${THEME.kanegosyo.solid}`}>
         <Photo slot="branch-opening" className="h-36" />

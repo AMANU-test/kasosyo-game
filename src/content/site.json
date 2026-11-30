@@ -2423,6 +2423,38 @@
     "ask_title": {
       "tl": "Magtanong sa SEDPI",
       "en": "Ask a SEDPI rep"
+    },
+    "tu_bar": {
+      "tl": "Dito mo makikita kung ilang aralin na ang na-master mo sa 16. Libre lahat, walang deadline.",
+      "en": "This shows how many of the 16 lessons you have mastered. Every lesson is free, with no deadline."
+    },
+    "tu_badges": {
+      "tl": "Apat na badge ito, isa para sa bawat tanong ng SEXY: Secure, Encashable, X-factor, Yield. Pindutin ang badge para makita ang mga aralin nito.",
+      "en": "These four badges are the four SEXY questions: Secure, Encashable, X-factor and Yield. Tap a badge to see its lessons."
+    },
+    "tu_video": {
+      "tl": "Bawat aralin ay nagsisimula sa maikling video ko. Panoorin kahit saan, kahit sa break mo.",
+      "en": "Every lesson starts with a short video from me. Watch it anywhere, even on your break."
+    },
+    "tu_points": {
+      "tl": "Pagkatapos, basahin ang mga pangunahing punto. Simple at maikli lang.",
+      "en": "Then read the key points. Short and simple."
+    },
+    "tu_practice": {
+      "tl": "Sagutin ang ilang practice na tanong. Tama ang tatlong-kapat o higit pa, at na-master mo na ang aralin. Puwedeng ulitin anumang oras.",
+      "en": "Answer a few practice questions. Get three-quarters or more right and the lesson is mastered. You can try again any time."
+    },
+    "tu_quiz": {
+      "tl": "Kapag tapos na ang lahat ng aralin sa isang unit, sagutin ang 5-tanong na unit quiz. Tama ang 4, at sa iyo na ang badge.",
+      "en": "When you finish every lesson in a unit, take its 5-question quiz. Get 4 right and the badge is yours."
+    },
+    "tu_continue": {
+      "tl": "Ito ang pinakamadaling paraan: laging binubuksan nito ang susunod mong aralin.",
+      "en": "The easiest way in: this always opens your next lesson."
+    },
+    "tu_join": {
+      "tl": "Kapag handa ka na, puwede kang sumali sa KaSosyo sa isla nito. Walang pilitan; libre pa rin ang mga aralin habang nag-iisip ka.",
+      "en": "When you feel ready, you can join KaSosyo on its island. No pressure; the lessons stay free while you decide."
     }
   }
 }
