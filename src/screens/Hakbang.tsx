@@ -87,12 +87,12 @@ const places = [
   { id: 'kasosyo', name: 'KaSosyo', logo: 'mark-kasosyo.png' },
 ] as const
 
-// where an island sits: in focus, further away to the right, out of sight behind, or further away to the left
+// where an island sits: in focus, further away to the right, furthest away behind, or further away to the left
 const spots = [
   'z-10 translate-x-0 translate-y-0 scale-100',
-  'translate-x-[46%] -translate-y-[28%] scale-[.36] brightness-90',
-  'translate-y-[-34%] scale-[.2] opacity-0',
-  '-translate-x-[46%] -translate-y-[28%] scale-[.36] brightness-90',
+  'translate-x-[46%] -translate-y-[24%] scale-[.34] brightness-90',
+  '-translate-y-[44%] scale-[.22] brightness-[.8]',
+  '-translate-x-[46%] -translate-y-[24%] scale-[.34] brightness-90',
 ]
 
 // Townsfolk on the SEDPI island (pixel-tinyquest sprites, 16-frame walks in 4 facings). They pace between two
