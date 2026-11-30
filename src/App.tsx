@@ -11,7 +11,6 @@ import Nudges from './screens/Nudges'
 import Compare from './screens/Compare'
 import Gallery from './screens/Gallery'
 import { DesktopShell } from './components/DesktopShell'
-import { LangPicker } from './components/ui'
 
 function ScrollTop() {
   const { pathname } = useLocation()
@@ -24,7 +23,6 @@ export default function App() {
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <DemoProvider>
         <ScrollTop />
-        <LangPicker />
         <DesktopShell>
         <Routes>
           <Route path="/" element={<Navigate to="/hakbang" replace />} />

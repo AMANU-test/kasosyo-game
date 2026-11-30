@@ -4,7 +4,7 @@ import QRCode from 'qrcode'
 import { LayoutGrid, Smartphone } from 'lucide-react'
 import { appUrl } from '../config'
 import { useT } from '../state'
-import { LangToggle, Wordmark } from './ui'
+import { LangPicker, LangToggle, Wordmark } from './ui'
 
 const inFrame = window.self !== window.top
 const PHONE_W = 390
@@ -42,8 +42,9 @@ function usePhoneScale() {
 export function DesktopShell({ children }: { children: ReactNode }) {
   const wide = useWide()
   const { pathname, search } = useLocation()
-  if (inFrame) return <>{children}</> // inside the laptop phone frame or a gallery frame: the page around it shows the label
-  if (!wide || pathname.startsWith('/gallery')) return <><PrototypeLabel />{children}</>
+  // the language question shows where the app itself runs, so on a laptop only inside the phone
+  if (inFrame) return <><LangPicker />{children}</> // inside the laptop phone frame or a gallery frame: the page around it shows the label
+  if (!wide || pathname.startsWith('/gallery')) return <><PrototypeLabel /><LangPicker />{children}</>
   return <><PrototypeLabel /><PhoneStage start={pathname + search} /></>
 }
 
