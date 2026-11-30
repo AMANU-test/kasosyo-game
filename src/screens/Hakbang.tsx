@@ -330,8 +330,8 @@ export default function Hakbang() {
     sedpi: { colour: 'bg-[#00918f]', items: [
       { icon: Play, label: t('arena.watch'), run: open, done: steps[0] },
       { icon: BookOpen, label: t('arena.learn'), run: () => visit('usapang', { k: 'learn' }), done: steps[1] },
-      { icon: UserPlus, label: t('arena.join'), run: () => visit('kasosyo', { k: 'join' }), done: steps[2] },
-      { icon: Sprout, label: t('arena.invest'), run: () => visit('kanegosyo', { k: 'invest' }), done: steps[3] },
+      { icon: UserPlus, label: t('arena.join'), run: () => visit('kanegosyo', { k: 'join' }), done: steps[2] },
+      { icon: Sprout, label: t('arena.invest'), run: () => visit('kasosyo', { k: 'invest' }), done: steps[3] },
     ] },
     kanegosyo: { colour: 'bg-[#d4161d]', items: [
       { icon: Info, label: t('arena.how_short'), run: () => setPop({ k: 'about', id: 'kanegosyo' }) },
