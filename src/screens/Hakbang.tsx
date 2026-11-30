@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import sizes from '../data/islands.json'
+import paths from '../data/town.json'
 import { Award, BookOpen, ExternalLink, Lock, Check, ClipboardCheck, Compass, HelpCircle, Info, MessageCircle, Play, Sprout, Store, UserPlus, Wallet, X, type LucideIcon } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Photo, Screen, SEXY, SexyBadge, TopBar, useMessenger } from '../components/ui'
@@ -186,32 +187,39 @@ const spots = [
   '-translate-x-[46%] -translate-y-[24%] scale-[.34] brightness-90',
 ]
 
-// Townsfolk on every island (pixel-tinyquest sprites, 16-frame walks in 4 facings). Each paces between two points
-// along the island's grid, in art pixels measured UP from the bottom of the strip (every island stands on the same
-// rock, so the grass sits at the same height): [sheet, frame w, from x,y, to x,y, seconds].
-const town: Record<string, readonly (readonly [string, number, number, number, number, number, number])[]> = {
-  sedpi: [['vince', 21, 90, 244, 126, 226, 7], ['ana', 19, 150, 216, 206, 188, 9], ['ramon', 21, 228, 240, 284, 212, 8]],
-  usapang: [['lina', 19, 70, 236, 120, 211, 8], ['rosa', 19, 210, 212, 262, 238, 10], ['jun', 21, 150, 200, 198, 176, 9]],
-  kanegosyo: [['ramon', 21, 96, 214, 148, 188, 7], ['jun', 21, 214, 196, 268, 222, 9], ['rosa', 19, 80, 238, 118, 256, 11]],
-  kasosyo: [['ana', 19, 170, 196, 222, 170, 8], ['lina', 19, 236, 222, 286, 247, 9], ['jun', 21, 96, 218, 140, 196, 10]],
+// Townsfolk on every island (pixel-tinyquest sprites, 16-frame walks in 4 facings). Where they walk comes from
+// scripts/town-paths.py, which only allows open grass with nothing in front of the figure, per island and stage:
+// [x0, y0, x1, y1] feet positions in art pixels from the top-left. Too little room to walk: they stand still.
+const cast: Record<string, readonly (readonly [string, number])[]> = {
+  sedpi: [['vince', 21], ['ana', 19], ['ramon', 21]],
+  usapang: [['lina', 19], ['rosa', 19], ['jun', 21]],
+  kanegosyo: [['ramon', 21], ['jun', 21], ['rosa', 19]],
+  kasosyo: [['ana', 19], ['lina', 19], ['jun', 21]],
 }
 
-function Walkers({ id, w, h }: { id: string; w: number; h: number }) {
-  return (town[id] ?? []).map(([who, fw, x0, y0, x1, y1, secs]) => (
-    // the feet (anchor 10, 24 of a 27 px frame) ride the path; the sheet faces right going out and left coming back
-    <span
-      key={who}
-      aria-hidden
-      className="walker absolute"
-      style={{
-        width: `${(fw / w) * 100}%`, height: `${(27 / h) * 100}%`, animationDuration: `${secs}s`,
-        ['--x0' as string]: `${((x0 - 10) / w) * 100}%`, ['--y0' as string]: `${((h - y0 - 24) / h) * 100}%`,
-        ['--x1' as string]: `${((x1 - 10) / w) * 100}%`, ['--y1' as string]: `${((h - y1 - 24) / h) * 100}%`,
-      } as CSSProperties}
-    >
-      <span className="walk block size-full" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}town/${who}.png)`, animationDuration: `1s, ${secs}s` }} />
-    </span>
-  ))
+function Walkers({ name, w, h }: { name: string; w: number; h: number }) {
+  const who = cast[name.split('-')[0]] ?? []
+  return (paths[name as keyof typeof paths] ?? []).map(([x0, y0, x1, y1], i) => {
+    const [sheet, fw] = who[i % who.length]
+    const still = Math.abs(x1 - x0) < 12
+    const secs = 6 + Math.abs(x1 - x0) / 10 + i
+    return (
+      // the feet (anchor 10, 24 of a 27 px frame) ride the path; the sheet faces right going out and left coming back
+      <span
+        key={sheet + i}
+        aria-hidden
+        className={`absolute ${still ? '' : 'walker'}`}
+        style={{
+          width: `${(fw / w) * 100}%`, height: `${(27 / h) * 100}%`, animationDuration: `${secs}s`,
+          left: `${((x0 - 10) / w) * 100}%`, top: `${((y0 - 24) / h) * 100}%`,
+          ['--x0' as string]: `${((x0 - 10) / w) * 100}%`, ['--y0' as string]: `${((y0 - 24) / h) * 100}%`,
+          ['--x1' as string]: `${((x1 - 10) / w) * 100}%`, ['--y1' as string]: `${((y1 - 24) / h) * 100}%`,
+        } as CSSProperties}
+      >
+        <span className={`block size-full ${still ? 'sprite-still' : 'walk'}`} style={{ backgroundImage: `url(${import.meta.env.BASE_URL}town/${sheet}.png)`, animationDuration: `1s, ${secs}s` }} />
+      </span>
+    )
+  })
 }
 
 // sedpi.com pages that explain SEDPI (checked 2026-11-30)
@@ -268,7 +276,7 @@ function Island({ name, logo, locked, onWhy }: { name: keyof typeof sizes; logo:
         <span className="absolute -left-[3%] -top-[3%] size-[13%] rounded-full border border-black bg-[#ffcf02]" />
         <Flag logo={logo} />
       </span>
-      <Walkers id={name.split('-')[0]} w={w} h={h} />
+      <Walkers name={name} w={w} h={h} />
     </span>
   )
 }

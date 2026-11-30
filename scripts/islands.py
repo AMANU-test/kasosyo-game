@@ -577,4 +577,5 @@ for name, fn in (('usapang', usapang), ('kanegosyo', kanegosyo), ('kasosyo', kas
     for stage in (1, 2, 3, 4):
         build(f'{name}-{stage}', lambda fn=fn, s=stage: fn(s))
 build('sedpi-1', sedpi)
+build('bare', island)  # the empty island: town-paths.py compares each town against it to find open ground
 print('ISLANDS DONE')
