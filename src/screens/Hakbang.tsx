@@ -205,18 +205,21 @@ function Walkers({ name, w, h }: { name: string; w: number; h: number }) {
     const secs = 6 + Math.abs(x1 - x0) / 10 + i
     return (
       // the feet (anchor 10, 24 of a 27 px frame) ride the path; the sheet faces right going out and left coming back
+      // someone standing plays the idle (breathing, a blink) and now and then looks around
       <span
         key={sheet + i}
         aria-hidden
         className={`absolute ${still ? '' : 'walker'}`}
         style={{
-          width: `${(fw / w) * 100}%`, height: `${(27 / h) * 100}%`, animationDuration: `${secs}s`,
-          left: `${((x0 - 10) / w) * 100}%`, top: `${((y0 - 24) / h) * 100}%`,
+          width: `${((still ? 19 : fw) / w) * 100}%`, height: `${(27 / h) * 100}%`, animationDuration: `${secs}s`,
+          left: `${((x0 - (still ? 9 : 10)) / w) * 100}%`, top: `${((y0 - 24) / h) * 100}%`,
           ['--x0' as string]: `${((x0 - 10) / w) * 100}%`, ['--y0' as string]: `${((y0 - 24) / h) * 100}%`,
           ['--x1' as string]: `${((x1 - 10) / w) * 100}%`, ['--y1' as string]: `${((y1 - 24) / h) * 100}%`,
         } as CSSProperties}
       >
-        <span className={`block size-full ${still ? 'sprite-still' : 'walk'}`} style={{ backgroundImage: `url(${import.meta.env.BASE_URL}town/${sheet}.png)`, animationDuration: `1s, ${secs}s` }} />
+        {still
+          ? <span className="idle block size-full" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}town/${sheet}-idle.png)`, animationDelay: `0s, ${-i * 3}s` }} />
+          : <span className="walk block size-full" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}town/${sheet}.png)`, animationDuration: `1s, ${secs}s` }} />}
       </span>
     )
   })
