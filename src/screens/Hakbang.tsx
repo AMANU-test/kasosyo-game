@@ -335,8 +335,11 @@ export default function Hakbang() {
           )
         })}
         {[-1, 1].map(d => (
-          <button key={d} onClick={() => turn(d)} aria-label={t(d < 0 ? 'arena.prev' : 'arena.more')} className={`absolute top-1/2 z-20 grid size-11 -translate-y-1/2 place-items-center ${d < 0 ? 'left-1' : 'right-1'}`}>
-            <span className={`nudge block h-7 w-5 bg-white/70 drop-shadow-[0_2px_0_rgb(0_0_0/.35)] ${d < 0 ? 'nudge-left [clip-path:polygon(100%_0,0_50%,100%_100%)]' : '[clip-path:polygon(0_0,100%_50%,0_100%)]'}`} />
+          <button key={d} onClick={() => turn(d)} aria-label={t(d < 0 ? 'arena.prev' : 'arena.more')} className={`absolute top-1/2 z-20 grid size-12 -translate-y-1/2 place-items-center ${d < 0 ? 'left-1' : 'right-1'}`}>
+            {/* the outline sits on a wrapper: a filter on the clipped triangle itself would be clipped away */}
+            <span className={`nudge block [filter:drop-shadow(0_0_1px_#10263f)_drop-shadow(0_0_1px_#10263f)_drop-shadow(0_0_1px_#10263f)_drop-shadow(0_3px_0_rgb(0_0_0/.4))] ${d < 0 ? 'nudge-left' : ''}`}>
+              <span className={`block h-10 w-7 bg-white ${d < 0 ? '[clip-path:polygon(100%_0,0_50%,100%_100%)]' : '[clip-path:polygon(0_0,100%_50%,0_100%)]'}`} />
+            </span>
           </button>
         ))}
         {/* shortcuts stacked in the top-right corner of the sky */}
