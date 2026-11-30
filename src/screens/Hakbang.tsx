@@ -186,24 +186,27 @@ const spots = [
   '-translate-x-[46%] -translate-y-[24%] scale-[.34] brightness-90',
 ]
 
-// Townsfolk on the SEDPI island (pixel-tinyquest sprites, 16-frame walks in 4 facings). They pace between two
-// points along the island's grid, in art pixels of sedpi-1: [sheet, frame w, h, from x,y, to x,y, seconds].
-const walkers = [
-  ['vince', 21, 27, 90, 124, 126, 142, 7],
-  ['ana', 19, 27, 150, 152, 206, 180, 9],
-  ['ramon', 21, 27, 228, 128, 284, 156, 8],
-] as const
+// Townsfolk on every island (pixel-tinyquest sprites, 16-frame walks in 4 facings). Each paces between two points
+// along the island's grid, in art pixels measured UP from the bottom of the strip (every island stands on the same
+// rock, so the grass sits at the same height): [sheet, frame w, from x,y, to x,y, seconds].
+const town: Record<string, readonly (readonly [string, number, number, number, number, number, number])[]> = {
+  sedpi: [['vince', 21, 90, 244, 126, 226, 7], ['ana', 19, 150, 216, 206, 188, 9], ['ramon', 21, 228, 240, 284, 212, 8]],
+  usapang: [['lina', 19, 70, 236, 120, 211, 8], ['rosa', 19, 210, 212, 262, 238, 10], ['jun', 21, 150, 200, 198, 176, 9]],
+  kanegosyo: [['ramon', 21, 96, 214, 148, 188, 7], ['jun', 21, 214, 196, 268, 222, 9], ['rosa', 19, 80, 238, 118, 256, 11]],
+  kasosyo: [['ana', 19, 170, 196, 222, 170, 8], ['lina', 19, 236, 222, 286, 247, 9], ['jun', 21, 96, 218, 140, 196, 10]],
+}
 
-function Walkers({ w, h }: { w: number; h: number }) {
-  return walkers.map(([who, fw, fh, x0, y0, x1, y1, secs]) => (
-    // the feet (anchor 10, 24) ride the path; the sheet faces right going out and left coming back
+function Walkers({ id, w, h }: { id: string; w: number; h: number }) {
+  return (town[id] ?? []).map(([who, fw, x0, y0, x1, y1, secs]) => (
+    // the feet (anchor 10, 24 of a 27 px frame) ride the path; the sheet faces right going out and left coming back
     <span
       key={who}
+      aria-hidden
       className="walker absolute"
       style={{
-        width: `${(fw / w) * 100}%`, height: `${(fh / h) * 100}%`, animationDuration: `${secs}s`,
-        ['--x0' as string]: `${((x0 - 10) / w) * 100}%`, ['--y0' as string]: `${((y0 - 24) / h) * 100}%`,
-        ['--x1' as string]: `${((x1 - 10) / w) * 100}%`, ['--y1' as string]: `${((y1 - 24) / h) * 100}%`,
+        width: `${(fw / w) * 100}%`, height: `${(27 / h) * 100}%`, animationDuration: `${secs}s`,
+        ['--x0' as string]: `${((x0 - 10) / w) * 100}%`, ['--y0' as string]: `${((h - y0 - 24) / h) * 100}%`,
+        ['--x1' as string]: `${((x1 - 10) / w) * 100}%`, ['--y1' as string]: `${((h - y1 - 24) / h) * 100}%`,
       } as CSSProperties}
     >
       <span className="walk block size-full" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}town/${who}.png)`, animationDuration: `1s, ${secs}s` }} />
@@ -265,7 +268,7 @@ function Island({ name, logo, locked, onWhy }: { name: keyof typeof sizes; logo:
         <span className="absolute -left-[3%] -top-[3%] size-[13%] rounded-full border border-black bg-[#ffcf02]" />
         <Flag logo={logo} />
       </span>
-      {name === 'sedpi-1' && <Walkers w={w} h={h} />}
+      <Walkers id={name.split('-')[0]} w={w} h={h} />
     </span>
   )
 }
