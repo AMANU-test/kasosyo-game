@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
   ArrowRight, BadgeCheck, Bell, Check, ChevronDown, Clock, Mail, MessageCircle, Play, Receipt, Save, ScrollText, ShieldCheck, Store, Upload, Users,
 } from 'lucide-react'
-import { Button, ChatFab, Checkbox, ChoiceCard, IconScene, Photo, Screen, Sheet, StickyBar, Stones, TBC, TopBar, useMessenger } from '../components/ui'
+import { Button, ChatFab, Checkbox, ChoiceCard, GameScreen, IconScene, Photo, Screen, Sheet, StickyBar, Stones, TBC, TopBar, useMessenger } from '../components/ui'
 import type { PhotoSlot } from '../data/photos'
 import { useDemo, useT, type Txt } from '../state'
 
@@ -45,8 +45,7 @@ export default function Sumali() {
   const steps = [t('sumali.learn'), t('sumali.you'), t('sumali.terms'), t('sumali.pay')]
 
   return (
-    <Screen>
-      <TopBar
+    <GameScreen
         back={step === 1 ? '/hakbang' : `/sumali?step=${step - 1}`}
         title={t('sumali.join_kasosyo')}
         right={
@@ -54,7 +53,7 @@ export default function Sumali() {
             <Save size={16} /> {t('sumali.save')}
           </button>
         }
-      />
+      >
       <div className="border-b-4 border-[#2e7d32] bg-[#e3f1e4] px-3 pb-3 pt-4">
         <Stones compact steps={steps} current={step - 1} done={i => i < step - 1} />
       </div>
@@ -66,7 +65,7 @@ export default function Sumali() {
         {step === 4 && <StepBayad />}
       </div>
       <ChatFab bottom={step === 4 ? 140 : 92} />
-    </Screen>
+    </GameScreen>
   )
 }
 
@@ -361,8 +360,7 @@ export function SumaliDone() {
     { icon: Clock, title: t('sumali.choose_your_first_jvs'), body: t('sumali.jvs_joint_venture_savings_the_way') },
   ]
   return (
-    <Screen>
-      <TopBar />
+    <GameScreen title={t('sumali.join_kasosyo')}>
       <div className="rise flex-1 px-5 pb-8 pt-8">
         <span className="stone grid size-20 -rotate-6 place-items-center bg-teal text-white"><Check size={40} strokeWidth={2.5} /></span>
         <h1 className="mt-5 text-[32px] font-extrabold leading-tight">{t('sumali.youre_a_member')} <span className="text-teal">({t('sumali.almost')})</span>!</h1>
@@ -394,6 +392,6 @@ export function SumaliDone() {
         <Button full onClick={() => nav('/invest')}>{t('sumali.look_at_a_first_jvs')} <ArrowRight size={18} /></Button>
         <button onClick={() => nav('/hakbang')} className="mt-1 min-h-11 w-full text-[13.5px] font-semibold text-teal">{t('sumali.back_to_my_first_steps')}</button>
       </StickyBar>
-    </Screen>
+    </GameScreen>
   )
 }

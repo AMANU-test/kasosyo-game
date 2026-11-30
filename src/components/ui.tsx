@@ -36,6 +36,38 @@ export function Screen({ children, className = '', bare }: { children: ReactNode
   )
 }
 
+/**
+ * Game window for the flows (lesson, quiz, sign-up, first JVS): the sky behind, the page inside a framed panel
+ * that pops in, a navy title bar, and a red X back to Home. Same props as TopBar.
+ */
+export function GameScreen({ children, title, back, right, close = '/hakbang' }: { children: ReactNode; title?: ReactNode; back?: string | true; right?: ReactNode; close?: string }) {
+  const nav = useNavigate()
+  const { t } = useT()
+  return (
+    <div className="arena-bg relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col">
+      <div className="flex flex-1 flex-col px-2.5 pb-3 pt-4">
+        <div className="window pixel relative flex flex-1 flex-col bg-paper">
+          <div className="sticky top-2.5 z-30 flex min-h-14 items-center gap-1 border-b-[3px] border-black bg-[#10263f] py-1 pl-1 pr-12 text-white">
+            {back && (
+              <button aria-label={t('ui.back')} onClick={() => (back === true ? nav(-1) : nav(back))} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-white/15">
+                <ChevronLeft size={22} />
+              </button>
+            )}
+            <div className={`min-w-0 flex-1 line-clamp-2 text-[16px] font-extrabold leading-tight ${back ? '' : 'pl-3'}`}>{title}</div>
+            {right}
+            {/* the red X rides along with the title bar, so it never scrolls away */}
+            <button onClick={() => nav(close)} aria-label={t('arena.close')} className="pixel absolute -right-2 -top-2.5 z-40 grid size-11 place-items-center bg-[#e8402e] text-white active:translate-y-0.5">
+              <X size={24} strokeWidth={3.5} />
+            </button>
+          </div>
+          <div className="flex flex-1 flex-col">{children}</div>
+        </div>
+      </div>
+      <TabBar />
+    </div>
+  )
+}
+
 export function TopBar({ title, back, right }: { title?: ReactNode; back?: string | true; right?: ReactNode }) {
   const nav = useNavigate()
   const { t } = useT()

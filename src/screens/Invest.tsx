@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowRight, Hammer, GraduationCap, House } from 'lucide-react'
-import { Button, ChoiceCard, Screen, SexyBadge, StickyBar, TBC, TopBar } from '../components/ui'
+import { Button, ChoiceCard, Screen, SexyBadge, StickyBar, TBC, GameScreen, TopBar } from '../components/ui'
 import { peso, useDemo, useT, type DemoState, type Lang, type Txt } from '../state'
 
 type Goal = NonNullable<DemoState['jvs']>['goal']
@@ -35,8 +35,7 @@ export default function Invest() {
   const ready = goal && term && !tooLow
 
   return (
-    <Screen>
-      <TopBar back="/sumali/done" title={t('invest.your_first_jvs')} />
+    <GameScreen back="/sumali/done" title={t('invest.your_first_jvs')}>
       <section className="px-5 pt-5">
         <h1 className="text-[26px] font-extrabold leading-tight">{t('invest.what_is_the_money_for')}</h1>
         <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted">
@@ -98,6 +97,6 @@ export default function Invest() {
           {ready ? <>{t('invest.save_my_jvs_plan')} <ArrowRight size={18} /></> : goal ? t('invest.fix_the_amount') : t('invest.pick_a_goal_first')}
         </Button>
       </StickyBar>
-    </Screen>
+    </GameScreen>
   )
 }

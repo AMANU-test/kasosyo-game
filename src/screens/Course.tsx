@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Award, Droplets, Sprout, Check, ChevronDown, ChevronRight, ClipboardCheck, Play, X } from 'lucide-react'
-import { Button, Heading, LinkButton, Screen, SEXY, SexyBadge, TopBar } from '../components/ui'
+import { Button, Heading, LinkButton, Screen, SEXY, SexyBadge, GameScreen, TopBar } from '../components/ui'
 import { doneCount, lessonById, lessons, nextLesson, thumb, units, type Question } from '../data/syllabus'
 import { treeStage, useDemo, useT } from '../state'
 import { WisdomTree } from '../components/Art'
@@ -233,8 +233,7 @@ function LessonBody({ id }: { id?: string }) {
   const pass = () => set(s => ({ lessonsDone: s.lessonsDone.includes(lesson.id) ? s.lessonsDone : [...s.lessonsDone, lesson.id] }))
 
   return (
-    <Screen>
-      <TopBar back="/aralin" title={tx(lesson.unit.title)} />
+    <GameScreen back="/aralin" title={tx(lesson.unit.title)}>
       {params.get('from') === 'reel' && <p className="mx-4 mt-3 rounded-2xl bg-mangga-soft px-4 py-2.5 text-[13.5px] font-semibold">{t('lesson.from_reel')}</p>}
 
       <section className={`mx-3 mt-4 rounded-3xl p-3 text-white ${SEXY[lesson.unit.letter].color}`}>
@@ -278,7 +277,7 @@ function LessonBody({ id }: { id?: string }) {
         </Graded>
         <p className="mt-3 text-center text-[12.5px] text-muted">{t('course.free_note')}</p>
       </section>
-    </Screen>
+    </GameScreen>
   )
 }
 
@@ -292,8 +291,7 @@ export function UnitQuiz() {
   if (!unit) return <Navigate to="/aralin" replace />
   const pass = () => set(s => ({ unitsPassed: s.unitsPassed.includes(unit.id) ? s.unitsPassed : [...s.unitsPassed, unit.id] }))
   return (
-    <Screen>
-      <TopBar back="/aralin" title={`${t('course.unit_quiz')} ${unit.id}`} />
+    <GameScreen back="/aralin" title={`${t('course.unit_quiz')} ${unit.id}`}>
       <section className="px-4 pb-8 pt-5">
         <h1 className="text-[24px] font-extrabold leading-tight">{tx(unit.title)}</h1>
         <p className="mb-4 mt-1 text-[13.5px] text-muted">{t('course.unit_quiz_sub')}</p>
@@ -302,6 +300,6 @@ export function UnitQuiz() {
           <LinkButton to="/sumali" variant="ghost" full>{t('course.join_ready')}</LinkButton>
         </Graded>
       </section>
-    </Screen>
+    </GameScreen>
   )
 }
