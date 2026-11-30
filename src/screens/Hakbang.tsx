@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import sizes from '../data/islands.json'
-import { BookOpen, Check, Compass, Share2, Clapperboard, ChevronLeft, ChevronRight, Info, MessageCircle, Play, Sprout, Store, UserPlus, Wallet, X, type LucideIcon } from 'lucide-react'
+import { BookOpen, Check, Compass, HelpCircle, ChevronLeft, ChevronRight, Info, MessageCircle, Play, Sprout, Store, UserPlus, Wallet, X, type LucideIcon } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Photo, Screen, SEXY, SexyBadge, TopBar, useMessenger } from '../components/ui'
 import { doneCount, lessons, nextLesson, thumb, units, type Unit } from '../data/syllabus'
@@ -56,7 +56,7 @@ export function Badges({ onPick }: { onPick?: (u: Unit) => void }) {
 /** Blocky button, like the island: square corners, dark outline, a solid side underneath. */
 const block = 'pixel flex items-center justify-center font-extrabold active:translate-y-0.5'
 
-type Pop = { k: 'island' | 'learn' | 'join' | 'invest' | 'stories' | 'ask' | 'savings' | 'reel' } | { k: 'unit'; u: Unit } | { k: 'about'; id: 'kanegosyo' | 'kasosyo' }
+type Pop = { k: 'island' | 'learn' | 'join' | 'invest' | 'stories' | 'ask' | 'savings' } | { k: 'unit'; u: Unit } | { k: 'about'; id: 'kanegosyo' | 'kasosyo' }
 
 /** The island card: pops up from the middle like a game window, with a red X in the corner. */
 function Popup({ title, logo, onClose, children }: { title: string; logo?: string; onClose: () => void; children: ReactNode }) {
@@ -244,7 +244,7 @@ export default function Hakbang() {
   const { state } = useDemo()
   const { t, tx } = useT()
   const nav = useNavigate()
-  const { set, toast } = useDemo()
+  const { set } = useDemo()
   const messenger = useMessenger()
   // which game window is open: the island card, a unit's lessons, or one of the four buttons
   const [pop, setPop] = useState<Pop | null>(null)
@@ -267,16 +267,7 @@ export default function Hakbang() {
     kanegosyo: { to: '/about/kanegosyo', label: t('arena.how') },
     kasosyo: stage >= 3 ? { to: '/invest', label: t('hakbang.plan_first_jvs') } : { to: '/sumali', label: t('hakbang.hero_join') },
   }[place.id]
-  // the phone's own share menu; nothing is sent from here
-  const share = async () => {
-    const url = `${location.origin}${import.meta.env.BASE_URL}hakbang`
-    try {
-      if (navigator.share) await navigator.share({ title: 'SEDPI', url })
-      else { await navigator.clipboard.writeText(url); toast(t('arena.copied')) }
-    } catch { /* share menu closed */ }
-  }
   const video = { sedpi: 'TP02AggWXGo', usapang: units[0].lessons[0].video, kanegosyo: '3tuHx6yZlEM', kasosyo: 'mwtleYBpgZs' }[place.id]
-  const reel = lessons.find(l => l.id === '1-2')!
   const open = () => { setPop({ k: 'island' }); if (place.id === 'sedpi') set({ watched: true }) }
   const go = () => (action.sheet ? open() : nav(action.to))
   const steps = [state.watched, done > 0, stage >= 3, stage >= 4]
@@ -343,14 +334,12 @@ export default function Hakbang() {
             {d < 0 ? <ChevronLeft size={22} /> : <ChevronRight size={22} />}
           </button>
         ))}
-        {/* shortcuts at the bottom corners, where the sky is empty */}
-        <div className="absolute bottom-3 left-1.5 z-20 flex flex-col gap-2">
-          <Side icon={Clapperboard} label={t('arena.side_reel')} colour="bg-[#d4161d]" onClick={() => setPop({ k: 'reel' })} />
+        {/* shortcuts in the top corners of the sky */}
+        <div className="absolute left-1.5 top-2 z-20">
           <Side icon={MessageCircle} label={t('arena.side_ask')} colour="bg-[#8a5882]" onClick={() => setPop({ k: 'ask' })} />
         </div>
-        <div className="absolute bottom-3 right-1.5 z-20 flex flex-col gap-2">
-          <Side icon={Compass} label={t('arena.side_guide')} colour="bg-[#00918f]" onClick={() => setTouring(true)} />
-          <Side icon={Share2} label={t('arena.side_share')} colour="bg-[#f36b36]" onClick={share} />
+        <div className="absolute right-1.5 top-2 z-20">
+          <Side icon={HelpCircle} label={t('arena.side_guide')} colour="bg-[#00918f]" onClick={() => setTouring(true)} />
         </div>
       </section>
 
@@ -393,13 +382,6 @@ export default function Hakbang() {
                 <Compass size={18} /> {t('arena.show_around')}
               </button>
               {place.id === 'sedpi' ? cta(t('hakbang.hero_join'), () => setPop({ k: 'join' })) : cta(action.label, () => nav(action.to))}
-            </Popup>
-          )
-          case 'reel': return (
-            <Popup title={t('arena.side_reel')} logo="mark-usapang.png" onClose={close}>
-              <div className="px-3 pt-3"><Video id={reel.video} title={tx(reel.title)} /></div>
-              <p className="px-5 pt-3 text-[16px] font-extrabold leading-snug">{tx(reel.title)}</p>
-              {cta(t('arena.reel_lesson'), () => nav(`/aralin/${reel.id}?from=reel`))}
             </Popup>
           )
           case 'about': {
@@ -446,7 +428,7 @@ export default function Hakbang() {
             </Popup>
           )
           case 'ask': return (
-            <Popup title={t('ui.chat_with_zion')} onClose={close}>
+            <Popup title={t('arena.ask_title')} onClose={close}>
               <div className="flex items-start gap-3 px-5 pt-5">
                 <span className="grid size-14 shrink-0 place-items-center rounded-xl border-[2.5px] border-black bg-[#ffcf02]"><MessageCircle size={28} /></span>
                 <p className="text-[14.5px] leading-relaxed">{t('ui.zion_is_sedpi_coops_member_relations')}</p>

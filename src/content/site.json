@@ -2242,7 +2242,7 @@
     },
     "ask": {
       "tl": "Magtanong",
-      "en": "Ask Zion"
+      "en": "Ask SEDPI"
     },
     "about": {
       "tl": "Alamin",
@@ -2300,29 +2300,13 @@
       "tl": "Member na",
       "en": "Member"
     },
-    "side_reel": {
-      "tl": "Reel",
-      "en": "Reel"
-    },
     "side_ask": {
-      "tl": "Zion",
-      "en": "Ask Zion"
+      "tl": "Magtanong",
+      "en": "Ask SEDPI"
     },
     "side_guide": {
       "tl": "Gabay",
       "en": "Guide"
-    },
-    "side_share": {
-      "tl": "I-share",
-      "en": "Share"
-    },
-    "copied": {
-      "tl": "Nakopya ang link. Ipadala sa kaibigan.",
-      "en": "Link copied. Send it to a friend."
-    },
-    "reel_lesson": {
-      "tl": "Buksan ang aralin",
-      "en": "Open the full lesson"
     },
     "show_around": {
       "tl": "Ipakita ang paligid",
@@ -2401,8 +2385,8 @@
       "en": "Real KaNegosyo members, in their own words."
     },
     "t_kanegosyo_3": {
-      "tl": "May tanong? Sasagot si Zion ng SEDPI, totoong tao.",
-      "en": "Questions? Zion from SEDPI answers, a real person."
+      "tl": "May tanong? Sasagot ang isang taga-SEDPI, totoong tao.",
+      "en": "Questions? A SEDPI representative answers, a real person."
     },
     "t_kanegosyo_4": {
       "tl": "Ang apat na hakbang para maging member.",
@@ -2435,6 +2419,10 @@
     "t_kasosyo_5": {
       "tl": "Ipinapakita nito ang susunod mong hakbang: sumali muna, saka ang unang JVS.",
       "en": "This shows your next step: join first, then your first JVS."
+    },
+    "ask_title": {
+      "tl": "Magtanong sa SEDPI",
+      "en": "Ask a SEDPI rep"
     }
   }
 }
