@@ -2491,6 +2491,18 @@
     "read_nano": {
       "tl": "Paano tinutulungan ng SEDPI ang maliliit na negosyo",
       "en": "How SEDPI supports nanoenterprises"
+    },
+    "why_locked": {
+      "tl": "Bakit naka-lock?",
+      "en": "Why locked?"
+    },
+    "why_title": {
+      "tl": "Bakit naka-lock ito?",
+      "en": "Why is this locked?"
+    },
+    "why_body": {
+      "tl": "Bubukas ang KaNegosyo at KaSosyo kapag naging member ka na ng KaSosyo (₱1,100 para sumali). Walang pilitan: libre pa rin ang lahat ng aralin ng Usapang Pera habang nag-iisip ka.",
+      "en": "KaNegosyo and KaSosyo open once you become a KaSosyo member (₱1,100 to join). No pressure: every Usapang Pera lesson stays free while you decide."
     }
   }
 }

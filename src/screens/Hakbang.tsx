@@ -56,7 +56,7 @@ export function Badges({ onPick }: { onPick?: (u: Unit) => void }) {
 /** Blocky button, like the island: square corners, dark outline, a solid side underneath. */
 const block = 'pixel flex items-center justify-center font-extrabold active:translate-y-0.5'
 
-type Pop = { k: 'island' | 'learn' | 'join' | 'invest' | 'stories' | 'ask' | 'savings' } | { k: 'unit'; u: Unit } | { k: 'about'; id: 'kanegosyo' | 'kasosyo' }
+type Pop = { k: 'island' | 'learn' | 'join' | 'invest' | 'stories' | 'ask' | 'savings' | 'locked' } | { k: 'unit'; u: Unit } | { k: 'about'; id: 'kanegosyo' | 'kasosyo' }
 
 /** The island card: pops up from the middle like a game window, with a red X in the corner. */
 function Popup({ title, logo, onClose, children }: { title: string; logo?: string; onClose: () => void; children: ReactNode }) {
@@ -241,20 +241,26 @@ function Flag({ logo }: { logo: string }) {
   )
 }
 
-function Island({ name, logo, locked }: { name: keyof typeof sizes; logo: string; locked?: boolean }) {
+function Island({ name, logo, locked, onWhy }: { name: keyof typeof sizes; logo: string; locked?: boolean; onWhy?: () => void }) {
   const [w, h] = sizes[name]
+  const { t } = useT()
   return (
     // as wide as fits both ways; every strip is the same width, so islands and flags line up
-    <span aria-hidden className="float relative block" style={{ width: `min(100cqw, ${(w / TALLEST) * 100}cqh)`, aspectRatio: `${w} / ${h}` }}>
-      <span className="sprite absolute inset-0" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}islands/${name}.png)` }} />
-      {/* opens once you join: a padlock hangs over the island until then */}
+    <span className="float relative block" style={{ width: `min(100cqw, ${(w / TALLEST) * 100}cqh)`, aspectRatio: `${w} / ${h}` }}>
+      {/* still locked: the island sits a little in shadow */}
+      <span aria-hidden className={`sprite absolute inset-0 ${locked ? 'brightness-[.62] saturate-[.55]' : ''}`} style={{ backgroundImage: `url(${import.meta.env.BASE_URL}islands/${name}.png)` }} />
+      {/* a pixel padlock stands in the middle of the grass (art pixels: 226 up from the bottom), with a "why?" tag under it */}
       {locked && (
-        <span className="absolute left-1/2 top-[14%] grid size-[17%] min-w-9 -translate-x-1/2 place-items-center rounded-full border-[3px] border-black bg-[#10263f] text-[#ffcf02] shadow-[0_4px_0_rgb(0_0_0/.4)]">
-          <Lock className="size-1/2" strokeWidth={2.8} />
+        <span className="absolute left-1/2 z-10 flex -translate-x-1/2 translate-y-1/2 flex-col items-center gap-1" style={{ bottom: `${(232 / h) * 100}%`, width: `${(64 / w) * 100}%` }}>
+          <img src={`${import.meta.env.BASE_URL}islands/lock.svg`} alt="" aria-hidden className="w-full [image-rendering:pixelated] drop-shadow-[0_3px_0_rgb(0_0_0/.35)]" />
+          {onWhy && (
+            <button onClick={e => { e.stopPropagation(); onWhy() }}
+              className="pixel whitespace-nowrap bg-[#10263f] px-2.5 py-1 text-[12px] font-extrabold text-white active:translate-y-0.5">{t('arena.why_locked')}</button>
+          )}
         </span>
       )}
       {/* the programme's flag, planted on the left corner of the grass (art pixels: x 46, 226 up from the bottom) */}
-      <span className="absolute aspect-[70/104]" style={{ left: `${(46 / w) * 100}%`, bottom: `${(226 / h) * 100}%`, width: `${(70 / w) * 100}%` }}>
+      <span aria-hidden className="absolute aspect-[70/104]" style={{ left: `${(46 / w) * 100}%`, bottom: `${(226 / h) * 100}%`, width: `${(70 / w) * 100}%` }}>
         <span className="absolute bottom-0 left-0 h-full w-[6%] min-w-[3px] rounded-t-full border border-black bg-[#6b4423]" />
         <span className="absolute -left-[3%] -top-[3%] size-[13%] rounded-full border border-black bg-[#ffcf02]" />
         <Flag logo={logo} />
@@ -347,15 +353,16 @@ export default function Hakbang() {
         {places.map((p, i) => {
           const spot = (i - at + places.length) % places.length
           return (
-            <button
+            // a tappable picture: the same actions also have real buttons (arrows, the main button), so the
+            // "why locked?" tag inside can be a real button of its own
+            <div
               key={p.id}
-              aria-label={p.name}
               data-tour={spot === 0 ? 0 : undefined}
               onClick={() => { if (!swiped.current) { if (spot) setAt(i); else open() } }}
-              className={`absolute inset-x-1 bottom-4 top-[7%] flex origin-center items-end justify-center [container-type:size] transition-transform duration-500 ease-out ${spots[spot]}`}
+              className={`absolute inset-x-1 bottom-4 top-[7%] flex cursor-pointer origin-center items-end justify-center [container-type:size] transition-transform duration-500 ease-out ${spots[spot]}`}
             >
-              <Island name={`${p.id}-${grow[p.id]}` as keyof typeof sizes} logo={p.logo} locked={(p.id === 'kanegosyo' || p.id === 'kasosyo') && stage < 3} />
-            </button>
+              <Island name={`${p.id}-${grow[p.id]}` as keyof typeof sizes} logo={p.logo} locked={(p.id === 'kanegosyo' || p.id === 'kasosyo') && stage < 3} onWhy={spot === 0 ? () => setPop({ k: 'locked' }) : undefined} />
+            </div>
           )
         })}
         {[-1, 1].map(d => (
@@ -447,6 +454,16 @@ export default function Hakbang() {
                 </div>
               )}
               {place.id === 'sedpi' ? cta(t('hakbang.hero_join'), () => setPop({ k: 'join' })) : cta(action.label, () => nav(action.to))}
+            </Popup>
+          )
+          case 'locked': return (
+            <Popup title={t('arena.why_title')} logo={place.logo} onClose={close}>
+              <div className="flex items-start gap-3 px-5 pt-5">
+                <img src={`${import.meta.env.BASE_URL}islands/lock.svg`} alt="" className="w-12 shrink-0 [image-rendering:pixelated]" />
+                <p className="text-[14.5px] leading-relaxed">{t('arena.why_body')}</p>
+              </div>
+              {cta(t('arena.join'), () => setPop({ k: 'join' }))}
+              <button onClick={() => nav('/aralin')} className="mx-auto mt-2 block min-h-11 text-[13.5px] font-bold text-muted underline underline-offset-4">{t('locked.learn')}</button>
             </Popup>
           )
           case 'about': {
