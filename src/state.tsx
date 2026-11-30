@@ -51,6 +51,21 @@ export function treeStage(s: DemoState): 1 | 2 | 3 | 4 {
   return s.lessonsDone.length >= 2 ? 2 : 1
 }
 
+const ALL_LESSONS = ['1-1', '1-2', '1-3', '1-4', '1-5', '2-1', '2-2', '2-3', '2-4', '3-1', '3-2', '3-3', '3-4', '4-1', '4-2', '4-3']
+/** The four moments of Bea's journey, for showing the pitch. */
+export const DEMOS = {
+  viewer: { journey: 'viewer', lessonsDone: ['1-1'], unitsPassed: [], jvs: null, watched: false },
+  learned: { journey: 'viewer', lessonsDone: ALL_LESSONS, unitsPassed: ['1', '2', '3', '4'], jvs: null, watched: true },
+  member: { journey: 'member', lessonsDone: ALL_LESSONS, unitsPassed: ['1', '2', '3', '4'], jvs: null, watched: true },
+  invested: { journey: 'member', lessonsDone: ALL_LESSONS, unitsPassed: ['1', '2', '3', '4'], jvs: { goal: 'near', termMonths: 6, amount: 10000 }, watched: true },
+} satisfies Record<string, Partial<DemoState>>
+export type Demo = keyof typeof DEMOS
+export function demoOf(s: DemoState): Demo {
+  if (s.jvs) return 'invested'
+  if (s.journey === 'member') return 'member'
+  return s.lessonsDone.length >= ALL_LESSONS.length ? 'learned' : 'viewer'
+}
+
 function load(): DemoState {
   try {
     const raw = localStorage.getItem(KEY)

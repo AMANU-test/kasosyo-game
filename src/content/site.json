@@ -2455,6 +2455,42 @@
     "tu_join": {
       "tl": "Kapag handa ka na, puwede kang sumali sa KaSosyo sa isla nito. Walang pilitan; libre pa rin ang mga aralin habang nag-iisip ka.",
       "en": "When you feel ready, you can join KaSosyo on its island. No pressure; the lessons stay free while you decide."
+    },
+    "demo_viewer": {
+      "tl": "Bagong manonood",
+      "en": "New viewer"
+    },
+    "demo_learned": {
+      "tl": "Tapos lahat ng aralin, hindi pa sumasali",
+      "en": "Finished every lesson, not yet joined"
+    },
+    "demo_member": {
+      "tl": "Member na, hindi pa nag-iinvest",
+      "en": "Member, not yet invested"
+    },
+    "demo_invested": {
+      "tl": "Member na, may unang JVS na",
+      "en": "Member with a first JVS"
+    },
+    "locked": {
+      "tl": "Bubukas kapag sumali ka",
+      "en": "Opens when you join"
+    },
+    "read_more": {
+      "tl": "Basahin ang tungkol sa SEDPI",
+      "en": "Read about SEDPI"
+    },
+    "read_about": {
+      "tl": "Tungkol sa SEDPI",
+      "en": "About SEDPI"
+    },
+    "read_faq": {
+      "tl": "Mga madalas itanong",
+      "en": "Frequently asked questions"
+    },
+    "read_nano": {
+      "tl": "Paano tinutulungan ng SEDPI ang maliliit na negosyo",
+      "en": "How SEDPI supports nanoenterprises"
     }
   }
 }

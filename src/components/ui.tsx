@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ComponentType, type ReactNode } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { Bell, BookOpen, Check, ChevronLeft, ChevronRight, Lock, Menu, MessageCircle, RotateCcw, Sprout, X, Image as ImageIcon, type LucideProps } from 'lucide-react'
-import { treeStage, useDemo, useT } from '../state'
+import { DEMOS, demoOf, treeStage, useDemo, useT, type Demo } from '../state'
 import { photos, type PhotoSlot } from '../data/photos'
 
 /* ---------- Programme colours (from each logo) and section headings ---------- */
@@ -156,6 +156,24 @@ export function Wordmark() {
   )
 }
 
+/** Pick which moment of the journey the pitch shows. */
+export function DemoPicker() {
+  const { t } = useT()
+  const { state, set } = useDemo()
+  const now = demoOf(state)
+  return (
+    <div role="radiogroup" className="grid gap-2">
+      {(Object.keys(DEMOS) as Demo[]).map(d => (
+        <button key={d} role="radio" aria-checked={now === d} onClick={() => set(DEMOS[d] as Partial<typeof state>)}
+          className={`pixel flex min-h-11 items-center gap-2 px-3 text-left text-[13.5px] font-bold ${now === d ? 'bg-[#10263f] text-white' : 'bg-white'}`}>
+          <span className={`grid size-5 shrink-0 place-items-center rounded-full border-2 ${now === d ? 'border-[#ffcf02] bg-[#ffcf02] text-ink' : 'border-ink/40'}`}>{now === d && <Check size={12} strokeWidth={3.5} />}</span>
+          {t(`arena.demo_${d}`)}
+        </button>
+      ))}
+    </div>
+  )
+}
+
 /** Menu button (three lines): a panel slides in from the right with language, links and the pitch switches. */
 export function SettingsLink() {
   const { t } = useT()
@@ -197,12 +215,7 @@ export function SettingsLink() {
             </ul>
             <div className="px-4">
               <p className="mb-1.5 text-[12px] font-bold uppercase tracking-wide text-muted">{t('arena.pitch')}</p>
-              <div className="grid grid-cols-2 gap-2">
-                {(['viewer', 'member'] as const).map(j => (
-                  <button key={j} onClick={() => set({ journey: j })} aria-pressed={state.journey === j}
-                    className={`pixel min-h-11 text-[13.5px] font-bold ${state.journey === j ? 'bg-[#10263f] text-white' : 'bg-white'}`}>{t(`arena.${j}`)}</button>
-                ))}
-              </div>
+              <DemoPicker />
               <button onClick={() => { reset(); setOpen(false); toast(t('settings.reset_done')) }} className="mt-3 flex min-h-11 items-center gap-2 text-[13.5px] font-semibold text-muted underline underline-offset-4">
                 <RotateCcw size={16} /> {t('settings.reset')}
               </button>

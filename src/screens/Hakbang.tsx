@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import sizes from '../data/islands.json'
-import { Award, BookOpen, Check, ClipboardCheck, Compass, HelpCircle, Info, MessageCircle, Play, Sprout, Store, UserPlus, Wallet, X, type LucideIcon } from 'lucide-react'
+import { Award, BookOpen, ExternalLink, Lock, Check, ClipboardCheck, Compass, HelpCircle, Info, MessageCircle, Play, Sprout, Store, UserPlus, Wallet, X, type LucideIcon } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Photo, Screen, SEXY, SexyBadge, TopBar, useMessenger } from '../components/ui'
 import { doneCount, lessons, nextLesson, thumb, units, type Unit } from '../data/syllabus'
@@ -211,6 +211,13 @@ function Walkers({ w, h }: { w: number; h: number }) {
   ))
 }
 
+// sedpi.com pages that explain SEDPI (checked 2026-11-30)
+const reading = [
+  { title: 'arena.read_about', url: 'https://sedpi.com/en/about-us/' },
+  { title: 'arena.read_faq', url: 'https://sedpi.com/en/about-us/sedpi-sri-frequently-asked-questions-faqs/' },
+  { title: 'arena.read_nano', url: 'https://sedpi.com/en/empowering-the-marginalized-sedpis-innovative-path-in-nanoenterprise-development/' },
+] as const
+
 const STRIPS = 14
 
 function Flag({ logo }: { logo: string }) {
@@ -234,12 +241,18 @@ function Flag({ logo }: { logo: string }) {
   )
 }
 
-function Island({ name, logo }: { name: keyof typeof sizes; logo: string }) {
+function Island({ name, logo, locked }: { name: keyof typeof sizes; logo: string; locked?: boolean }) {
   const [w, h] = sizes[name]
   return (
     // as wide as fits both ways; every strip is the same width, so islands and flags line up
     <span aria-hidden className="float relative block" style={{ width: `min(100cqw, ${(w / TALLEST) * 100}cqh)`, aspectRatio: `${w} / ${h}` }}>
       <span className="sprite absolute inset-0" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}islands/${name}.png)` }} />
+      {/* opens once you join: a padlock hangs over the island until then */}
+      {locked && (
+        <span className="absolute left-1/2 top-[14%] grid size-[17%] min-w-9 -translate-x-1/2 place-items-center rounded-full border-[3px] border-black bg-[#10263f] text-[#ffcf02] shadow-[0_4px_0_rgb(0_0_0/.4)]">
+          <Lock className="size-1/2" strokeWidth={2.8} />
+        </span>
+      )}
       {/* the programme's flag, planted on the left corner of the grass (art pixels: x 46, 226 up from the bottom) */}
       <span className="absolute aspect-[70/104]" style={{ left: `${(46 / w) * 100}%`, bottom: `${(226 / h) * 100}%`, width: `${(70 / w) * 100}%` }}>
         <span className="absolute bottom-0 left-0 h-full w-[6%] min-w-[3px] rounded-t-full border border-black bg-[#6b4423]" />
@@ -341,7 +354,7 @@ export default function Hakbang() {
               onClick={() => { if (!swiped.current) { if (spot) setAt(i); else open() } }}
               className={`absolute inset-x-1 bottom-4 top-[7%] flex origin-center items-end justify-center [container-type:size] transition-transform duration-500 ease-out ${spots[spot]}`}
             >
-              <Island name={`${p.id}-${grow[p.id]}` as keyof typeof sizes} logo={p.logo} />
+              <Island name={`${p.id}-${grow[p.id]}` as keyof typeof sizes} logo={p.logo} locked={(p.id === 'kanegosyo' || p.id === 'kasosyo') && stage < 3} />
             </button>
           )
         })}
@@ -361,10 +374,11 @@ export default function Hakbang() {
       </section>
 
       {/* Same height on every island, so the island never jumps */}
-      <div className="flex h-[222px] shrink-0 bg-gradient-to-t from-[#0f2f52]/80 via-[#0f2f52]/45 to-transparent [text-shadow:0_1px_2px_rgb(0_0_0/.6)] flex-col items-center justify-end gap-2 px-4 pb-4 [@media(max-height:700px)]:h-[196px] [@media(max-height:700px)]:gap-1.5">
-        <h1 className={`${block} min-h-10 gap-2 bg-[#fdf3dc] px-5 py-1 text-[19px] text-ink [text-shadow:none]`} aria-live="polite">
+      <div className="flex h-[222px] shrink-0 bg-gradient-to-t from-[#0f2f52]/80 via-[#0f2f52]/45 to-transparent ink-out flex-col items-center justify-end gap-2 px-4 pb-4 [@media(max-height:700px)]:h-[196px] [@media(max-height:700px)]:gap-1.5">
+        <h1 className={`${block} min-h-10 gap-2 bg-[#fdf3dc] px-5 py-1 text-[19px] text-ink no-ink`} aria-live="polite">
           {/* the SEDPI logo already spells its name */}
           <img src={`${import.meta.env.BASE_URL}photos/${place.logo}`} alt={place.id === 'sedpi' ? place.name : ''} className="h-6 w-auto" /> {place.id !== 'sedpi' && place.name}
+          {(place.id === 'kanegosyo' || place.id === 'kasosyo') && stage < 3 && <Lock size={18} strokeWidth={2.8} aria-label={t('arena.locked')} />}
         </h1>
         <div className="w-full text-white" data-tour="bar">
           <div className="flex justify-between text-[12px] font-bold"><span>{bar.left}</span><span className="text-[#ffcf02]">{bar.right}</span></div>
@@ -380,7 +394,7 @@ export default function Hakbang() {
         ) : (
           <Tiles {...tiles[place.id]} />
         )}
-        <button onClick={go} data-tour={5} className={`${block} min-h-12 w-full max-w-[300px] gap-2 bg-[#ffb31a] text-[17px] text-[#14294a] [text-shadow:none]`}>
+        <button onClick={go} data-tour={5} className={`${block} min-h-12 w-full max-w-[300px] gap-2 bg-[#ffb31a] text-[17px] text-[#14294a] no-ink`}>
           {action.sheet && <Play size={16} fill="currentColor" />} {action.label}
         </button>
       </div>
@@ -414,6 +428,24 @@ export default function Hakbang() {
               <button onClick={() => { close(); setTouring(true) }} className={`${block} mx-4 mt-4 min-h-12 w-[calc(100%-32px)] gap-2 bg-[#00918f] text-[16px] text-white`}>
                 <Compass size={18} /> {t('arena.show_around')}
               </button>
+              {place.id === 'sedpi' && (
+                <div className="px-4 pt-4">
+                  <p className="text-[12px] font-extrabold uppercase tracking-wide text-muted">{t('arena.read_more')}</p>
+                  <ul className="mt-1.5 grid gap-2">
+                    {reading.map(r => (
+                      <li key={r.url}>
+                        <a href={r.url} target="_blank" rel="noreferrer" className="pixel flex min-h-12 items-center gap-3 bg-white px-3 py-2">
+                          <span className="flex-1">
+                            <span className="block text-[14px] font-bold leading-snug">{t(r.title)}</span>
+                            <span className="block text-[12px] text-muted">sedpi.com</span>
+                          </span>
+                          <ExternalLink size={17} className="shrink-0 text-[#00918f]" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               {place.id === 'sedpi' ? cta(t('hakbang.hero_join'), () => setPop({ k: 'join' })) : cta(action.label, () => nav(action.to))}
             </Popup>
           )

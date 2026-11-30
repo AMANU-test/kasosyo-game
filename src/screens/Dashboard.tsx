@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
   ArrowDownToLine, Bell, Eye, EyeOff, MessageCircle, ChevronRight, ExternalLink, FileText, House, Lock, MapPin, Plus, Quote, RefreshCw, Sprout, Sun, User,
 } from 'lucide-react'
-import { Button, Card, Heading, ProgramHeader, LinkButton, ChoiceCard, Eyebrow, LangToggle, Photo, Screen, SettingsLink, StickyBar, TBC, THEME, TopBar, Wordmark, useMessenger } from '../components/ui'
+import { Button, Card, DemoPicker, Heading, ProgramHeader, LinkButton, ChoiceCard, Eyebrow, LangToggle, Photo, Screen, SettingsLink, StickyBar, TBC, THEME, TopBar, Wordmark, useMessenger } from '../components/ui'
 import { Badges } from './Hakbang'
 import { Video } from './Course'
 import type { PhotoSlot } from '../data/photos'
@@ -191,7 +191,7 @@ export function Kwento() {
         {stories.map(s => (
           <article key={s.video}>
             <Video id={s.video} title={t(s.title)} />
-            <p className="mt-2 px-1 text-[14.5px] font-semibold leading-snug text-white [text-shadow:0_1px_2px_rgb(0_0_0/.6)]">{t(s.title)}</p>
+            <p className="mt-2 px-1 text-[14.5px] font-semibold leading-snug text-white ink-out">{t(s.title)}</p>
           </article>
         ))}
       </section>
@@ -378,16 +378,10 @@ export function Ako() {
 
       {/* Pitch controls, kept out of the way at the bottom of settings */}
       <section className="px-4 pb-8 pt-6">
-        <p className="px-1 text-[12px] font-bold uppercase tracking-wide text-white [text-shadow:0_1px_2px_rgb(0_0_0/.6)]">{t('settings.demo_title')}</p>
+        <p className="px-1 text-[12px] font-bold uppercase tracking-wide text-white ink-out">{t('settings.demo_title')}</p>
         <div className="pixel mt-2 bg-paper p-4">
           <p className="text-[13.5px] text-muted">{t('settings.demo_desc')}</p>
-          <div role="radiogroup" className="mt-2 grid gap-2">
-            {(['viewer', 'member'] as const).map(j => (
-              <ChoiceCard key={j} selected={state.journey === j} onClick={() => set({ journey: j })} className="min-h-12">
-                <span className="text-[14px] font-semibold">{t(j === 'viewer' ? 'settings.demo_viewer' : 'settings.demo_member')}</span>
-              </ChoiceCard>
-            ))}
-          </div>
+          <div className="mt-2"><DemoPicker /></div>
           <Button variant="ghost" full className="mt-2" onClick={() => { reset(); toast(t('settings.reset_done')) }}>{t('settings.reset')}</Button>
         </div>
       </section>

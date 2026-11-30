@@ -123,6 +123,10 @@ h1, h2, h3, .font-display {
 @keyframes nudge-l { 50% { transform: translateX(-5px); } }
 .nudge-left { animation-name: nudge-l; animation-direction: normal; }
 
+/* white text over the sky: a navy outline all round so it reads on light clouds too */
+.ink-out { text-shadow: 0 0 2px #0a1a2e, 0 0 2px #0a1a2e, 0 0 3px #0a1a2e, 0 2px 0 #0a1a2e; }
+.no-ink { text-shadow: none; }
+
 /* townsfolk: pace from --x0,--y0 to --x1,--y1 and back; frames step through a 16-frame walk, rows switch facing */
 @keyframes pace { 0%, 100% { left: var(--x0); top: var(--y0); } 50% { left: var(--x1); top: var(--y1); } }
 .walker { animation: pace linear infinite; }
