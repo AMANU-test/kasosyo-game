@@ -31,6 +31,46 @@
     "prototype_label": {
       "tl": "Prototype para sa MKTG 113 pitch · Walang totoong bayad o personal na datos na ipinapadala",
       "en": "Prototype for MKTG 113 pitch · No real payments or personal data are sent"
+    },
+    "j_title": {
+      "tl": "Ang customer journey",
+      "en": "The customer journey"
+    },
+    "j_sub": {
+      "tl": "I-click ang isang hakbang para buksan ito sa phone.",
+      "en": "Click a step to open it on the phone."
+    },
+    "j1": {
+      "tl": "Ad: isang Reel, isang paniniwala",
+      "en": "Ad: one Reel, one belief"
+    },
+    "j1n": {
+      "tl": "30-segundong Facebook Reel na sumasagot sa “Wala akong sobra” at nag-iimbita sa libreng challenge.",
+      "en": "A 30-second Facebook Reel answers “Wala akong sobra” (I have nothing extra) and invites viewers to a free challenge."
+    },
+    "j2": {
+      "tl": "Laro: Scam ba ’to?",
+      "en": "Play: Scam ba ’to?"
+    },
+    "j2n": {
+      "tl": "Playable ad na nagtuturo ng 12% na babala bago pa banggitin ang anumang produkto. Ito ang unang aralin ng Linggo 1.",
+      "en": "A playable ad teaches the 12% warning sign before any product is mentioned. It is Week 1’s first lesson."
+    },
+    "j3": {
+      "tl": "Challenge: 4 na linggo, ₱50 kada linggo",
+      "en": "Challenge: 4 weeks, ₱50 a week"
+    },
+    "j3n": {
+      "tl": "Isang aralin at ₱50 kada linggo, kasama ang barkada. May sagot at share card ang bawat ₱50; sinasagot ni Sir Vince Live ang mga nahihiyang tanong.",
+      "en": "One lesson and ₱50 a week, with barkada. Every ₱50 gets a reply and a share card; Sir Vince Live answers the shy questions."
+    },
+    "j4": {
+      "tl": "Susunod: ikaw ang pipili",
+      "en": "Next step: their choice"
+    },
+    "j4n": {
+      "tl": "Pagkatapos ng 4 na linggo: ituloy ang ugali, MP2, kwento ng KaNegosyo, o KaSosyo, kasama ang lahat ng bayad at panganib.",
+      "en": "After 4 weeks: keep the habit, Pag-IBIG MP2, KaNegosyo stories, or KaSosyo, with every fee and risk stated upfront."
     }
   },
   "moneyFlow": {

@@ -1,9 +1,9 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 import QRCode from 'qrcode'
 import { LayoutGrid, Smartphone } from 'lucide-react'
 import { appUrl } from '../config'
-import { useT } from '../state'
+import { KEY, useT, type CopyKey } from '../state'
 import { LangPicker, LangToggle, Wordmark } from './ui'
 
 const inFrame = window.self !== window.top
@@ -63,7 +63,8 @@ function PrototypeLabel() {
 function PhoneStage({ start }: { start: string }) {
   const { t } = useT()
   const scale = usePhoneScale()
-  const [src] = useState(() => appUrl(start)) // fixed at mount; navigation happens inside the phone
+  const [src, setSrc] = useState(() => appUrl(start)) // navigation happens inside the phone; the step notes can move it
+  const frame = useRef<HTMLIFrameElement>(null)
   const siteUrl = window.location.origin + appUrl('/')
   const isLocal = /^(localhost|127\.|\[::1\])/.test(window.location.hostname)
   const [qr, setQr] = useState('')
@@ -75,13 +76,15 @@ function PhoneStage({ start }: { start: string }) {
   const frameH = PHONE_H + BEZEL * 2
 
   return (
-    <div className="flex min-h-[calc(100dvh-30px)] items-center justify-center gap-16 bg-[#efece5] px-10 py-6">
+    <div className="flex min-h-[calc(100dvh-30px)] items-center justify-center gap-12 bg-[#efece5] px-10 py-6">
+      <JourneyNotes frame={frame} go={to => setSrc(appUrl(to) + `#${Date.now()}`)} />
       <div style={{ width: frameW * scale, height: frameH * scale }} className="shrink-0">
         <div
           className="origin-top-left overflow-hidden rounded-[56px] bg-ink shadow-[0_30px_80px_-20px_rgba(31,93,102,.45)]"
           style={{ width: frameW, height: frameH, padding: BEZEL, transform: `scale(${scale})` }}
         >
           <iframe
+            ref={frame}
             src={src}
             title="KaSosyo"
             className="block rounded-[44px] border-0 bg-paper"
@@ -119,5 +122,48 @@ function PhoneStage({ start }: { start: string }) {
         <p className="mt-6 text-[12px] text-muted">MKTG 113 · Group 4 · {t('desktopShell.prototype_for')} SEDPI</p>
       </aside>
     </div>
+  )
+}
+
+const JOURNEY: { title: CopyKey; note: CopyKey; to: string }[] = [
+  { title: 'desktopShell.j1', note: 'desktopShell.j1n', to: '/ad' },
+  { title: 'desktopShell.j2', note: 'desktopShell.j2n', to: '/scam' },
+  { title: 'desktopShell.j3', note: 'desktopShell.j3n', to: '/hamon' },
+  { title: 'desktopShell.j4', note: 'desktopShell.j4n', to: '/hamon' },
+]
+
+/** Laptop only: a short note per journey step, left of the phone. The step on screen is highlighted. */
+function JourneyNotes({ frame, go }: { frame: React.RefObject<HTMLIFrameElement | null>; go: (to: string) => void }) {
+  const { t } = useT()
+  const [at, setAt] = useState(-1)
+  useEffect(() => {
+    // the phone is same-origin, so read where it is and whether the challenge is finished
+    const id = window.setInterval(() => {
+      try {
+        const path = frame.current?.contentWindow?.location.pathname.replace(appUrl('/').replace(/\/$/, ''), '') ?? ''
+        const done = (JSON.parse(localStorage.getItem(KEY) ?? '{}').saved ?? []).length >= 4
+        setAt(path.startsWith('/ad') ? 0 : path.startsWith('/scam') ? 1 : path.startsWith('/hamon') ? (done ? 3 : 2) : -1)
+      } catch { /* frame not ready */ }
+    }, 500)
+    return () => window.clearInterval(id)
+  }, [frame])
+  return (
+    <aside className="hidden max-w-[300px] xl:block">
+      <h2 className="text-[20px] font-extrabold">{t('desktopShell.j_title')}</h2>
+      <p className="mt-1 text-[13px] text-muted">{t('desktopShell.j_sub')}</p>
+      <ol className="mt-4 grid gap-2.5">
+        {JOURNEY.map((j, i) => (
+          <li key={j.title}>
+            <button onClick={() => go(j.to)} className={`w-full rounded-2xl border-2 p-3.5 text-left transition ${at === i ? 'border-[#f2b705] bg-[#fdeeb8]' : 'border-transparent bg-card hover:border-line'}`}>
+              <span className="flex items-center gap-2">
+                <span className={`grid size-7 shrink-0 place-items-center rounded-full text-[13px] font-extrabold ${at === i ? 'bg-[#10263f] text-[#ffcf02]' : 'bg-[#10263f]/10 text-ink'}`}>{i + 1}</span>
+                <span className="text-[14.5px] font-extrabold leading-tight">{t(j.title)}</span>
+              </span>
+              <span className="mt-1.5 block text-[12.5px] leading-snug text-muted">{t(j.note)}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </aside>
   )
 }
