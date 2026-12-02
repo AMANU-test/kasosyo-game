@@ -10,6 +10,8 @@ import { Ako, AppHome, Kwento, Maturity } from './screens/Dashboard'
 import Nudges from './screens/Nudges'
 import Compare from './screens/Compare'
 import Gallery from './screens/Gallery'
+import Challenge, { ScamGame } from './screens/Challenge'
+import Ad from './screens/Ad'
 import { DesktopShell } from './components/DesktopShell'
 
 function ScrollTop() {
@@ -25,8 +27,11 @@ export default function App() {
         <ScrollTop />
         <DesktopShell>
         <Routes>
-          <Route path="/" element={<Navigate to="/hakbang" replace />} />
+          <Route path="/" element={<Navigate to="/ad" replace />} />
+          <Route path="/ad" element={<Ad />} />
           <Route path="/hakbang" element={<Hakbang />} />
+          <Route path="/hamon" element={<Challenge />} />
+          <Route path="/scam" element={<ScamGame />} />
           <Route path="/aralin" element={<Course />} />
           <Route path="/aralin/:id" element={<LessonPage />} />
           <Route path="/aralin/quiz/:id" element={<UnitQuiz />} />

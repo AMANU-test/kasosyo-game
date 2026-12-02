@@ -30,6 +30,8 @@ export type DemoState = {
   toured: string[]
   /** Chose Taglish or English on the first open. */
   langPicked: boolean
+  /** Unang Hakbang Challenge: units whose ₱50 the player marked as set aside (a tally only, never money). */
+  saved: string[]
 }
 
 export const KEY = 'kasosyo-game-v1'
@@ -51,7 +53,11 @@ export const initialState: DemoState = {
   guided: false,
   toured: [],
   langPicked: false,
+  saved: [],
 }
+
+/** KaNegosyo and KaSosyo open after the challenge or after joining. */
+export const opened = (s: DemoState) => s.saved.length >= 4 || treeStage(s) >= 3
 
 /** Tree of Wisdom stage, 1 (seed) to 4 (tree): grows with lessons, joining and a first JVS. */
 export function treeStage(s: DemoState): 1 | 2 | 3 | 4 {
@@ -63,10 +69,10 @@ export function treeStage(s: DemoState): 1 | 2 | 3 | 4 {
 const ALL_LESSONS = ['1-1', '1-2', '1-3', '1-4', '1-5', '2-1', '2-2', '2-3', '2-4', '3-1', '3-2', '3-3', '3-4', '4-1', '4-2', '4-3']
 /** The four moments of Bea's journey, for showing the pitch. */
 export const DEMOS = {
-  viewer: { journey: 'viewer', lessonsDone: ['1-1'], unitsPassed: [], jvs: null, watched: false },
-  learned: { journey: 'viewer', lessonsDone: ALL_LESSONS, unitsPassed: ['1', '2', '3', '4'], jvs: null, watched: true },
-  member: { journey: 'member', lessonsDone: ALL_LESSONS, unitsPassed: ['1', '2', '3', '4'], jvs: null, watched: true },
-  invested: { journey: 'member', lessonsDone: ALL_LESSONS, unitsPassed: ['1', '2', '3', '4'], jvs: { goal: 'near', termMonths: 6, amount: 10000 }, watched: true },
+  viewer: { journey: 'viewer', lessonsDone: ['1-1'], unitsPassed: [], jvs: null, watched: false, saved: [] },
+  learned: { journey: 'viewer', lessonsDone: ALL_LESSONS, unitsPassed: ['1', '2', '3', '4'], jvs: null, watched: true, saved: ['1', '2', '3', '4'] },
+  member: { journey: 'member', lessonsDone: ALL_LESSONS, unitsPassed: ['1', '2', '3', '4'], jvs: null, watched: true, saved: ['1', '2', '3', '4'] },
+  invested: { journey: 'member', lessonsDone: ALL_LESSONS, unitsPassed: ['1', '2', '3', '4'], jvs: { goal: 'near', termMonths: 6, amount: 10000 }, watched: true, saved: ['1', '2', '3', '4'] },
 } satisfies Record<string, Partial<DemoState>>
 export type Demo = keyof typeof DEMOS
 export function demoOf(s: DemoState): Demo {

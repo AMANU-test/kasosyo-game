@@ -257,7 +257,7 @@ export function UnitQuiz() {
         <p className="mb-4 mt-1 text-[13.5px] text-muted">{t('course.unit_quiz_sub')}</p>
         <Graded key={unit.id + lang} questions={quizIn(unit, lang)} need={4} onPass={pass} badge={`${t('course.badge_earned')}: ${tx(unit.badge)}`}>
           <LinkButton to="/aralin" full>{t('course.all_lessons')}</LinkButton>
-          <LinkButton to="/sumali" variant="ghost" full>{t('course.join_ready')}</LinkButton>
+          <LinkButton to="/hamon" variant="ghost" full>{t('course.join_ready')}</LinkButton>
         </Graded>
       </section>
     </GameScreen>

@@ -8,7 +8,7 @@ import { doneCount, lessons, nextLesson, thumb, units, type Unit } from '../data
 import { Video } from './Course'
 import { programs } from './About'
 import { stories } from './Dashboard'
-import { peso, treeStage, useDemo, useT } from '../state'
+import { opened, peso, treeStage, useDemo, useT } from '../state'
 
 const tile = { S: 'bg-[#00918f]', E: 'bg-[#8a5882]', X: 'bg-[#e0601f]', Y: 'bg-[#d4161d]' } as const
 
@@ -304,7 +304,8 @@ export default function Hakbang() {
   const done = doneCount(state.lessonsDone)
   const lesson = nextLesson(state.lessonsDone)
   const place = places[at]
-  const locked = (place.id === 'kanegosyo' || place.id === 'kasosyo') && stage < 3
+  const open3 = opened(state)
+  const locked = (place.id === 'kanegosyo' || place.id === 'kasosyo') && !open3
   // how far each island has grown: Usapang Pera with lessons, KaNegosyo and KaSosyo with joining and the first JVS
   const grow = { sedpi: 1, usapang: done < 2 ? 1 : done < 8 ? 2 : done < lessons.length ? 3 : 4, kanegosyo: stage, kasosyo: stage } as const
   const turn = (d: number) => setAt(x => (x + d + places.length) % places.length)
@@ -312,7 +313,7 @@ export default function Hakbang() {
   // One action per island. Progress only where there is something real to count.
   const action: { to: string; label: string; sheet?: boolean } = {
     sedpi: { to: '/aralin', label: t('arena.tour'), sheet: true },
-    usapang: { to: `/aralin/${lesson.id}`, label: t('arena.continue') },
+    usapang: { to: '/hamon', label: t('hamon.title') },
     kanegosyo: { to: '/about/kanegosyo', label: t('arena.how') },
     kasosyo: stage >= 3 ? { to: '/invest', label: t('hakbang.plan_first_jvs') } : { to: '/sumali', label: t('hakbang.hero_join') },
   }[place.id]
@@ -322,7 +323,7 @@ export default function Hakbang() {
   const steps = [state.watched, done > 0, stage >= 3, stage >= 4]
   const bar = {
     sedpi: { value: steps.filter(Boolean).length / 4, left: t('arena.steps'), right: `${steps.filter(Boolean).length}/4` },
-    usapang: { value: done / lessons.length, left: t('course.progress'), right: `${done}/${lessons.length}` },
+    usapang: { value: state.saved.length / 4, left: t('hamon.title'), right: `${peso(state.saved.length * 50)} / ${peso(200)}` },
     // KaNegosyo and KaSosyo grow in four steps: start, learn, join, invest
     kanegosyo: { value: (stage - 1) / 3, left: t('arena.grows'), right: `${t('arena.stage')} ${stage}/4` },
     kasosyo: { value: (stage - 1) / 3, left: t(`hakbang.stage_${stage}`), right: t('arena.goal') },
@@ -334,13 +335,13 @@ export default function Hakbang() {
       { icon: UserPlus, label: t('arena.join'), run: () => fly('kanegosyo'), done: steps[2] },
       { icon: Sprout, label: t('arena.invest'), run: () => fly('kasosyo'), done: steps[3] },
     ] },
-    kanegosyo: { colour: stage < 3 ? dark : 'bg-[#d4161d]', items: [
+    kanegosyo: { colour: open3 ? 'bg-[#d4161d]' : dark, items: [
       { icon: Info, label: t('arena.how_short'), run: () => setPop({ k: 'about', id: 'kanegosyo' }) },
       { icon: Store, label: t('arena.stories'), run: () => setPop({ k: 'stories' }) },
       { icon: MessageCircle, label: t('arena.ask'), run: () => setPop({ k: 'ask' }) },
       { icon: UserPlus, label: t('arena.join'), run: () => setPop({ k: 'join' }) },
     ] },
-    kasosyo: { colour: stage < 3 ? dark : 'bg-[#2e7d32]', items: [
+    kasosyo: { colour: open3 ? 'bg-[#2e7d32]' : dark, items: [
       { icon: Info, label: t('arena.about'), run: () => setPop({ k: 'about', id: 'kasosyo' }) },
       { icon: UserPlus, label: t('arena.join'), run: () => setPop({ k: 'join' }), done: stage >= 3 },
       { icon: Sprout, label: t('arena.first_jvs'), run: () => setPop({ k: 'invest' }), done: stage >= 4 },
@@ -379,7 +380,7 @@ export default function Hakbang() {
               onClick={() => { if (!swiped.current) { if (spot) setAt(i); else open() } }}
               className={`absolute inset-x-1 bottom-4 top-[7%] flex cursor-pointer origin-center items-end justify-center [container-type:size] transition-transform duration-500 ease-out ${spots[spot]}`}
             >
-              <Island name={`${p.id}-${grow[p.id]}` as keyof typeof sizes} logo={p.logo} locked={(p.id === 'kanegosyo' || p.id === 'kasosyo') && stage < 3} />
+              <Island name={`${p.id}-${grow[p.id]}` as keyof typeof sizes} logo={p.logo} locked={(p.id === 'kanegosyo' || p.id === 'kasosyo') && !open3} />
             </div>
           )
         })}
@@ -391,6 +392,8 @@ export default function Hakbang() {
             </span>
           </button>
         ))}
+        {/* the big idea, always one tap from the challenge */}
+        <Link to="/hamon" className={`${block} absolute left-1.5 top-2 z-20 max-w-[62%] bg-[#ffb31a] px-3 py-1.5 text-left text-[12.5px] leading-tight text-[#14294a]`}>{t('hamon.banner')}</Link>
         {/* shortcuts stacked in the top-right corner of the sky */}
         <div className="absolute right-1.5 top-2 z-20 flex flex-col gap-2">
           <Side icon={HelpCircle} label={t('arena.side_guide')} colour="bg-[#00918f]" onClick={() => setTouring(true)} />
@@ -403,7 +406,7 @@ export default function Hakbang() {
         <h1 className={`${block} min-h-10 gap-2 bg-[#fdf3dc] px-5 py-1 text-[19px] text-ink no-ink`} aria-live="polite">
           {/* the SEDPI logo already spells its name */}
           <img src={`${import.meta.env.BASE_URL}photos/${place.logo}`} alt={place.id === 'sedpi' ? place.name : ''} className="h-6 w-auto" /> {place.id !== 'sedpi' && place.name}
-          {(place.id === 'kanegosyo' || place.id === 'kasosyo') && stage < 3 && <Lock size={18} strokeWidth={2.8} aria-label={t('arena.locked')} />}
+          {locked && <Lock size={18} strokeWidth={2.8} aria-label={t('arena.locked')} />}
         </h1>
         <div className="w-full text-white" data-tour="bar">
           <div className="flex justify-between text-[12px] font-bold"><span>{bar.left}</span><span className="text-[#ffcf02]">{bar.right}</span></div>

@@ -2047,8 +2047,8 @@
       "en": "All lessons"
     },
     "join_ready": {
-      "tl": "Handa na ako: paano sumali",
-      "en": "I feel ready: how to join"
+      "tl": "Itala ang ₱50 ngayong linggo",
+      "en": "Log this week’s ₱50"
     },
     "free_note": {
       "tl": "Libre ang lahat ng aralin. Walang deadline.",
@@ -2461,12 +2461,12 @@
       "en": "When you finish every lesson in a unit, take its 5-question quiz. Get 4 right and the badge is yours."
     },
     "tu_continue": {
-      "tl": "Ito ang pinakamadaling paraan: laging binubuksan nito ang susunod mong aralin.",
-      "en": "The easiest way in: this always opens your next lesson."
+      "tl": "Dito ang Unang Hakbang Challenge: isang aralin at ₱50 kada linggo, apat na linggo.",
+      "en": "This opens the Unang Hakbang Challenge: one lesson and ₱50 a week, for four weeks."
     },
     "tu_join": {
-      "tl": "Kapag handa ka na, puwede kang sumali sa KaSosyo sa isla nito. Walang pilitan; libre pa rin ang mga aralin habang nag-iisip ka.",
-      "en": "When you feel ready, you can join KaSosyo on its island. No pressure; the lessons stay free while you decide."
+      "tl": "Pagkatapos ng apat na linggo, ikaw ang pipili ng susunod: ituloy ang ₱50, MP2, o KaSosyo. Walang pilitan.",
+      "en": "After four weeks, you choose what comes next: keep the ₱50 habit, MP2, or KaSosyo. No pressure."
     },
     "demo_viewer": {
       "tl": "Bagong manonood",
@@ -2517,8 +2517,388 @@
       "en": "Why is this locked?"
     },
     "why_body": {
-      "tl": "Bubukas ang KaNegosyo at KaSosyo kapag naging member ka na ng KaSosyo (₱1,100 para sumali). Walang pilitan: libre pa rin ang lahat ng aralin ng Usapang Pera habang nag-iisip ka.",
-      "en": "KaNegosyo and KaSosyo open once you become a KaSosyo member (₱1,100 to join). No pressure: every Usapang Pera lesson stays free while you decide."
+      "tl": "Bubukas ang KaNegosyo at KaSosyo kapag natapos mo ang 4 na linggo ng Unang Hakbang Challenge, o kung member ka na ng KaSosyo. Walang pilitan: libre ang lahat ng aralin.",
+      "en": "KaNegosyo and KaSosyo open once you finish the 4-week Unang Hakbang Challenge, or if you are already a KaSosyo member. No pressure: every lesson is free."
+    }
+  },
+  "hamon": {
+    "title": {
+      "tl": "Unang Hakbang Challenge",
+      "en": "Unang Hakbang Challenge"
+    },
+    "big_idea": {
+      "tl": "Hindi kailangan ng sobra.",
+      "en": "Hindi kailangan ng sobra. (You don’t need extra.)"
+    },
+    "sub": {
+      "tl": "4 na linggo. Isang aralin at ₱50 kada linggo, kasama ang barkada o pamilya.",
+      "en": "4 weeks. One lesson and ₱50 a week, with barkada or family."
+    },
+    "tally_label": {
+      "tl": "Naitabi mo na",
+      "en": "Set aside so far"
+    },
+    "wallet_note": {
+      "tl": "Nasa sarili mong wallet o bangko ang pera. Tala lang ang hawak ng app.",
+      "en": "The money stays in your own wallet or bank. The app only keeps the tally."
+    },
+    "week": {
+      "tl": "Linggo",
+      "en": "Week"
+    },
+    "w_S": {
+      "tl": "Matutong makakita ng scam.",
+      "en": "Learn to spot a scam."
+    },
+    "w_E": {
+      "tl": "Emergency fund na makukuha mo agad.",
+      "en": "An emergency fund you can reach."
+    },
+    "w_X": {
+      "tl": "Saan napupunta ang pera, at sino ang natutulungan.",
+      "en": "Where money goes, and who it helps."
+    },
+    "w_Y": {
+      "tl": "Paano lumalaki ang pera, at bakit walang garantiya.",
+      "en": "How money grows, and why nothing is guaranteed."
+    },
+    "lessons": {
+      "tl": "aralin",
+      "en": "lessons"
+    },
+    "start": {
+      "tl": "Simulan",
+      "en": "Start"
+    },
+    "take_quiz": {
+      "tl": "Sagutan ang quiz",
+      "en": "Take the quiz"
+    },
+    "save_btn": {
+      "tl": "Naitabi ko na ang ₱50",
+      "en": "I’ve set aside my ₱50"
+    },
+    "saved": {
+      "tl": "₱50 naitabi",
+      "en": "₱50 set aside"
+    },
+    "locked_week": {
+      "tl": "Bubukas pagkatapos ng nakaraang linggo",
+      "en": "Opens after the week before"
+    },
+    "play_scam": {
+      "tl": "Laruin: Scam ba ’to?",
+      "en": "Play: Scam ba ’to?"
+    },
+    "confirm_title": {
+      "tl": "Natala na ang ₱50 mo.",
+      "en": "Your ₱50 is in the tally."
+    },
+    "confirm_next": {
+      "tl": "Susunod: bukas na ang susunod na linggo. Puwede ka naming paalalahanan bago sumahod.",
+      "en": "Next: the next week is open. We can remind you before payday."
+    },
+    "confirm_last": {
+      "tl": "Tapos mo na ang apat na linggo! Pumili ng susunod mong hakbang sa ibaba.",
+      "en": "You finished all four weeks! Choose your next step below."
+    },
+    "remind": {
+      "tl": "Paalalahanan ako sa Messenger",
+      "en": "Remind me on Messenger"
+    },
+    "share_title": {
+      "tl": "I-share sa group chat",
+      "en": "Share in the group chat"
+    },
+    "copy": {
+      "tl": "Kopyahin",
+      "en": "Copy"
+    },
+    "copied": {
+      "tl": "Nakopya na. I-paste sa group chat.",
+      "en": "Copied. Paste it in your group chat."
+    },
+    "done_title": {
+      "tl": "Tapos na ang Unang Hakbang!",
+      "en": "Unang Hakbang done!"
+    },
+    "next_title": {
+      "tl": "Ano ang susunod mong hakbang?",
+      "en": "What’s your next step?"
+    },
+    "next_sub": {
+      "tl": "Lahat ng ito ay ayos. Ikaw ang bahala.",
+      "en": "All of these are fine. It’s up to you."
+    },
+    "n_habit": {
+      "tl": "Ituloy ang ₱50 kada linggo",
+      "en": "Keep the ₱50 a week"
+    },
+    "n_habit_d": {
+      "tl": "Libre. Nasa wallet mo pa rin.",
+      "en": "Free. Still in your own wallet."
+    },
+    "n_mp2": {
+      "tl": "Buksan ang Pag-IBIG MP2",
+      "en": "Open Pag-IBIG MP2"
+    },
+    "n_mp2_d": {
+      "tl": "Ipon na programa ng gobyerno.",
+      "en": "A government savings program."
+    },
+    "n_stories": {
+      "tl": "Basahin ang kwento ng KaNegosyo",
+      "en": "Read KaNegosyo stories"
+    },
+    "n_stories_d": {
+      "tl": "Kilalanin ang mga nanay na natutulungan.",
+      "en": "Meet the women the pool supports."
+    },
+    "n_kasosyo": {
+      "tl": "Alamin ang KaSosyo",
+      "en": "See how KaSosyo works"
+    },
+    "n_kasosyo_d": {
+      "tl": "Unang JVS na ₱10,000, kung handa ka na.",
+      "en": "A first ₱10,000 JVS, if you’re ready."
+    },
+    "before_title": {
+      "tl": "Bago ka magpasya: lahat ng bayad at panganib",
+      "en": "Before you decide: every fee and risk"
+    },
+    "f1": {
+      "tl": "Para sumali: ₱1,100 = ₱1,000 share capital + ₱100 na membership fee kada taon.",
+      "en": "To join: ₱1,100 = ₱1,000 share capital + ₱100 yearly membership fee."
+    },
+    "f2": {
+      "tl": "Ang ₱100 kada taon ay 1% ng ₱10,000, kaya mas malaki ang kagat nito sa maliit na halaga.",
+      "en": "₱100 a year is 1% of ₱10,000, so it takes a bigger bite out of small amounts."
+    },
+    "f3": {
+      "tl": "Unang JVS: ₱10,000. 2 taong holding period; 3% exit fee kung kukunin nang mas maaga.",
+      "en": "First JVS: ₱10,000. 2-year holding period; 3% exit fee if withdrawn earlier."
+    },
+    "f4": {
+      "tl": "Walang garantisadong kita. Puwedeng magbago ang kita, at may panganib ang bawat investment.",
+      "en": "Returns are not guaranteed. They can change, and every investment carries risk."
+    },
+    "f5": {
+      "tl": "Pagkasali, sasabihan ka namin sa bawat hakbang: natanggap ang bayad, ang login mo, at kapag tapos na ang term.",
+      "en": "After you join, we tell you at every step: payment received, your login, and when your term ends."
+    },
+    "before_cta": {
+      "tl": "Naiintindihan ko, ituloy",
+      "en": "I understand, continue"
+    },
+    "banner": {
+      "tl": "Hindi kailangan ng sobra · ₱50 challenge",
+      "en": "You don’t need extra · ₱50 challenge"
+    },
+    "scam_sub": {
+      "tl": "Limang alok. Legit o scam?",
+      "en": "Five offers. Legit or scam?"
+    },
+    "legit": {
+      "tl": "Legit",
+      "en": "Legit"
+    },
+    "scam": {
+      "tl": "Scam",
+      "en": "Scam"
+    },
+    "right": {
+      "tl": "Tama!",
+      "en": "Correct!"
+    },
+    "wrong": {
+      "tl": "Hindi tama.",
+      "en": "Not quite."
+    },
+    "next": {
+      "tl": "Susunod",
+      "en": "Next"
+    },
+    "rule": {
+      "tl": "Patakaran ni Sir Vince: kapag higit 12% kada taon ang pangako, babala na ’yan.",
+      "en": "Sir Vince’s rule: a promise above 12% a year is a warning sign."
+    },
+    "scam_done": {
+      "tl": "Natapos mo ang aralin 1.2, Scam ba ’to?",
+      "en": "You finished lesson 1.2, Scam ba ’to?"
+    },
+    "go_week1": {
+      "tl": "Ituloy sa Linggo 1",
+      "en": "Continue to Week 1"
+    },
+    "examples": {
+      "tl": "Halimbawa lang ang mga alok.",
+      "en": "These offers are made-up examples."
+    },
+    "o1": {
+      "tl": "“Kumita ng 30% kada buwan, garantisado!”",
+      "en": "“Earn 30% a month, guaranteed!”"
+    },
+    "o1_why": {
+      "tl": "Higit 12% kada taon, at “garantisado”: dalawang babala.",
+      "en": "Far above 12% a year, and “guaranteed”: two warning signs."
+    },
+    "o2": {
+      "tl": "“Pag-IBIG MP2: ipon ng gobyerno, 5 taon, nag-iiba ang kita bawat taon.”",
+      "en": "“Pag-IBIG MP2: government savings, 5 years, earnings vary each year.”"
+    },
+    "o2_why": {
+      "tl": "Programa ng gobyerno, malinaw ang termino, walang pangakong malaking kita.",
+      "en": "A government program with a clear term and no big promise."
+    },
+    "o3": {
+      "tl": "“Mag-invite ng 5 kaibigan at doble ang pera mo.”",
+      "en": "“Invite 5 friends and double your money.”"
+    },
+    "o3_why": {
+      "tl": "Galing sa recruit ang kita, hindi sa negosyo: pyramid ’yan.",
+      "en": "The money comes from recruits, not a business: that’s a pyramid."
+    },
+    "o4": {
+      "tl": "“Co-op na rehistrado sa CDA, may audited financial statements, walang garantiyang kita.”",
+      "en": "“A CDA-registered co-op with audited financial statements, no guaranteed returns.”"
+    },
+    "o4_why": {
+      "tl": "Rehistrado, may audit, at tapat na walang garantiya.",
+      "en": "Registered, audited, and honest that nothing is guaranteed."
+    },
+    "o5": {
+      "tl": "“Crypto app: mag-deposit ngayon, makaka-withdraw pagkatapos magbayad ng ‘verification fee’.”",
+      "en": "“Crypto app: deposit now, withdraw after paying a ‘verification fee’.”"
+    },
+    "o5_why": {
+      "tl": "Bayad para makuha ang sarili mong pera: klasikong scam.",
+      "en": "Paying to get your own money back: a classic scam."
+    },
+    "j1": {
+      "tl": "Ad",
+      "en": "Ad"
+    },
+    "j2": {
+      "tl": "Laro",
+      "en": "Play"
+    },
+    "j3": {
+      "tl": "Challenge",
+      "en": "Challenge"
+    },
+    "j4": {
+      "tl": "Susunod",
+      "en": "Next step"
+    },
+    "live_tag": {
+      "tl": "LIVE · Biyernes 8 PM",
+      "en": "LIVE · Friday 8 PM"
+    },
+    "live_head": {
+      "tl": "Lahat tayo nagsimula sa wala.",
+      "en": "We all started from zero."
+    },
+    "live_sub": {
+      "tl": "Sasagutin ni Sir Vince ang mga tanong na nahihiya kang itanong. Puwedeng anonymous.",
+      "en": "Sir Vince answers the questions you’re shy to ask. You can stay anonymous."
+    },
+    "live_btn": {
+      "tl": "Magtanong kay Sir Vince",
+      "en": "Ask Sir Vince"
+    },
+    "clip": {
+      "tl": "Panoorin si Sir Vince: “Lagpas 12% a year? Baka scam ’yan”",
+      "en": "Watch Sir Vince: “Over 12% a year? Could be a scam”"
+    }
+  },
+  "ad": {
+    "post": {
+      "tl": "Bea, ano’ng nasa isip mo?",
+      "en": "What’s on your mind, Bea?"
+    },
+    "spons": {
+      "tl": "Sponsored · Reel",
+      "en": "Sponsored · Reel"
+    },
+    "cap": {
+      "tl": "Pagdating ng sahod, hati na agad? Panoorin ’to.",
+      "en": "Pay split the day it arrives? Watch this."
+    },
+    "old": {
+      "tl": "“Wala akong sobra.”",
+      "en": "“I have nothing extra.”"
+    },
+    "big": {
+      "tl": "Hindi kailangan ng sobra.",
+      "en": "You don’t need extra."
+    },
+    "tap": {
+      "tl": "I-tap para panoorin",
+      "en": "Tap to watch"
+    },
+    "tapnext": {
+      "tl": "I-tap para sa susunod",
+      "en": "Tap for next"
+    },
+    "f0": {
+      "tl": "“Pagdating ng sahod, hati na agad.”",
+      "en": "“My pay is split the day it arrives.”"
+    },
+    "f0v": {
+      "tl": "Bea: Tuition, kuryente, gamot ni Nanay.",
+      "en": "Bea: Tuition, electricity, Mom’s medicine."
+    },
+    "f1": {
+      "tl": "“Wala akong sobra.”",
+      "en": "“I have nothing extra.”"
+    },
+    "f1v": {
+      "tl": "Bea: Kaya hindi ako nag-iipon.",
+      "en": "Bea: So I don’t save."
+    },
+    "f2": {
+      "tl": "“₱50 lang kada linggo. Sabay tayo?”",
+      "en": "“Just ₱50 a week. Do it with us?”"
+    },
+    "f2v": {
+      "tl": "Kaibigan: Sali ka na. Apat na linggo lang.",
+      "en": "Friend: Join us. Just four weeks."
+    },
+    "f3": {
+      "tl": "“Hindi kailangan ng sobra. Unang hakbang lang.”",
+      "en": "“You don’t need extra. Just a first step.”"
+    },
+    "f3v": {
+      "tl": "Sir Vince",
+      "en": "Sir Vince"
+    },
+    "end_sub": {
+      "tl": "4 na linggo · isang libreng aralin at ₱50 kada linggo · kasama ang barkada",
+      "en": "4 weeks · one free lesson and ₱50 a week · with your barkada"
+    },
+    "end_cta": {
+      "tl": "Sali sa challenge, libre",
+      "en": "Join the challenge, free"
+    },
+    "skip": {
+      "tl": "Laktawan, buksan ang app",
+      "en": "Skip, open the app"
+    },
+    "stand_in": {
+      "tl": "Stand-in na larawan mula sa SEDPI",
+      "en": "Stand-in SEDPI photos"
+    },
+    "like": {
+      "tl": "Like",
+      "en": "Like"
+    },
+    "comment": {
+      "tl": "Comment",
+      "en": "Comment"
+    },
+    "share": {
+      "tl": "Share",
+      "en": "Share"
     }
   }
 }
