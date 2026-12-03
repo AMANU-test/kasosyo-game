@@ -1,14 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import sizes from '../data/islands.json'
 import paths from '../data/town.json'
-import { Award, BookOpen, ExternalLink, Lock, Check, ClipboardCheck, Compass, HelpCircle, Info, MessageCircle, Play, Sprout, Store, UserPlus, Wallet, X, type LucideIcon } from 'lucide-react'
+import { Award, BookOpen, ExternalLink, Footprints, Lock, Check, Compass, HelpCircle, Info, MessageCircle, Mic, Newspaper, Play, ShieldCheck, Store, Tv, UserPlus, X, type LucideIcon } from 'lucide-react'
+import { DAYS } from '../data/lms'
 import { Link, useNavigate } from 'react-router-dom'
 import { Photo, Screen, SEXY, SexyBadge, TopBar, useMessenger } from '../components/ui'
 import { doneCount, lessons, nextLesson, thumb, units, type Unit } from '../data/syllabus'
 import { Video } from './Course'
 import { programs } from './About'
 import { stories } from './Dashboard'
-import { opened, peso, treeStage, useDemo, useT } from '../state'
+import { daysDone, opened, peso, treeStage, useDemo, useT } from '../state'
 
 const tile = { S: 'bg-[#00918f]', E: 'bg-[#8a5882]', X: 'bg-[#e0601f]', Y: 'bg-[#d4161d]' } as const
 
@@ -59,7 +60,7 @@ const block = 'pixel flex items-center justify-center font-extrabold active:tran
 // a step not done yet (or a programme not joined yet)
 const dark = 'bg-[#163a5c]'
 
-type Pop = { k: 'island' | 'learn' | 'join' | 'invest' | 'stories' | 'ask' | 'savings' } | { k: 'unit'; u: Unit } | { k: 'about'; id: 'kanegosyo' | 'kasosyo' }
+type Pop = { k: 'island' | 'learn' | 'join' | 'invest' | 'stories' | 'ask' | 'savings' | 'fees' | 'news' | 'mission' } | { k: 'unit'; u: Unit } | { k: 'about'; id: 'kanegosyo' | 'kasosyo' }
 
 /** The island card: pops up from the middle like a game window, with a red X in the corner. */
 function Popup({ title, logo, onClose, children }: { title: string; logo?: string; onClose: () => void; children: ReactNode }) {
@@ -87,10 +88,15 @@ function Popup({ title, logo, onClose, children }: { title: string; logo?: strin
 }
 
 /** Round side buttons, like the shortcuts beside a game arena. */
-function Side({ icon: Icon, label, onClick, colour }: { icon: LucideIcon; label: string; onClick: () => void; colour: string }) {
+function Side({ icon: Icon, label, onClick, colour, badge, dot, pulse }: { icon: LucideIcon; label: string; onClick: () => void; colour: string; badge?: string | number; dot?: boolean; pulse?: boolean }) {
   return (
     <button onClick={onClick} className="flex w-[58px] flex-col items-center gap-0.5 active:translate-y-0.5">
-      <span className={`grid size-12 place-items-center rounded-full border-[3px] border-[#ffcf02] text-white shadow-[0_0_0_2.5px_#000,0_4px_0_2px_rgb(0_0_0/.4)] ${colour}`}><Icon size={22} strokeWidth={2.4} /></span>
+      <span className={`relative grid size-12 place-items-center rounded-full border-[3px] border-[#ffcf02] text-white shadow-[0_0_0_2.5px_#000,0_4px_0_2px_rgb(0_0_0/.4)] ${colour}`}>
+        <Icon size={22} strokeWidth={2.4} />
+        {badge !== undefined && <span className="absolute -right-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full border-2 border-black bg-[#e8402e] px-1 text-[11px] font-extrabold">{badge}</span>}
+        {dot && <span className="absolute -right-0.5 -top-0.5 size-3.5 rounded-full border-2 border-black bg-[#e8402e]" />}
+        {pulse && <span className="absolute inset-0 animate-ping rounded-full border-2 border-[#e8402e]" />}
+      </span>
       <span className="pixel whitespace-nowrap bg-[#10263f] px-1.5 text-[10.5px] font-extrabold leading-tight text-white">{label}</span>
     </button>
   )
@@ -102,7 +108,7 @@ function Side({ icon: Icon, label, onClick, colour }: { icon: LucideIcon; label:
  */
 type Step = { at?: string; text: string; icon?: LucideIcon }
 
-function Tour({ steps, onDone }: { steps: Step[]; onDone: () => void }) {
+export function Tour({ steps, onDone }: { steps: Step[]; onDone: () => void }) {
   const { t } = useT()
   const [step, setStep] = useState(0)
   const [rect, setRect] = useState<DOMRect | null>(null)
@@ -110,8 +116,17 @@ function Tour({ steps, onDone }: { steps: Step[]; onDone: () => void }) {
   const cur = steps[step]
   useLayoutEffect(() => {
     // steps without a target explain something that happens later (a lesson, a quiz) in the middle of the screen
-    setRect(cur.at ? document.querySelector(`[data-tour="${cur.at}"]`)?.getBoundingClientRect() ?? null : null)
-    setFrame(document.querySelector('.fit')?.getBoundingClientRect() ?? null)
+    const el = cur.at ? document.querySelector(`[data-tour="${cur.at}"]`) : null
+    el?.scrollIntoView({ block: 'center' })
+    const measure = () => {
+      setRect(el?.getBoundingClientRect() ?? null)
+      setFrame(document.querySelector('.fit, [data-tour-frame]')?.getBoundingClientRect() ?? null)
+    }
+    measure()
+    // again after the scroll and the page's slide-in (0.32s) settle, so the spotlight lands on the real spot
+    const ids = [120, 400].map(ms => window.setTimeout(measure, ms))
+    window.addEventListener('resize', measure)
+    return () => { ids.forEach(window.clearTimeout); window.removeEventListener('resize', measure) }
   }, [cur])
   const last = step === steps.length - 1
   const next = () => (last ? onDone() : setStep(step + 1))
@@ -280,6 +295,21 @@ function Island({ name, logo, locked }: { name: keyof typeof sizes; logo: string
   )
 }
 
+/** Learning level: one level per three lessons, never tied to money. */
+export const LEVELS = ['side.lv1', 'side.lv2', 'side.lv3', 'side.lv4', 'side.lv5'] as const
+export const levelOf = (lessons: number) => ({ n: Math.min(Math.floor(lessons / 3), 4) + 1, into: (lessons % 3) / 3 })
+
+/** First-time Sir Vince guide for a screen: opens once (after the language question), can be replayed. */
+export function useGuide(id: string) {
+  const { state, set } = useDemo()
+  const [on, setOn] = useState(() => !state.toured.includes(id))
+  return {
+    open: on && state.langPicked,
+    show: () => setOn(true),
+    done: () => { setOn(false); if (!state.toured.includes(id)) set(s => ({ toured: [...s.toured, id] })) },
+  }
+}
+
 export default function Hakbang() {
   const { state } = useDemo()
   const { t, tx } = useT()
@@ -303,6 +333,7 @@ export default function Hakbang() {
   const stage = treeStage(state)
   const done = doneCount(state.lessonsDone)
   const lesson = nextLesson(state.lessonsDone)
+  const today = DAYS.find(d => !state.lessonsDone.includes(d.lesson))
   const place = places[at]
   const open3 = opened(state)
   const locked = (place.id === 'kanegosyo' || place.id === 'kasosyo') && !open3
@@ -312,40 +343,50 @@ export default function Hakbang() {
 
   // One action per island. Progress only where there is something real to count.
   const action: { to: string; label: string; sheet?: boolean } = {
-    sedpi: { to: '/aralin', label: t('arena.tour'), sheet: true },
-    usapang: { to: '/hamon', label: t('hamon.title') },
+    sedpi: { to: '/hamon', label: t('lx.start_hakbang') },
+    usapang: { to: `/aralin/${lesson.id}`, label: t('arena.continue') },
     kanegosyo: { to: '/about/kanegosyo', label: t('arena.how') },
-    kasosyo: stage >= 3 ? { to: '/invest', label: t('hakbang.plan_first_jvs') } : { to: '/sumali', label: t('hakbang.hero_join') },
+    kasosyo: stage >= 3 ? { to: '/invest', label: t('hakbang.plan_first_jvs') } : { to: '/sumali', label: t('lx.kasosyo_cta') },
   }[place.id]
   const video = { sedpi: 'TP02AggWXGo', usapang: units[0].lessons[0].video, kanegosyo: '3tuHx6yZlEM', kasosyo: 'mwtleYBpgZs' }[place.id]
   const open = () => { setPop({ k: 'island' }); if (place.id === 'sedpi') set({ watched: true }) }
   const go = () => (action.sheet ? open() : nav(action.to))
-  const steps = [state.watched, done > 0, stage >= 3, stage >= 4]
+  const steps = [state.watched, state.lessonsDone.length > 1, state.rsvp.length > 0, daysDone(state) >= 7]
+  // KaNegosyo and KaSosyo show learning milestones, not money
+  const kn = ['3-1', '3-2', '3-3'].filter(l => state.lessonsDone.includes(l)).length
+  const ks = [daysDone(state) >= 7, state.lessonsDone.includes('4-2'), stage >= 3].filter(Boolean).length
+  const lv = levelOf(state.lessonsDone.length)
   const bar = {
     sedpi: { value: steps.filter(Boolean).length / 4, left: t('arena.steps'), right: `${steps.filter(Boolean).length}/4` },
-    usapang: { value: state.saved.length / 4, left: t('hamon.title'), right: `${peso(state.saved.length * 50)} / ${peso(200)}` },
+    usapang: { value: daysDone(state) / 7, left: t('hamon.title'), right: `${daysDone(state)} / 7` },
     // KaNegosyo and KaSosyo grow in four steps: start, learn, join, invest
-    kanegosyo: { value: (stage - 1) / 3, left: t('arena.grows'), right: `${t('arena.stage')} ${stage}/4` },
-    kasosyo: { value: (stage - 1) / 3, left: t(`hakbang.stage_${stage}`), right: t('arena.goal') },
+    kanegosyo: { value: kn / 3, left: t('side.kn_bar'), right: `${kn}/3` },
+    kasosyo: { value: ks / 3, left: t('side.ks_bar'), right: `${ks}/3` },
   }[place.id]
-  const tiles: Record<'sedpi' | 'kanegosyo' | 'kasosyo', { colour: string; items: TileItem[] }> = {
+  const tiles: Record<(typeof places)[number]['id'], { colour: string; items: TileItem[] }> = {
     sedpi: { colour: 'bg-[#00918f]', items: [
       { icon: Play, label: t('arena.watch'), run: open, done: steps[0] },
-      { icon: BookOpen, label: t('arena.learn'), run: () => fly('usapang'), done: steps[1] },
-      { icon: UserPlus, label: t('arena.join'), run: () => fly('kanegosyo'), done: steps[2] },
-      { icon: Sprout, label: t('arena.invest'), run: () => fly('kasosyo'), done: steps[3] },
+      { icon: BookOpen, label: t('arena.learn'), to: '/learn', done: steps[1] },
+      { icon: Tv, label: t('lx.t_talks'), to: '/talks', done: steps[2] },
+      { icon: Compass, label: t('lx.t_programs'), run: () => fly('kanegosyo'), done: steps[3] },
+    ] },
+    usapang: { colour: 'bg-[#274b7f]', items: [
+      { icon: Footprints, label: t('lx.t_hakbang'), to: '/hamon', done: daysDone(state) >= 7 },
+      { icon: BookOpen, label: t('lx.t_topics'), to: '/learn' },
+      { icon: Tv, label: t('lx.t_talks'), to: '/talks' },
+      { icon: Award, label: t('lx.t_progress'), to: '/progress' },
     ] },
     kanegosyo: { colour: open3 ? 'bg-[#d4161d]' : dark, items: [
       { icon: Info, label: t('arena.how_short'), run: () => setPop({ k: 'about', id: 'kanegosyo' }) },
       { icon: Store, label: t('arena.stories'), run: () => setPop({ k: 'stories' }) },
+      { icon: BookOpen, label: t('lx.t_lesson'), to: '/aralin/3-3', done: state.lessonsDone.includes('3-3') },
       { icon: MessageCircle, label: t('arena.ask'), run: () => setPop({ k: 'ask' }) },
-      { icon: UserPlus, label: t('arena.join'), run: () => setPop({ k: 'join' }) },
     ] },
     kasosyo: { colour: open3 ? 'bg-[#2e7d32]' : dark, items: [
       { icon: Info, label: t('arena.about'), run: () => setPop({ k: 'about', id: 'kasosyo' }) },
-      { icon: UserPlus, label: t('arena.join'), run: () => setPop({ k: 'join' }), done: stage >= 3 },
-      { icon: Sprout, label: t('arena.first_jvs'), run: () => setPop({ k: 'invest' }), done: stage >= 4 },
-      { icon: Wallet, label: t('arena.savings'), run: () => setPop({ k: 'savings' }) },
+      { icon: ShieldCheck, label: t('lx.t_fees'), run: () => setPop({ k: 'fees' }) },
+      { icon: BookOpen, label: t('lx.t_lesson'), to: '/aralin/4-2', done: state.lessonsDone.includes('4-2') },
+      { icon: UserPlus, label: t('lx.t_seminar'), run: () => setPop({ k: 'join' }), done: stage >= 3 },
     ] },
   }
 
@@ -385,19 +426,31 @@ export default function Hakbang() {
           )
         })}
         {[-1, 1].map(d => (
-          <button key={d} onClick={() => turn(d)} aria-label={t(d < 0 ? 'arena.prev' : 'arena.more')} className={`absolute top-1/2 z-20 grid size-12 -translate-y-1/2 place-items-center ${d < 0 ? 'left-1' : 'right-1'}`}>
+          <button key={d} onClick={() => turn(d)} aria-label={t(d < 0 ? 'arena.prev' : 'arena.more')} className={`absolute top-[74%] z-20 grid size-12 -translate-y-1/2 place-items-center ${d < 0 ? 'left-1' : 'right-1'}`}>
             {/* the outline sits on a wrapper: a filter on the clipped triangle itself would be clipped away */}
             <span className={`nudge block [filter:drop-shadow(0_0_1px_#10263f)_drop-shadow(0_0_1px_#10263f)_drop-shadow(0_0_1px_#10263f)_drop-shadow(0_3px_0_rgb(0_0_0/.4))] ${d < 0 ? 'nudge-left' : ''}`}>
               <span className={`block h-10 w-7 bg-white ${d < 0 ? '[clip-path:polygon(100%_0,0_50%,100%_100%)]' : '[clip-path:polygon(0_0,100%_50%,0_100%)]'}`} />
             </span>
           </button>
         ))}
-        {/* the big idea, always one tap from the challenge */}
-        <Link to="/hamon" className={`${block} absolute left-1.5 top-2 z-20 max-w-[62%] bg-[#ffb31a] px-3 py-1.5 text-left text-[12.5px] leading-tight text-[#14294a]`}>{t('hamon.banner')}</Link>
+        {/* top-left: who you are and your learning level; opens Me */}
+        <div className="absolute left-1.5 top-2 z-20 flex flex-col items-start gap-2">
+          <button onClick={() => nav('/progress')} className={`${block} gap-2 bg-[#10263f] py-1 pl-1 pr-3 text-left text-white`}>
+            <img src={`${import.meta.env.BASE_URL}photos/mark-me.svg`} alt="" className="size-9 rounded-md bg-[#fdf3dc] p-0.5" />
+            <span className="leading-tight">
+              <span className="block text-[13px] font-extrabold">Bea · {t('side.level')} {lv.n}</span>
+              <span className="block text-[11px] text-[#ffcf02]">{t(LEVELS[lv.n - 1])}</span>
+              <span className="mt-0.5 block h-1.5 w-24 border border-black bg-black/40"><span className="block h-full bg-[#7ed321]" style={{ width: `${lv.into * 100}%` }} /></span>
+            </span>
+          </button>
+          <Side icon={Newspaper} label={t('side.news')} colour="bg-[#c4521a]" dot onClick={() => setPop({ k: 'news' })} />
+          <Side icon={MessageCircle} label={t('arena.side_ask')} colour="bg-[#8a5882]" onClick={() => setPop({ k: 'ask' })} />
+        </div>
         {/* shortcuts stacked in the top-right corner of the sky */}
         <div className="absolute right-1.5 top-2 z-20 flex flex-col gap-2">
           <Side icon={HelpCircle} label={t('arena.side_guide')} colour="bg-[#00918f]" onClick={() => setTouring(true)} />
-          <Side icon={MessageCircle} label={t('arena.side_ask')} colour="bg-[#8a5882]" onClick={() => setPop({ k: 'ask' })} />
+          <Side icon={Footprints} label={t('side.missions')} colour="bg-[#274b7f]" badge={today ? DAYS.indexOf(today) + 1 : undefined} onClick={() => setPop({ k: 'mission' })} />
+          <Side icon={Tv} label={t('side.live')} colour="bg-[#c8321f]" pulse onClick={() => nav('/talks')} />
         </div>
       </section>
 
@@ -414,14 +467,7 @@ export default function Hakbang() {
             <div className="h-full bg-[#7ed321]" style={{ width: `${bar.value * 100}%` }} />
           </div>
         </div>
-        {place.id === 'usapang' ? (
-          // the same SEXY badges as on the lessons screen; tap one for its lessons
-          <div className="w-full" aria-label={t('hakbang.badges_title')}>
-            <Badges onPick={u => setPop({ k: 'unit', u })} />
-          </div>
-        ) : (
-          <Tiles {...tiles[place.id]} />
-        )}
+        <Tiles {...tiles[place.id]} />
         <button onClick={go} data-tour={5} className={`${block} min-h-12 w-full max-w-[300px] gap-2 bg-[#ffb31a] text-[17px] text-[#14294a] no-ink`}>
           {action.sheet && <Play size={16} fill="currentColor" />} {action.label}
         </button>
@@ -431,17 +477,7 @@ export default function Hakbang() {
         <Tour
           key={place.id}
           onDone={() => { setTouring(false); if (!state.guided) set({ guided: true }) }}
-          steps={place.id === 'usapang' ? [
-            { at: '0', text: t('arena.t_usapang_0') },
-            { at: 'bar', text: t('arena.tu_bar') },
-            { at: '1', text: t('arena.tu_badges') },
-            { icon: Play, text: t('arena.tu_video') },
-            { icon: BookOpen, text: t('arena.tu_points') },
-            { icon: ClipboardCheck, text: t('arena.tu_practice') },
-            { icon: Award, text: t('arena.tu_quiz') },
-            { at: '5', text: t('arena.tu_continue') },
-            { icon: Sprout, text: t('arena.tu_join') },
-          ] : [0, 1, 2, 3, 4, 5].map(n => ({ at: String(n), text: t(`arena.t_${place.id}_${n}` as 'arena.t_sedpi_0') }))}
+          steps={[0, 1, 2, 3, 4, 5].map(n => ({ at: String(n), text: t(`arena.t_${place.id}_${n}` as 'arena.t_sedpi_0') }))}
         />
       )}
       {pop && (() => {
@@ -462,6 +498,12 @@ export default function Hakbang() {
                 </div>
               )}
               <p className="px-5 pt-3 text-[15px] leading-relaxed">{place.id === 'sedpi' ? t('hakbang.hero_overview') : t(`about.${place.id}_line` as 'about.usapang_line')}</p>
+              {(place.id === 'kanegosyo' || place.id === 'kasosyo') && (
+                <div className="mx-4 mt-3 flex items-end gap-2">
+                  <span className="sprite-still block h-[54px] w-[42px] shrink-0" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}town/vince.png)` }} />
+                  <p className="pixel flex-1 bg-white p-3 text-[14px] font-semibold leading-snug"><span className="block text-[11px] font-extrabold uppercase text-[#00918f]">Sir Vince</span>{t('lx.island_handover')}</p>
+                </div>
+              )}
               <button onClick={() => { close(); setTouring(true) }} className={`${block} mx-4 mt-4 min-h-12 w-[calc(100%-32px)] gap-2 bg-[#00918f] text-[16px] text-white`}>
                 <Compass size={18} /> {t('arena.show_around')}
               </button>
@@ -614,6 +656,59 @@ export default function Hakbang() {
               <h3 className="px-5 pt-2 text-center text-[19px] font-extrabold">{t('hakbang.plan_first_jvs')}</h3>
               <p className="px-5 pt-1 text-center text-[14.5px] leading-relaxed">{t(stage >= 3 ? 'hakbang.plan_first_jvs_desc' : 'locked.body')}</p>
               {stage >= 3 ? cta(t('arena.first_jvs'), () => nav('/invest')) : cta(t('arena.join'), () => setPop({ k: 'join' }))}
+            </Popup>
+          )
+          case 'mission': {
+            const l = today && lessons.find(x => x.id === today.lesson)
+            return (
+              <Popup title={t('side.m_title')} onClose={close}>
+                {today && l ? (
+                  <>
+                    <div className="mx-4 mt-4 overflow-hidden rounded-xl border-2 border-black">
+                      <img src={thumb(l.video)} alt="" className="h-32 w-full object-cover" />
+                    </div>
+                    <p className="px-5 pt-3 text-[12px] font-extrabold uppercase tracking-wide text-[#00918f]">{t('side.m_day')} {DAYS.indexOf(today) + 1} / 7 · Unang Hakbang</p>
+                    <ol className="grid gap-2 px-4 pt-2">
+                      <li className="pixel flex items-start gap-3 bg-white p-3"><Play size={18} className="mt-0.5 shrink-0 text-[#274b7f]" /><span><span className="block text-[11.5px] font-bold uppercase text-muted">{t('side.m_lesson')}</span><span className="text-[14.5px] font-bold leading-snug">{tx(l.title)}</span></span></li>
+                      <li className="pixel flex items-start gap-3 bg-white p-3"><Footprints size={18} className="mt-0.5 shrink-0 text-[#00918f]" /><span><span className="block text-[11.5px] font-bold uppercase text-muted">{t('side.m_step')}</span><span className="text-[14.5px] font-bold leading-snug">{t(today.step)}</span></span></li>
+                    </ol>
+                    <p className="px-5 pt-3 text-[13px] leading-snug text-muted">{t('side.m_reward')}</p>
+                    {cta(t('side.m_go'), () => nav(`/aralin/${today.lesson}`))}
+                    <button onClick={close} className="mx-auto mt-2 block min-h-10 text-[13.5px] font-bold text-muted underline">{t('side.m_later')}</button>
+                  </>
+                ) : (
+                  <>
+                    <p className="px-5 pt-5 text-[15px] leading-relaxed">{t('side.m_alldone')}</p>
+                    {cta(t('side.m_browse'), () => nav('/learn'))}
+                  </>
+                )}
+              </Popup>
+            )
+          }
+          case 'news': return (
+            <Popup title={t('side.news_title')} onClose={close}>
+              <ul className="grid gap-2 px-4 pt-4">
+                {([['side.n1', '/talks'], ['side.n2', '/aralin/1-4'], ['side.n3', '/app/kwento'], ['side.n4', '/learn']] as const).map(([k, to]) => (
+                  <li key={k}>
+                    <button onClick={() => nav(to)} className="pixel flex w-full items-center gap-3 bg-white p-3 text-left">
+                      <Newspaper size={18} className="shrink-0 text-[#c4521a]" />
+                      <span className="flex-1 text-[14px] font-semibold leading-snug">{t(k)}</span>
+                      <span className="text-[12px] font-bold text-teal">{t('side.open')}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <p className="px-5 pt-2 text-[11.5px] text-muted">{t('side.news_note')}</p>
+            </Popup>
+          )
+          case 'fees': return (
+            <Popup title={t('hamon.before_title')} logo="mark-kasosyo.png" onClose={close}>
+              <ul className="grid gap-2 px-4 pt-4">
+                {(['f1', 'f2', 'f3', 'f4', 'f5'] as const).map(k => (
+                  <li key={k} className="pixel flex gap-2 bg-white p-3 text-[14px] leading-snug"><Check size={17} className="mt-0.5 shrink-0 text-[#00918f]" /> {t(`hamon.${k}`)}</li>
+                ))}
+              </ul>
+              {cta(t('lx.kasosyo_cta'), () => setPop({ k: 'join' }))}
             </Popup>
           )
           case 'savings': return (

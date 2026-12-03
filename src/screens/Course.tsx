@@ -4,7 +4,11 @@ import { Award, Check, ChevronDown, ChevronRight, ClipboardCheck, Play, X } from
 import { Button, Heading, LinkButton, ProgramHeader, Screen, SEXY, SexyBadge, GameScreen, TopBar } from '../components/ui'
 import { doneCount, lessonById, lessons, nextLesson, pointsIn, practiceIn, quizIn, thumb, units, type Question } from '../data/syllabus'
 import { useDemo, useT } from '../state'
-import { Badges } from './Hakbang'
+import { Badges, Tour, useGuide } from './Hakbang'
+import { DAYS, dayOf, topicOf } from '../data/lms'
+import { DaySheet, useDayDone } from './Challenge'
+import { BeaScenario, Checkpoint, Completion, RedFlags, SHOWCASE } from './Interactive'
+import { Footprints, MessageCircle } from 'lucide-react'
 
 /** A YouTube thumbnail that turns into the player when tapped, so nothing loads from YouTube's player until asked. */
 export const embed = (id: string) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1&playsinline=1`
@@ -186,58 +190,134 @@ function LessonBody({ id }: { id?: string }) {
   const lesson = lessonById(id)
   const { set } = useDemo()
   const { t, tx, lang } = useT()
-  const [params] = useSearchParams()
-  if (!lesson) return <Navigate to="/aralin" replace />
-  const after = lessons[lessons.indexOf(lesson) + 1]
-  const unitEnds = after?.unit.id !== lesson.unit.id
+  const [step, setStep] = useState(0)
+  if (!lesson) return <Navigate to="/learn" replace />
+  const course = topicOf(lesson.id)!
+  const at = course.lessons.indexOf(lesson.id)
+  const nextId = course.lessons[at + 1]
+  const day = dayOf(lesson.id)
   const pass = () => set(s => ({ lessonsDone: s.lessonsDone.includes(lesson.id) ? s.lessonsDone : [...s.lessonsDone, lesson.id] }))
+  const labels = ['lms.s_watch', 'lms.s_learn', 'lms.s_check', 'lms.s_do'] as const
+  const go = (n: number) => { setStep(n); window.scrollTo(0, 0) }
 
   return (
-    <GameScreen back="/aralin" title={tx(lesson.unit.title)}>
-      {params.get('from') === 'reel' && <p className="mx-4 mt-3 rounded-2xl bg-mangga-soft px-4 py-2.5 text-[13.5px] font-semibold">{t('lesson.from_reel')}</p>}
+    <GameScreen back={`/paksa/${course.id}`} title={t(course.title)} close="/learn">
+      <LessonGuide />
+      {/* four short steps, one at a time */}
+      <div data-tour="steps" className="px-4 pt-3">
+        <div className="flex gap-1">{labels.map((k, i) => <span key={k} className={`h-2 flex-1 rounded ${i <= step ? course.colour : 'bg-line'}`} />)}</div>
+        <div className="mt-1 flex justify-between text-[11.5px] font-bold text-muted">{labels.map((k, i) => <span key={k} className={i === step ? 'text-ink' : ''}>{t(k)}</span>)}</div>
+      </div>
 
-      <section className={`mx-3 mt-4 rounded-3xl p-3 text-white ${SEXY[lesson.unit.letter].color}`}>
-        <div className="flex items-center gap-2 px-1">
-          <p className="text-[12px] font-bold uppercase tracking-wide text-white/85">{t('course.unit')} {lesson.unit.id} · {lesson.id.replace('-', '.')}</p>
-        </div>
-        <h1 className="mt-1 px-1 text-[24px] font-extrabold leading-tight">{tx(lesson.title)}</h1>
-        <div className="mt-3"><Video id={lesson.video} title={`${t('course.watch')}: ${tx(lesson.title)}`} /></div>
+      <section className={`mx-3 mt-3 rounded-3xl p-3 text-white ${course.colour}`}>
+        <p className="px-1 text-[12px] font-bold uppercase tracking-wide text-white/85">{t('lms.lesson_n')} {at + 1} {t('lms.of')} {course.lessons.length}{day ? ` · ${t('lms.uh_tag')} ${DAYS.indexOf(day) + 1}` : ''}</p>
+        <h1 className="mt-1 px-1 text-[22px] font-extrabold leading-tight">{tx(lesson.title)}</h1>
+        {step === 0 && <div data-tour="video" className="mt-3"><Video id={lesson.video} title={`${t('course.watch')}: ${tx(lesson.title)}`} /></div>}
       </section>
 
-      <section className="px-5 pt-6">
-        <div className={`flex min-h-14 items-center rounded-2xl px-4 py-2.5 text-white shadow-sm ${SEXY[lesson.unit.letter].color}`}><h2 className="font-display text-[22px] font-extrabold leading-tight">{t('course.learn')}</h2></div>
-        <ol className="mt-3 grid gap-3">
-          {pointsIn(lesson, lang).map((p, i) => (
-            <li key={p} className="flex gap-3 text-[15px] leading-relaxed">
-              <span className={`grid size-7 shrink-0 place-items-center rounded-full text-[13px] font-bold text-white ${SEXY[lesson.unit.letter].color}`}>{i + 1}</span>
-              <span>{p}</span>
-            </li>
-          ))}
-        </ol>
-        {lesson.source && (
-          <a href={lesson.source} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-1 text-[14px] font-semibold text-teal underline underline-offset-4">
-            {t('course.read_more')} <ChevronRight size={16} />
-          </a>
-        )}
-      </section>
+      {step === 0 && (
+        <>
+          {SHOWCASE.has(lesson.id) && <Checkpoint />}
+          <div className="px-4 pb-8 pt-4"><Button full onClick={() => go(1)}>{t('lms.watched')}</Button></div>
+        </>
+      )}
 
-      <section className="mt-8 border-t-4 border-mangga bg-mangga-soft px-4 pb-8 pt-5">
-        <div className="mb-3 flex items-center gap-3">
-          <span className="stone grid size-12 shrink-0 place-items-center bg-mangga text-ink"><ClipboardCheck size={24} /></span>
-          <div>
-            <h2 className="text-[22px] font-extrabold leading-tight">{t('course.practice')}</h2>
-            <p className="text-[13px] text-muted">{t('course.practice_sub')}</p>
-          </div>
-        </div>
-        <Graded key={lang} questions={practiceIn(lesson, lang)} need={Math.ceil(lesson.practice.length * 0.75)} onPass={pass} badge={t('course.mastered')}>
-          {unitEnds
-            ? <LinkButton to={`/aralin/quiz/${lesson.unit.id}`} full>{t('course.unit_quiz')}</LinkButton>
-            : <LinkButton to={`/aralin/${after.id}`} full>{t('course.next_lesson')}: {tx(after.title)}</LinkButton>}
-          <LinkButton to="/aralin" variant="ghost" full>{t('course.all_lessons')}</LinkButton>
-        </Graded>
-        <p className="mt-3 text-center text-[12.5px] text-muted">{t('course.free_note')}</p>
-      </section>
+      {step === 1 && (
+        <>
+          <section className="px-4 pt-4">
+            <div data-tour="cards"><PointCards key={lang} points={pointsIn(lesson, lang)} colour={course.colour} /></div>
+            {lesson.source && (
+              <a href={lesson.source} target="_blank" rel="noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-1 text-[14px] font-semibold text-teal underline underline-offset-4">
+                {t('course.read_more')} <ChevronRight size={16} />
+              </a>
+            )}
+          </section>
+          {SHOWCASE.has(lesson.id) && <><BeaScenario /><RedFlags /></>}
+          <div className="px-4 pb-8 pt-5"><Button full onClick={() => go(2)}>{t('lms.to_check')}</Button></div>
+        </>
+      )}
+
+      {step === 2 && (
+        <section data-tour="practice" className="px-4 pb-8 pt-4">
+          <Graded key={lang} questions={practiceIn(lesson, lang)} need={Math.ceil(lesson.practice.length * 0.75)} onPass={pass} badge={t('course.mastered')}>
+            <Button full onClick={() => go(3)}>{t('lms.to_done')}</Button>
+          </Graded>
+        </section>
+      )}
+
+      {step === 3 && (
+        <>
+          <ApplyStep lessonId={lesson.id} />
+          <section className="px-4 pb-8">
+            <Completion lessonId={lesson.id} />
+            <div className="grid gap-2">
+              {nextId
+                ? <LinkButton to={`/aralin/${nextId}`} full>{t('lms.next_in_course')}: {tx(lessonById(nextId)!.title)}</LinkButton>
+                : <p className="text-center text-[15px] font-extrabold">{t('lms.course_done')}</p>}
+              <LinkButton to={`/paksa/${course.id}`} variant="ghost" full>{t('lms.back_course')}</LinkButton>
+            </div>
+          </section>
+        </>
+      )}
     </GameScreen>
+  )
+}
+
+/* ---------- Interactive lesson parts ---------- */
+
+function LessonGuide() {
+  const { t } = useT()
+  const guide = useGuide('lesson')
+  if (!guide.open) return null
+  return <Tour onDone={guide.done} steps={[{ at: 'steps', text: t('guide.lesson1') }, { at: 'video', text: t('guide.lesson2') }]} />
+}
+
+/** Key points one card at a time, so a video becomes a short guided lesson, not a transcript. */
+function PointCards({ points, colour }: { points: string[]; colour: string }) {
+  const { t } = useT()
+  const [i, setI] = useState(0)
+  const end = i >= points.length
+  return (
+    <div className="mt-3">
+      <div className="flex gap-1">{points.map((_, n) => <span key={n} className={`h-1.5 flex-1 rounded ${n <= i ? colour : 'bg-line'}`} />)}</div>
+      <div className="pixel mt-3 grid min-h-[150px] place-items-center bg-white p-5" aria-live="polite">
+        {end
+          ? <p className="text-center text-[16px] font-extrabold">{t('lms.cards_done')}</p>
+          : <p className="text-[17px] font-semibold leading-relaxed"><span className={`mr-2 inline-grid size-7 place-items-center rounded-full align-middle text-[13px] font-bold text-white ${colour}`}>{i + 1}</span>{points[i]}</p>}
+      </div>
+      <div className="mt-3 flex items-center justify-between gap-2">
+        <button disabled={i === 0} onClick={() => setI(i - 1)} className="min-h-11 rounded-full px-4 text-[14px] font-bold text-muted disabled:opacity-40">{t('lms.prev')}</button>
+        <span className="text-[12.5px] font-bold text-muted">{Math.min(i + 1, points.length)} {t('lms.card_of')} {points.length}</span>
+        <button disabled={end} onClick={() => setI(i + 1)} className={`min-h-11 rounded-full px-5 text-[14px] font-extrabold text-white disabled:opacity-40 ${colour}`}>{t('lms.next')}</button>
+      </div>
+    </div>
+  )
+}
+
+/** Ends a lesson with one small real-life step (when the lesson is a day of Unang Hakbang) and a way to ask. */
+function ApplyStep({ lessonId }: { lessonId: string }) {
+  const { state, toast } = useDemo()
+  const { t } = useT()
+  const { confirm, setConfirm, done } = useDayDone()
+  const day = dayOf(lessonId)
+  return (
+    <section className="px-4 pb-8 pt-5">
+      {day && (
+        <div data-tour="apply" className="pixel bg-[#ffcf02] p-4 text-[#14294a]">
+          <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-wide"><Footprints size={16} /> {t('lms.today')}</p>
+          <p className="mt-1 text-[16px] font-bold leading-snug">{t(day.step)}</p>
+          {state.saved.includes(day.id)
+            ? <p className="mt-3 font-extrabold">✓ {t('hamon.step_done')}</p>
+            : <div className="mt-3 grid grid-cols-[2fr_1fr] gap-2">
+                <button onClick={() => done(day.id)} className="min-h-12 rounded-lg bg-[#10263f] text-[15px] font-extrabold text-white">{t('lms.did_it')}</button>
+                <button onClick={() => toast(t('lx.later_toast'))} className="min-h-12 rounded-lg border-2 border-[#10263f] text-[14px] font-bold">{t('lx.later')}</button>
+              </div>}
+          <p className="mt-2 text-[12.5px]">{t('lx.step_note')}</p>
+        </div>
+      )}
+      <Link to="/talks#ask" className="mt-3 flex min-h-11 items-center justify-center gap-2 text-[14px] font-bold text-teal underline underline-offset-4"><MessageCircle size={17} /> {t('lms.ask_lesson')}</Link>
+      <DaySheet confirm={confirm} onClose={() => setConfirm(null)} />
+    </section>
   )
 }
 

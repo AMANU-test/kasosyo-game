@@ -12,6 +12,7 @@ import Compare from './screens/Compare'
 import Gallery from './screens/Gallery'
 import Challenge, { ScamGame } from './screens/Challenge'
 import Ad from './screens/Ad'
+import { LmsHome, Progress, Talks, TopicPage } from './screens/Learn'
 import { DesktopShell } from './components/DesktopShell'
 
 function ScrollTop() {
@@ -29,10 +30,14 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/ad" replace />} />
           <Route path="/ad" element={<Ad />} />
+          <Route path="/learn" element={<LmsHome />} />
+          <Route path="/paksa/:id" element={<TopicPage />} />
+          <Route path="/talks" element={<Talks />} />
+          <Route path="/progress" element={<Progress />} />
           <Route path="/hakbang" element={<Hakbang />} />
           <Route path="/hamon" element={<Challenge />} />
           <Route path="/scam" element={<ScamGame />} />
-          <Route path="/aralin" element={<Course />} />
+          <Route path="/aralin" element={<Navigate to="/learn" replace />} />
           <Route path="/aralin/:id" element={<LessonPage />} />
           <Route path="/aralin/quiz/:id" element={<UnitQuiz />} />
           <Route path="/about/:id" element={<About />} />

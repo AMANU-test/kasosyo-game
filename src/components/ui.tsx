@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ComponentType, type ReactNode } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { Bell, BookOpen, Check, ChevronLeft, ChevronRight, Lock, Menu, MessageCircle, RotateCcw, Sprout, X, Image as ImageIcon, type LucideProps } from 'lucide-react'
-import { copyText, DEMOS, demoOf, treeStage, useDemo, useT, type Demo } from '../state'
+import { Bell, BookOpen, Check, ChevronLeft, ChevronRight, Lock, Menu, MessageCircle, RotateCcw, Sprout, X, Image as ImageIcon, type LucideProps, Mic, Footprints, Award, Share2, Tv } from 'lucide-react'
+import { copyText, DEMOS, demoOf, opened, treeStage, useDemo, useT, type Demo } from '../state'
 import { photos, type PhotoSlot } from '../data/photos'
 
 /* ---------- Programme colours (from each logo) and section headings ---------- */
@@ -28,7 +28,7 @@ export function Heading({ children, tone = 'sedpi', right }: { children: ReactNo
 
 /** Phone-width column. On desktop it sits centred on a quiet backdrop. */
 /** The bottom tabs, left to right. Swiping moves one tab along this row. */
-export const TABS = ['/app/ako', '/app', '/hakbang', '/aralin', '/app/kwento'] as const
+export const TABS = ['/app', '/app/kwento', '/hakbang', '/learn', '/talks'] as const
 // which way the next tab slides in: 1 from the right, -1 from the left, 0 no slide (set just before navigating)
 let slide = 0
 function aim(to: string) {
@@ -54,6 +54,7 @@ export function Screen({ children, className = '', bare }: { children: ReactNode
   }
   return (
     <div
+      data-tour-frame
       className={`relative mx-auto flex min-h-dvh w-full max-w-[430px] touch-pan-y flex-col overflow-x-clip sky shadow-[0_0_0_1px_rgba(0,0,0,.04)] ${bare ? '[--tabs:0px]' : ''} ${className}`}
       onPointerDown={e => { start.current = { x: e.clientX, y: e.clientY } }}
       onPointerUp={e => swipe(e.clientX, e.clientY)}
@@ -71,14 +72,15 @@ export function Screen({ children, className = '', bare }: { children: ReactNode
  * Game window for the flows (lesson, quiz, sign-up, first JVS): the sky behind, the page inside a framed panel
  * that pops in, a navy title bar, and a red X back to Home. Same props as TopBar.
  */
-export function GameScreen({ children, title, back, right, close = '/hakbang' }: { children: ReactNode; title?: ReactNode; back?: string | true; right?: ReactNode; close?: string }) {
+export function GameScreen({ children, title, back, right, close = '/learn' }: { children: ReactNode; title?: ReactNode; back?: string | true; right?: ReactNode; close?: string }) {
   const nav = useNavigate()
   const { t } = useT()
   return (
-    <div className="arena-bg relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col">
+    <div data-tour-frame className="arena-bg relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col">
+      <TopBar />
       <div className="flex flex-1 flex-col px-2.5 pb-3 pt-4">
         <div className="window pixel relative flex flex-1 flex-col bg-paper">
-          <div className="sticky top-2.5 z-30 flex min-h-14 items-center gap-1 border-b-[3px] border-black bg-[#10263f] py-1 pl-1 pr-12 text-white">
+          <div className="sticky top-14 z-20 flex min-h-14 items-center gap-1 border-b-[3px] border-black bg-[#10263f] py-1 pl-1 pr-12 text-white">
             {back && (
               <button aria-label={t('ui.back')} onClick={() => (back === true ? nav(-1) : nav(back))} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-white/15">
                 <ChevronLeft size={22} />
@@ -232,23 +234,22 @@ export function SettingsLink() {
 export function TabBar() {
   const { t } = useT()
   const { state } = useDemo()
-  const locked = treeStage(state) < 3
-  const tabs = [
-    { to: TABS[0], label: t('ui.tab_me'), logo: 'mark-me.svg', end: false },
-    { to: TABS[1], label: t('ui.tab_invest'), logo: 'mark-kasosyo.png', end: true, locked },
+  const tabs: { to: string; label: string; logo?: string; icon?: typeof Mic; end: boolean; locked?: boolean; live?: boolean }[] = [
+    { to: TABS[0], label: t('side.tab_kasosyo'), logo: 'mark-kasosyo.png', end: true, locked: !opened(state) },
+    { to: TABS[1], label: t('side.tab_kanegosyo'), logo: 'mark-kanegosyo.png', end: true },
     { to: TABS[2], label: t('ui.tab_home'), logo: 'mark-home.svg', end: true },
-    { to: TABS[3], label: t('ui.tab_lessons'), logo: 'mark-usapang.png', end: false },
-    { to: TABS[4], label: t('ui.tab_stories'), logo: 'mark-kanegosyo.png', end: false },
+    { to: TABS[3], label: 'Usapang Pera', logo: 'mark-usapang.png', end: false },
+    { to: TABS[4], label: t('side.tab_live'), icon: Tv, end: true, live: true },
   ]
   return (
-    <nav className="sticky bottom-0 z-20 mt-auto grid h-[63px] box-content grid-cols-5 bg-[#10263f] pb-[env(safe-area-inset-bottom)]" aria-label="Main">
+    <nav data-tour="tabs" className="sticky bottom-0 z-20 mt-auto grid h-[63px] box-content grid-cols-5 bg-[#10263f] pb-[env(safe-area-inset-bottom)]" aria-label="Main">
       {tabs.map((tab, i) => (
         <NavLink key={tab.to} to={tab.to} end={tab.end} onClick={() => aim(tab.to)}
           className={({ isActive }) => `flex flex-col items-center justify-end gap-0.5 border-r border-white/10 pb-1.5 text-[10.5px] font-bold leading-tight ${isActive ? 'bg-[#2470a8] text-white' : 'text-white/75'}`}>
           {({ isActive }) => (<>
             <span className={`transition-transform duration-300 ${isActive ? '-translate-y-2 scale-[1.3]' : ''}`}>
               <span className="bob relative grid h-8 w-12 place-items-center" style={{ animationDelay: `${i * 0.25}s` }}>
-                <img src={`${import.meta.env.BASE_URL}photos/${tab.logo}`} alt="" className={`h-[30px] w-auto ${tab.locked ? 'opacity-80 grayscale brightness-150' : ''}`} />
+                {tab.icon ? <span className="relative"><tab.icon size={28} strokeWidth={2.2} className="text-white" />{tab.live && <span className="absolute -right-3 -top-1.5 rounded bg-[#dc2626] px-1 text-[8.5px] font-extrabold leading-tight text-white ring-2 ring-[#10263f]">LIVE</span>}</span> : <img src={`${import.meta.env.BASE_URL}photos/${tab.logo}`} alt="" className={`h-[30px] w-auto ${tab.locked ? 'opacity-80 grayscale brightness-150' : ''}`} />}
                 {tab.locked && <Lock size={13} strokeWidth={2.6} className="absolute -bottom-0.5 right-0 rounded-full bg-ink p-0.5 text-white" />}
               </span>
             </span>
@@ -557,5 +558,17 @@ export function Checkbox({ checked, onChange, children }: { checked: boolean; on
       </span>
       <span className="text-[14.5px] leading-snug">{children}</span>
     </label>
+  )
+}
+
+/** Copies a short share text for Messenger or Facebook and confirms it. Used at the end of every mission. */
+export function ShareButton({ text, className = '' }: { text: string; className?: string }) {
+  const { toast } = useDemo()
+  const { t } = useT()
+  return (
+    <button onClick={() => { navigator.clipboard?.writeText(text); toast(t('hamon.copied')) }}
+      className={`pixel inline-flex min-h-11 items-center justify-center gap-2 bg-[#ffb31a] px-4 text-[14px] font-extrabold text-[#14294a] ${className}`}>
+      <Share2 size={16} /> {t('side.share')}
+    </button>
   )
 }

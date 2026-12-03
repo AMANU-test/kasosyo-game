@@ -1,3 +1,4 @@
+import { NewsCard } from '../components/NewsCard'
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
@@ -167,11 +168,19 @@ export const stories = [
 ] as const satisfies readonly { video: string; title: CopyKey }[]
 
 export function Kwento() {
+  const nav = useNavigate()
   const { state, toast } = useDemo()
   const { t, tx } = useT()
     return (
     <Screen>
       <AppHeader />
+      <section className="px-4 pt-4">
+        <p className="mb-2 text-[13px] font-extrabold uppercase tracking-wide text-muted">{t('side.news_head')}</p>
+        <div className="flex gap-2">
+          <NewsCard img="vince-forum.jpg" pill={t('side.pill_live')} pillTone="live" title={t('lms.talk1')} onClick={() => nav('/talks')} />
+          <NewsCard video="crp5M7FAqEY" pill={t('side.pill_new')} pillTone="new" title={t('side.new_lesson')} onClick={() => nav('/aralin/1-4')} />
+        </div>
+      </section>
       <ProgramHeader colour="bg-[#d4161d]" title="KaNegosyo" sub={t('about.kanegosyo_title')}
         label={`${t('dashboard.stat_partners')} ${t('dashboard.stat_partners_label')}`} to="/about/kanegosyo" action={t('arena.how')} />
 
