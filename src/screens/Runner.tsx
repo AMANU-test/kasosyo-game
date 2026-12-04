@@ -4,7 +4,6 @@ import { Lightbulb, RotateCcw, Volume2, X } from 'lucide-react'
 import { LangToggle } from '../components/ui'
 import { useT, type CopyKey } from '../state'
 import { JourneySteps } from './Challenge'
-import { Tour, useGuide } from './Hakbang'
 import type { SceneState } from './runnerScene'
 
 // One gate pair per money choice. Gates are the same colour, so the right answer isn't given away,
@@ -24,7 +23,6 @@ const START = 5
 /** "Takbo, Bea!": the playable ad. A gate runner where each gate pair is one money choice. */
 export default function Runner() {
   const { t } = useT()
-  const guide = useGuide('scam')
   const [phase, setPhase] = useState<'intro' | 'run' | 'end'>('intro')
   const [now, setNow] = useState(0)
   const [x, setX] = useState(0) // -1 (left) .. 1 (right)
@@ -105,7 +103,6 @@ export default function Runner() {
   return (
     <div data-tour-frame className="relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col bg-black text-ink">
       <style>{`@keyframes runFloat{0%{opacity:0;transform:translate(-50%,0)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-44px)}}.run-float{animation:runFloat 1.4s ease-out forwards}@keyframes adFade{from{opacity:0}to{opacity:1}}.ad-fade{animation:adFade .8s ease-out both}@keyframes adUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}.ad-up{animation:adUp .6s .35s ease-out both}`}</style>
-      {guide.open && phase === 'intro' && <Tour onDone={guide.done} steps={[{ at: 'lane', text: t('guide.scam1') }, { at: 'startbtn', text: t('guide.scam2') }]} />}
       <div className="flex flex-wrap items-center justify-between gap-2 bg-[#10263f] px-3 py-2">
         <JourneySteps at={1} />
         <LangToggle />
@@ -124,7 +121,7 @@ export default function Runner() {
         <span className="absolute left-2.5 top-2.5 grid size-8 place-items-center rounded-full bg-black/35 text-white"><Volume2 size={16} /></span>
         <div className="absolute right-2.5 top-2.5 z-20 flex items-center gap-1.5">
           {phase === 'run' && <span className="rounded-full bg-black/45 px-3 py-1 text-[12px] font-semibold text-white">{t('run.secs').replace('{s}', String(left))}</span>}
-          <Link to="/learn" aria-label={t('run.close')} className="grid size-8 place-items-center rounded-full bg-black/45 text-white"><X size={17} strokeWidth={2.5} /></Link>
+          <Link to="/hakbang" aria-label={t('run.close')} className="grid size-8 place-items-center rounded-full bg-black/45 text-white"><X size={17} strokeWidth={2.5} /></Link>
         </div>
 
         {/* counter and gate progress */}
@@ -169,7 +166,7 @@ export default function Runner() {
           <div className="absolute inset-x-0 bottom-0 flex items-center gap-2.5 bg-white px-3 py-2.5">
             <img src={icon} alt="" className="size-10 shrink-0 rounded-lg border border-line object-contain" />
             <div className="min-w-0 flex-1"><p className="text-[14px] font-bold leading-tight">Usapang Pera</p><p className="truncate text-[11.5px] text-muted">{t('run.free')}</p></div>
-            <Link to="/learn" className={install}>{t('run.install')}</Link>
+            <Link to="/hakbang" className={install}>{t('run.install')}</Link>
             <span className="absolute bottom-0.5 left-1 rounded-sm border border-line px-1 text-[9px] font-bold text-muted">Ad</span>
           </div>
         )}
@@ -184,7 +181,7 @@ export default function Runner() {
               <p className="mt-2 rounded-full bg-[#fff6d6] px-3 py-1 text-[13px] font-extrabold"><Lightbulb size={14} strokeWidth={3} className="mr-1 inline text-[#e0a800]" />{t('run.meter')}: {count}</p>
               <p className="mt-1 text-[15px] font-bold leading-snug">{t('run.rule')}</p>
               <p className="text-[13px] leading-snug text-muted">{t('run.end_sub')}</p>
-              <Link to="/learn" className={`${install} mt-3 min-h-12 w-full text-[15px]`}>{t('run.install')}</Link>
+              <Link to="/hakbang" className={`${install} mt-3 min-h-12 w-full text-[15px]`}>{t('run.install')}</Link>
               <button onClick={start} className="mt-1 flex min-h-10 items-center gap-1.5 text-[13px] font-bold text-muted"><RotateCcw size={14} /> {t('run.again')}</button>
             </div>
           </div>

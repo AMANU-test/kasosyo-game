@@ -49,20 +49,20 @@
       "en": "A 30-second Facebook Reel answers “Wala akong sobra” (I have nothing extra) and invites viewers to a free challenge."
     },
     "j2": {
-      "tl": "Laro: Takbo, Bea!",
-      "en": "Play: Run, Bea!"
+      "tl": "Laro: playable ad",
+      "en": "Play: the playable ad"
     },
     "j2n": {
-      "tl": "Playable ad na runner game: pumili ng tamang gate sa bawat tanong sa pera, iwasan ang “×2 GUARANTEED” na scam, saka subukan ang unang aralin.",
-      "en": "A runner-style playable ad: pick the right gate at each money question, dodge the “×2 GUARANTEED” scam, then try the first lesson."
+      "tl": "20-segundong runner game sa loob mismo ng ad: pumili ng tamang gate sa bawat tanong sa pera, iwasan ang “×2 GUARANTEED” na scam, saka buksan ang app.",
+      "en": "A 20-second runner game inside the ad itself: pick the right gate at each money question, dodge the “×2 GUARANTEED” scam, then open the app."
     },
     "j3": {
-      "tl": "App: aralin, usapan, Unang Hakbang",
-      "en": "App: lessons, talks, Unang Hakbang"
+      "tl": "App: SEDPI, tapos Usapang Pera",
+      "en": "App: SEDPI first, then Usapang Pera"
     },
     "j3n": {
-      "tl": "Mobile-first na LMS: inaayos ang archive sa mga paksa, may “Simulan dito,” paghahanap, live na usapan, at interactive na aralin na may maliit na hakbang.",
-      "en": "A mobile-first LMS: the archive sorted into topic paths, a “Start here” path, search, live talks, and interactive lessons that end in one small step."
+      "tl": "Bubukas sa SEDPI home at sa welcome ni Sir Vince, saka sa Usapang Pera: mga paksa, “Simulan dito,” live na usapan, at 3-minutong aralin kung saan ang check ay maikling kwento na may pagpipilian.",
+      "en": "Opens on SEDPI's home and Sir Vince's welcome, then Usapang Pera: topic paths, a “Start here” path, live talks, and 3-minute lessons where each check is a short story with choices."
     },
     "j4": {
       "tl": "Susunod: ikaw ang pipili",
@@ -2921,8 +2921,8 @@
       "en": "Usapang Pera’s free class on your phone: short lessons, live talks, and one lesson a week."
     },
     "end_cta": {
-      "tl": "Laruin: Takbo, Bea!",
-      "en": "Play: Run, Bea!"
+      "tl": "Laruin ang Pera Run",
+      "en": "Play Money Run"
     },
     "skip": {
       "tl": "Laktawan, buksan ang app",
@@ -3353,8 +3353,8 @@
       "en": "Down here: KaSosyo, KaNegosyo, Home in the middle, Usapang Pera, and Live."
     },
     "lesson1": {
-      "tl": "Bawat aralin: apat na maikling hakbang. Panoorin, tandaan, sagutan, gawin.",
-      "en": "Every lesson: four short steps. Watch, remember, check, do."
+      "tl": "Bawat aralin: apat na maikling hakbang. Panoorin, kwento, tandaan, gawin.",
+      "en": "Every lesson: four short steps. Watch, story, remember, do."
     },
     "lesson2": {
       "tl": "Panoorin muna ang maikling video, saka pindutin ang “Napanood ko na.”",
@@ -3939,8 +3939,8 @@
   },
   "run": {
     "title": {
-      "tl": "Takbo, Bea!",
-      "en": "Run, Bea!"
+      "tl": "Pera Run",
+      "en": "Money Run"
     },
     "sub": {
       "tl": "Pumili ng tamang gate sa bawat tanong. 20 segundo lang.",
@@ -4071,8 +4071,8 @@
       "en": "Play again"
     },
     "share": {
-      "tl": "Nakakuha ako ng {s} na kaalaman sa “Takbo, Bea!” ng Usapang Pera. Subukan mo! Hindi kailangan ng sobra.",
-      "en": "I got {s} know-how on Usapang Pera’s “Run, Bea!” Try it! You don’t need extra."
+      "tl": "Nakakuha ako ng {s} na kaalaman sa “Pera Run” ng Usapang Pera. Subukan mo! Hindi kailangan ng sobra.",
+      "en": "I got {s} know-how on Usapang Pera’s “Money Run.” Try it! You don’t need extra."
     },
     "note": {
       "tl": "Playable ad ng Usapang Pera. Halimbawang sitwasyon lang.",
@@ -4097,6 +4097,304 @@
     "close": {
       "tl": "Isara ang ad",
       "en": "Close ad"
+    }
+  },
+  "vn": {
+    "label": {
+      "tl": "Kwento ni Bea",
+      "en": "Bea's story"
+    },
+    "next": {
+      "tl": "Tuloy",
+      "en": "Next"
+    },
+    "ask": {
+      "tl": "Ano ang gagawin ni Bea?",
+      "en": "What should Bea do?"
+    },
+    "good": {
+      "tl": "Magandang desisyon",
+      "en": "Good call"
+    },
+    "bad": {
+      "tl": "Hmm, teka muna",
+      "en": "Hmm, wait"
+    },
+    "again": {
+      "tl": "Pumili ulit",
+      "en": "Pick again"
+    },
+    "skip": {
+      "tl": "Quiz na lang",
+      "en": "Skip to the quiz"
+    },
+    "host": {
+      "tl": "Sir Vince",
+      "en": "Sir Vince"
+    },
+    "lesson": {
+      "tl": "Aral",
+      "en": "Lesson"
+    },
+    "your_call": {
+      "tl": "Ikaw ang bahala",
+      "en": "Your call"
+    },
+    "continue": {
+      "tl": "Tuloy",
+      "en": "Continue"
+    },
+    "cleared": {
+      "tl": "Na-solve mo ang kwento ni Bea!",
+      "en": "You cleared Bea's story!"
+    },
+    "extra": {
+      "tl": "Dagdag na practice (optional)",
+      "en": "Extra practice (optional)"
+    },
+    "step": {
+      "tl": "Kwento",
+      "en": "Story"
+    },
+    "to_points": {
+      "tl": "Tuloy sa mga dapat tandaan",
+      "en": "Next: key points"
+    },
+    "to_do": {
+      "tl": "Tuloy sa isang maliit na hakbang",
+      "en": "Next: one small step"
+    }
+  },
+  "cases": {
+    "1-2": {
+      "lines": [
+        {
+          "who": "jun",
+          "pose": 1,
+          "tl": "Bea! Kumusta sa Riyadh? May sinalihan ako: 10% kada buwan ang kita, sigurado raw.",
+          "en": "Bea! How's Riyadh? I joined something: 10% a month, and they say it's sure."
+        },
+        {
+          "who": "jun",
+          "pose": 3,
+          "tl": "Na-payout na nga ako last week. Mag-invite ka lang ng tatlo, may bonus ka pa!",
+          "en": "I already got a payout last week. Invite three friends and you even get a bonus!"
+        },
+        {
+          "who": "bea",
+          "pose": 1,
+          "tl": "Hmm... pinaghirapan ko ang ipon na 'to. Ano'ng gagawin ko?",
+          "en": "Hmm... I worked hard for these savings. What do I do?"
+        }
+      ],
+      "choices": [
+        {
+          "good": false,
+          "tl": "Subukan muna nang maliit, tutal may payout na si Jun.",
+          "en": "Try a small amount first, since Jun already got a payout.",
+          "then": {
+            "tl": "Ang maagang payout ay puwedeng galing lang sa pera ng mas bagong miyembro. Hindi ito patunay na ligtas.",
+            "en": "An early payout can come from newer members' money. It doesn't prove it's safe."
+          }
+        },
+        {
+          "good": true,
+          "tl": "Itanong kung paano talaga kumikita ang pera at sino ang nagbabayad. Kapag walang malinaw na sagot, aalis siya.",
+          "en": "Ask exactly how the money is earned and who pays for it. No clear answer, she walks away.",
+          "then": {
+            "tl": "Tama. Ang \"10% kada buwan\" ay senyales na lumayo. At ang kumikita sa pag-recruit ay hindi tunay na negosyo.",
+            "en": "Right. \"10% a month\" is a sign to walk away. And earning from recruiting people is not a real business."
+          }
+        },
+        {
+          "good": false,
+          "tl": "Mangutang para mas malaki ang kita.",
+          "en": "Borrow so she can earn more.",
+          "then": {
+            "tl": "Huwag mangutang para ilagay sa bagay na hindi mo naiintindihan.",
+            "en": "Never borrow to put money into something you don't understand."
+          }
+        }
+      ],
+      "lesson": {
+        "tl": "Tandaan: kapag lagpas 12% isang taon ang pangako, mag-ingat. Kapag 5% o 10% kada buwan, umalis ka na.",
+        "en": "Remember: a promise of more than 12% a year is a warning sign. 5% or 10% a month means walk away."
+      }
+    },
+    "2-2": {
+      "lines": [
+        {
+          "who": "jun",
+          "pose": 1,
+          "tl": "Bea, ilagay mo na lahat ng ipon mo sa MP2. Limang taon, maganda raw ang dibidendo.",
+          "en": "Bea, put all your savings in MP2. It's five years, and they say the dividend is good."
+        },
+        {
+          "who": "bea",
+          "pose": 3,
+          "tl": "Teka, si Nanay may check-up sa susunod na buwan. Baka kailanganin ko agad ng pera.",
+          "en": "Wait, Nanay has a check-up next month. I might need money fast."
+        },
+        {
+          "who": "bea",
+          "pose": 1,
+          "tl": "Ito ang emergency fund ko. Saan ko ba dapat ilagay?",
+          "en": "This is my emergency fund. Where should I keep it?"
+        }
+      ],
+      "choices": [
+        {
+          "good": false,
+          "tl": "Lahat sa MP2, para lumago.",
+          "en": "All of it in MP2, so it grows.",
+          "then": {
+            "tl": "Limang taon ang MP2. Kapag umalis nang maaga, puwedeng mabawasan ang dibidendo. Ang pang-emergency ay dapat madaling makuha.",
+            "en": "MP2 runs 5 years, and leaving early can cost part of the dividend. Emergency money must be easy to get."
+          }
+        },
+        {
+          "good": true,
+          "tl": "Hatiin: may parte sa bangko o digital bank na madaling ma-withdraw, at may parte sa mas matagal na ipunan.",
+          "en": "Split it: part in a bank or digital bank she can withdraw from quickly, part somewhere it can wait.",
+          "then": {
+            "tl": "Tama. May parteng mabilis makuha para sa check-up ni Nanay, habang ang iba ay naghihintay.",
+            "en": "Right. Part is quick to reach for Nanay's check-up, while the rest waits."
+          }
+        },
+        {
+          "good": false,
+          "tl": "Ipahiram muna sa kaibigan, babalik naman daw.",
+          "en": "Lend it to a friend first, they say they'll pay it back.",
+          "then": {
+            "tl": "Hindi mo hawak kung kailan ito babalik. Ang emergency fund ay dapat makuha agad.",
+            "en": "You can't control when it comes back. Emergency money must be easy to get."
+          }
+        }
+      ],
+      "lesson": {
+        "tl": "Halimbawa ko: isang-katlo sa bangko o digital bank, isang-katlo sa Pag-IBIG MP2, isang-katlo sa time deposit ng rural bank o co-op. Alamin ang deposit insurance at rules ng bawat isa.",
+        "en": "My example: one third in a bank or digital bank, one third in Pag-IBIG MP2, one third in a rural bank or co-op time deposit. Check the deposit insurance and rules of each."
+      }
+    },
+    "3-1": {
+      "lines": [
+        {
+          "who": "jun",
+          "pose": 2,
+          "tl": "Bea, sama ka sa amin! Nag-aaral kaming mag-invest sa co-op tuwing day off.",
+          "en": "Bea, come with us! We're learning to invest in a co-op on our day off."
+        },
+        {
+          "who": "bea",
+          "pose": 3,
+          "tl": "Ako? Pang-mayaman lang 'yan. Padala lang ang kaya ko.",
+          "en": "Me? That's only for the rich. All I can manage is the padala."
+        },
+        {
+          "who": "jun",
+          "pose": 1,
+          "tl": "'Yan din ang akala ko. Pero napag-aaralan pala, at sabay-sabay namin itong ginagawa.",
+          "en": "I thought so too. But it can be learned, and we do it together."
+        }
+      ],
+      "choices": [
+        {
+          "good": false,
+          "tl": "Hindi na. Saka na kapag mayaman na ako.",
+          "en": "No thanks. Later, when I'm rich.",
+          "then": {
+            "tl": "Hindi lang ito pang-mayaman. Napag-aaralan ito at napagtutulungan.",
+            "en": "It's not only for the rich. It can be learned, and done together."
+          }
+        },
+        {
+          "good": true,
+          "tl": "Sige, sasama ako sa pag-aaral. Isasama ko rin si Nanay sa usapan.",
+          "en": "Okay, I'll join the learning. I'll bring Nanay into the conversation too.",
+          "then": {
+            "tl": "Tama. Isama ang pamilya sa pag-aaral. Ang investing ay paglalagay ng pera, oras at pagod, alam na puwedeng malugi.",
+            "en": "Right. Involve your family in learning. Investing means putting in money, effort and time, knowing losses can happen."
+          }
+        },
+        {
+          "good": false,
+          "tl": "Basta malaki ang kita, kahit saan na.",
+          "en": "Anywhere, as long as it earns a lot.",
+          "then": {
+            "tl": "Ang socially responsible investment ay tumitingin din sa epekto sa tao at kalikasan, hindi lang sa kita.",
+            "en": "A socially responsible investment also looks at its effects on people and nature, not only earnings."
+          }
+        }
+      ],
+      "lesson": {
+        "tl": "Tatlong uri ng investment: magpautang, magmay-ari, o magpatakbo ng sariling negosyo. At hindi tayo dapat yumaman mula sa hirap ng iba.",
+        "en": "Three kinds of investment: lending, owning, or running your own business. And we should not get rich from others' hardship."
+      }
+    },
+    "4-2": {
+      "lines": [
+        {
+          "who": "jun",
+          "pose": 1,
+          "tl": "Bea, sa KaSosyo ka na. Sigurado ang kita diyan, co-op naman eh.",
+          "en": "Bea, go with KaSosyo. The earnings are sure, it's a co-op after all."
+        },
+        {
+          "who": "bea",
+          "pose": 3,
+          "tl": "Sigurado ba talaga? Babasahin ko muna ang terms.",
+          "en": "Is that really sure? I'll read the terms first."
+        },
+        {
+          "who": "bea",
+          "pose": 1,
+          "tl": "Joint venture: hati sa kita, sa risk at sa lugi. ₱10,000 ang simula. 2 taon ang holding period, at 3% ang exit fee kapag maaga.",
+          "en": "Joint venture: profits, risks and losses are shared. Starts at ₱10,000. 2-year holding period, and a 3% exit fee if earlier."
+        }
+      ],
+      "choices": [
+        {
+          "good": false,
+          "tl": "Sigurado ang kita kasi co-op.",
+          "en": "The earnings are sure because it's a co-op.",
+          "then": {
+            "tl": "Walang garantiya ang kita sa joint venture. Puwedeng malugi ang puhunan, at hati ang partners sa lugi.",
+            "en": "Earnings in a joint venture are not guaranteed. You can lose capital, and partners share the losses."
+          }
+        },
+        {
+          "good": true,
+          "tl": "Puwedeng kumita o malugi. Ilalagay lang niya ang perang hindi niya kailangan sa loob ng 2 taon, at may hiwalay siyang emergency fund.",
+          "en": "It can earn or lose. She'll only put in money she won't need for 2 years, and keep her emergency fund separate.",
+          "then": {
+            "tl": "Tama. Planuhin nang maaga: hanggang 14 na araw ang proseso ng withdrawal, at hindi ito bangko.",
+            "en": "Right. Plan ahead: withdrawal processing takes 14 days, and it is not a bank."
+          }
+        },
+        {
+          "good": false,
+          "tl": "Puwede niya itong kunin anumang oras, parang ATM.",
+          "en": "She can take it out anytime, like an ATM.",
+          "then": {
+            "tl": "May 2-year holding period at 3% exit fee kapag maaga. At 14 na araw ang proseso ng withdrawal.",
+            "en": "There's a 2-year holding period and a 3% exit fee if earlier. And withdrawal processing takes 14 days."
+          }
+        }
+      ],
+      "lesson": {
+        "tl": "Kapag may nagsabing \"guaranteed\" ang isang joint venture, magtanong. Basahin muna ang terms bago sumali.",
+        "en": "If anyone calls a joint venture \"guaranteed\", question it. Read the terms before you join."
+      }
+    }
+  },
+  "vn_who": {
+    "bea": {
+      "tl": "Bea",
+      "en": "Bea"
+    },
+    "jun": {
+      "tl": "Jun",
+      "en": "Jun"
     }
   }
 }

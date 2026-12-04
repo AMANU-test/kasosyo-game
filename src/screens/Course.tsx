@@ -7,7 +7,8 @@ import { useDemo, useT } from '../state'
 import { Badges, Tour, useGuide } from './Hakbang'
 import { DAYS, dayOf, topicOf } from '../data/lms'
 import { DaySheet, useDayDone } from './Challenge'
-import { BeaScenario, Checkpoint, Completion, RedFlags, SHOWCASE } from './Interactive'
+import { CaseScene } from './CaseScene'
+import { BeaScenario, Completion, RedFlags, SHOWCASE } from './Interactive'
 import { Footprints, MessageCircle } from 'lucide-react'
 
 /** A YouTube thumbnail that turns into the player when tapped, so nothing loads from YouTube's player until asked. */
@@ -191,13 +192,16 @@ function LessonBody({ id }: { id?: string }) {
   const { set } = useDemo()
   const { t, tx, lang } = useT()
   const [step, setStep] = useState(0)
+  // Check step: the case-study scene first, then a cleared card, or the quiz (skipped story or extra practice)
+  const [check, setCheck] = useState<'scene' | 'done' | 'quiz'>('scene')
   if (!lesson) return <Navigate to="/learn" replace />
   const course = topicOf(lesson.id)!
   const at = course.lessons.indexOf(lesson.id)
   const nextId = course.lessons[at + 1]
   const day = dayOf(lesson.id)
   const pass = () => set(s => ({ lessonsDone: s.lessonsDone.includes(lesson.id) ? s.lessonsDone : [...s.lessonsDone, lesson.id] }))
-  const labels = ['lms.s_watch', 'lms.s_learn', 'lms.s_check', 'lms.s_do'] as const
+  // the story comes right after the video, so it is the first thing a viewer plays
+  const labels = ['lms.s_watch', 'vn.step', 'lms.s_learn', 'lms.s_do'] as const
   const go = (n: number) => { setStep(n); window.scrollTo(0, 0) }
 
   return (
@@ -217,12 +221,11 @@ function LessonBody({ id }: { id?: string }) {
 
       {step === 0 && (
         <>
-          {SHOWCASE.has(lesson.id) && <Checkpoint />}
           <div className="px-4 pb-8 pt-4"><Button full onClick={() => go(1)}>{t('lms.watched')}</Button></div>
         </>
       )}
 
-      {step === 1 && (
+      {step === 2 && (
         <>
           <section className="px-4 pt-4">
             <div data-tour="cards"><PointCards key={lang} points={pointsIn(lesson, lang)} colour={course.colour} /></div>
@@ -233,15 +236,29 @@ function LessonBody({ id }: { id?: string }) {
             )}
           </section>
           {SHOWCASE.has(lesson.id) && <><BeaScenario /><RedFlags /></>}
-          <div className="px-4 pb-8 pt-5"><Button full onClick={() => go(2)}>{t('lms.to_check')}</Button></div>
+          <div className="px-4 pb-8 pt-5"><Button full onClick={() => go(3)}>{t('vn.to_do')}</Button></div>
         </>
       )}
 
-      {step === 2 && (
+      {step === 1 && (
         <section data-tour="practice" className="px-4 pb-8 pt-4">
-          <Graded key={lang} questions={practiceIn(lesson, lang)} need={Math.ceil(lesson.practice.length * 0.75)} onPass={pass} badge={t('course.mastered')}>
-            <Button full onClick={() => go(3)}>{t('lms.to_done')}</Button>
-          </Graded>
+          {/* the case-study scene is the check; the old practice questions stay as an optional extra */}
+          {check === 'scene' && <CaseScene lessonId={lesson.id} onDone={() => { pass(); setCheck('done') }} onSkip={() => setCheck('quiz')} />}
+          {check === 'done' && (
+            <div className="rise pixel bg-card p-5 text-center" role="status">
+              <span className="stone mx-auto grid size-16 place-items-center bg-teal text-white"><Award size={30} /></span>
+              <p className="mt-2 text-[17px] font-extrabold">{t('vn.cleared')}</p>
+              <div className="mt-4 grid gap-2">
+                <Button full onClick={() => go(2)}>{t('vn.to_points')}</Button>
+                <Button full variant="ghost" onClick={() => setCheck('quiz')}>{t('vn.extra')}</Button>
+              </div>
+            </div>
+          )}
+          {check === 'quiz' && (
+            <Graded key={lang} questions={practiceIn(lesson, lang)} need={Math.ceil(lesson.practice.length * 0.75)} onPass={pass} badge={t('course.mastered')}>
+              <Button full onClick={() => go(2)}>{t('vn.to_points')}</Button>
+            </Graded>
+          )}
         </section>
       )}
 

@@ -128,7 +128,7 @@ function PhoneStage({ start }: { start: string }) {
 const JOURNEY: { title: CopyKey; note: CopyKey; to: string }[] = [
   { title: 'desktopShell.j1', note: 'desktopShell.j1n', to: '/ad' },
   { title: 'desktopShell.j2', note: 'desktopShell.j2n', to: '/scam' },
-  { title: 'desktopShell.j3', note: 'desktopShell.j3n', to: '/learn' },
+  { title: 'desktopShell.j3', note: 'desktopShell.j3n', to: '/hakbang' },
   { title: 'desktopShell.j4', note: 'desktopShell.j4n', to: '/hamon' },
 ]
 
@@ -142,7 +142,7 @@ function JourneyNotes({ frame, go }: { frame: React.RefObject<HTMLIFrameElement 
       try {
         const path = frame.current?.contentWindow?.location.pathname.replace(appUrl('/').replace(/\/$/, ''), '') ?? ''
         const done = ['1-2', '1-3', '1-4', '2-1', '2-4', '1-5', '4-2'].every(l => (JSON.parse(localStorage.getItem(KEY) ?? '{}').lessonsDone ?? []).includes(l))
-        setAt(path.startsWith('/ad') ? 0 : path.startsWith('/scam') ? 1 : /^\/(learn|aralin|paksa|talks|hamon|progress)/.test(path) ? (done ? 3 : 2) : -1)
+        setAt(path.startsWith('/ad') ? 0 : path.startsWith('/scam') ? 1 : /^\/(hakbang|learn|aralin|paksa|talks|hamon|progress)/.test(path) ? (done ? 3 : 2) : -1)
       } catch { /* frame not ready */ }
     }, 500)
     return () => window.clearInterval(id)

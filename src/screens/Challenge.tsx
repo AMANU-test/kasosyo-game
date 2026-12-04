@@ -8,13 +8,19 @@ import { daysDone, useDemo, useT, type CopyKey } from '../state'
 import { Tour, useGuide } from './Hakbang'
 
 /** The four steps of the customer journey, shown on the ad, the playable and the challenge. */
+// Ad, Play (the runner), App (opens on the SEDPI introduction), Next step (the challenge)
+const JOURNEY_TO = ['/ad', '/scam', '/hakbang', '/hamon']
+
 export function JourneySteps({ at }: { at: number }) {
   const { t } = useT()
   const steps: CopyKey[] = ['hamon.j1', 'hamon.j2', 'hamon.j3', 'hamon.j4']
   return (
     <ol className="flex items-center gap-1 text-[11px] font-bold" aria-label="Unang Hakbang">
       {steps.map((k, i) => (
-        <li key={k} className={`whitespace-nowrap rounded-full px-2 py-0.5 ${i === at ? 'bg-[#ffcf02] text-[#14294a]' : i < at ? 'bg-[#2e7d32] text-white' : 'bg-white/15 text-white/80'}`}>{i + 1} {t(k)}</li>
+        <li key={k}>
+          {/* tappable: jumps to that moment of the journey; the invisible ::after makes the tap area 44px tall */}
+          <Link to={JOURNEY_TO[i]} aria-current={i === at ? 'step' : undefined} className={`relative block whitespace-nowrap rounded-full px-2 py-0.5 after:absolute after:-inset-y-3 after:inset-x-0 after:content-[''] ${i === at ? 'bg-[#ffcf02] text-[#14294a]' : i < at ? 'bg-[#2e7d32] text-white' : 'bg-white/15 text-white/80'}`}>{i + 1} {t(k)}</Link>
+        </li>
       ))}
     </ol>
   )
@@ -184,10 +190,8 @@ export function ScamGame() {
   const over = i >= OFFERS.length
   const [key, isMali] = OFFERS[Math.min(i, OFFERS.length - 1)]
   const answer = (mali: boolean) => { setPick(mali); if (mali === isMali) setScore(s => s + 1) }
-  const guide = useGuide('scam')
   return (
     <GameScreen back="/ad" title="Tama o Mali?" close="/learn">
-      {guide.open && <Tour onDone={guide.done} steps={[{ at: 'myth', text: t('guide.scam1') }, { at: 'answers', text: t('guide.scam2') }]} />}
       <section className="px-4 pb-10 pt-4">
         {!over ? (
           <>

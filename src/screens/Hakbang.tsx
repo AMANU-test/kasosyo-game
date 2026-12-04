@@ -1,3 +1,4 @@
+import { Host } from '../components/Host'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import sizes from '../data/islands.json'
 import paths from '../data/town.json'
@@ -108,6 +109,9 @@ function Side({ icon: Icon, label, onClick, colour, badge, dot, pulse }: { icon:
  */
 type Step = { at?: string; text: string; icon?: LucideIcon }
 
+// Sir Vince changes pose on every step of a guide
+const HOST_POSES = ['welcome', 'phone', 'happy'] as const
+
 export function Tour({ steps, onDone }: { steps: Step[]; onDone: () => void }) {
   const { t } = useT()
   const [step, setStep] = useState(0)
@@ -133,7 +137,10 @@ export function Tour({ steps, onDone }: { steps: Step[]; onDone: () => void }) {
   if (!frame) return null
   const pad = 6
   const below = rect ? rect.top < 330 : false
-  const where = rect ? (below ? { top: rect.bottom + 14 } : { bottom: window.innerHeight - rect.top + 14 }) : { top: frame.top + frame.height * 0.3 }
+  // a target taller than the screen (the whole game) leaves no room either side: Sir Vince sits over its bottom edge instead
+  const room = 230
+  const fits = rect ? (below ? window.innerHeight - rect.bottom > room : rect.top > room) : true
+  const where = !rect ? { top: frame.top + frame.height * 0.3 } : !fits ? { bottom: 12 } : below ? { top: rect.bottom + 14 } : { bottom: window.innerHeight - rect.top + 14 }
   const Icon = cur.icon
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={t('arena.side_guide')} onClick={next}>
@@ -143,10 +150,8 @@ export function Tour({ steps, onDone }: { steps: Step[]; onDone: () => void }) {
       ) : (
         <span className="pointer-events-none absolute inset-0 bg-[#0a1a2e]/74" />
       )}
-      <div className="window absolute flex gap-2 px-3" key={step} style={{ left: frame.left, width: frame.width, ...where }}>
-        <span className="sprite-still mt-auto block h-[54px] w-[42px] shrink-0" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}town/vince.png)` }} />
-        <div className="pixel flex-1 bg-white p-3 text-ink" onClick={e => e.stopPropagation()}>
-          <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#00918f]">Sir Vince · {step + 1}/{steps.length}</p>
+      <div className="window absolute px-3" key={step} style={{ left: frame.left, width: frame.width, ...where }}>
+        <Host label={`Sir Vince · ${step + 1}/${steps.length}`} pose={HOST_POSES[step % HOST_POSES.length]}>
           <div className="mt-1 flex items-start gap-2.5">
             {Icon && <span className="grid size-11 shrink-0 place-items-center rounded-xl border-[2.5px] border-black bg-[#274b7f] text-white"><Icon size={22} /></span>}
             <p className="text-[14.5px] font-semibold leading-snug">{cur.text}</p>
@@ -155,7 +160,7 @@ export function Tour({ steps, onDone }: { steps: Step[]; onDone: () => void }) {
             <button onClick={onDone} className="min-h-10 text-[13px] font-bold text-muted underline underline-offset-4">{t('arena.skip')}</button>
             <button onClick={next} className={`${block} min-h-10 bg-[#ffb31a] px-4 text-[14px] text-[#14294a]`}>{t(last ? 'arena.done' : 'arena.next')}</button>
           </div>
-        </div>
+        </Host>
       </div>
     </div>
   )
@@ -499,10 +504,7 @@ export default function Hakbang() {
               )}
               <p className="px-5 pt-3 text-[15px] leading-relaxed">{place.id === 'sedpi' ? t('hakbang.hero_overview') : t(`about.${place.id}_line` as 'about.usapang_line')}</p>
               {(place.id === 'kanegosyo' || place.id === 'kasosyo') && (
-                <div className="mx-4 mt-3 flex items-end gap-2">
-                  <span className="sprite-still block h-[54px] w-[42px] shrink-0" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}town/vince.png)` }} />
-                  <p className="pixel flex-1 bg-white p-3 text-[14px] font-semibold leading-snug"><span className="block text-[11px] font-extrabold uppercase text-[#00918f]">Sir Vince</span>{t('lx.island_handover')}</p>
-                </div>
+                <div className="mx-4 mt-3"><Host label="Sir Vince" size={130}><p className="text-[14px] font-semibold leading-snug">{t('lx.island_handover')}</p></Host></div>
               )}
               <button onClick={() => { close(); setTouring(true) }} className={`${block} mx-4 mt-4 min-h-12 w-[calc(100%-32px)] gap-2 bg-[#00918f] text-[16px] text-white`}>
                 <Compass size={18} /> {t('arena.show_around')}

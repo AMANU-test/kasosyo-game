@@ -141,3 +141,13 @@ h1, h2, h3, .font-display {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Sir Vince host: rises in from the bottom, then his speech bubble pops */
+@keyframes host-in { from { transform: translateY(35%) scale(.85); opacity: 0; } }
+.host-in { transform-origin: bottom; animation: host-in .45s cubic-bezier(.3, 1.4, .5, 1) both; }
+.bubble-in { transform-origin: left bottom; animation: pop .4s .15s both; }
+@media (prefers-reduced-motion: reduce) { .host-in, .bubble-in { animation: none; } }
+/* case-study people: a small hop each time they change pose */
+@keyframes pose-in { from { transform: translateY(10px); opacity: .4; } }
+.pose-in { animation: pose-in .25s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .pose-in { animation: none; } }
