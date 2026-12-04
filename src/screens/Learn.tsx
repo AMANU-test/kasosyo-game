@@ -222,7 +222,8 @@ export function Progress() {
   const done = (id: string) => TOPICS.find(x => x.id === id)!.lessons.every(l => state.lessonsDone.includes(l))
   const days = DAYS.filter(d => state.lessonsDone.includes(d.lesson)).length
   const badges: { name: CopyKey; desc: CopyKey; got: boolean }[] = [
-    { name: 'lx.b_hakbang', desc: 'lx.b_hakbang_d', got: days >= 7 },
+    ...DAYS.map(d => ({ name: d.badge, desc: `${d.badge}_d` as CopyKey, got: state.lessonsDone.includes(d.lesson) })),
+    { name: 'lx.b_hakbang', desc: 'lx.b_hakbang_d', got: days >= DAYS.length },
     { name: 'lx.b_mapanuri', desc: 'lx.b_mapanuri_d', got: done('scam') },
     { name: 'lx.b_plano', desc: 'lx.b_plano_d', got: done('budget') },
     { name: 'lx.b_listahan', desc: 'lx.b_listahan_d', got: state.saved.length >= 3 },
@@ -244,7 +245,7 @@ export function Progress() {
         </div>
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
           <div className="pixel bg-white p-3"><p className="font-display text-[24px] font-extrabold">{state.lessonsDone.length}</p><p className="text-[11.5px] text-muted">{t('lx.prog_lessons')}</p></div>
-          <div className="pixel bg-white p-3"><p className="font-display text-[24px] font-extrabold">{days}/7</p><p className="text-[11.5px] text-muted">Unang Hakbang</p></div>
+          <div className="pixel bg-white p-3"><p className="font-display text-[24px] font-extrabold">{days}/{DAYS.length}</p><p className="text-[11.5px] text-muted">Unang Hakbang</p></div>
           <div className="pixel bg-white p-3"><p className="font-display text-[24px] font-extrabold">{state.saved.length}</p><p className="text-[11.5px] text-muted">{t('lx.prog_steps')}</p></div>
         </div>
       </section>

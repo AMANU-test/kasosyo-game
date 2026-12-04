@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Bell, Check, Copy, Footprints, Lock, MessageCircle, Mic, Play, ShieldAlert, Sprout, Store, BookOpen } from 'lucide-react'
+import { Bell, Check, Copy, Footprints, Lock, MessageCircle, Mic, Play, ShieldAlert, Sprout, BookOpen } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { GameScreen, ShareButton, Sheet, useMessenger } from '../components/ui'
 import { lessonById } from '../data/syllabus'
@@ -35,7 +35,7 @@ export function DaySheet({ confirm, onClose }: { confirm: number | null; onClose
   const { t } = useT()
   const messenger = useMessenger()
   const last = daysDone(state) >= DAYS.length
-  const share = (n: number) => t(`Araw ${n} ng #UnangHakbang, tapos na! Hindi kailangan ng sobra.`, `Day ${n} of #UnangHakbang done! You don't need extra.`)
+  const share = (n: number) => t(`Linggo ${n} ng #UnangHakbang, tapos na! Hindi kailangan ng sobra para matuto.`, `Week ${n} of #UnangHakbang done! You don't need extra to learn.`)
   return (
     <Sheet open={confirm !== null} onClose={onClose} title={t('hamon.confirm_title')}>
       {confirm !== null && (
@@ -43,7 +43,7 @@ export function DaySheet({ confirm, onClose }: { confirm: number | null; onClose
           <p className="text-[14.5px] leading-relaxed">{t(last ? 'hamon.confirm_last' : 'hamon.confirm_next')}</p>
           <div className="pixel bg-[#10263f] p-4 text-white">
             <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#ffcf02]">#UnangHakbang</p>
-            <p className="mt-1 font-display text-[22px] font-extrabold leading-tight">{t('hamon.week')} {confirm} / 7</p>
+            <p className="mt-1 font-display text-[22px] font-extrabold leading-tight">{t('hamon.week')} {confirm} / {DAYS.length} · {t(DAYS[confirm - 1].badge)}</p>
             <p className="mt-1 text-[13.5px] leading-snug">{share(confirm)}</p>
           </div>
           <button onClick={() => { navigator.clipboard?.writeText(share(confirm)); toast(t('hamon.copied')) }} className={`${btn} bg-[#ffb31a] text-[#14294a]`}><Copy size={17} /> {t('hamon.share_title')}</button>
@@ -56,14 +56,13 @@ export function DaySheet({ confirm, onClose }: { confirm: number | null; onClose
   )
 }
 
-/** Unang Hakbang: 7 days, one short lesson and one small real-life step a day. Nothing to pay, habits not amounts. */
+/** Unang Hakbang: 4 weeks (S, E, X, Y), one short lesson a week and a badge each. Nothing to pay, learning not amounts. */
 export default function Challenge() {
   const { state } = useDemo()
   const { t, tx } = useT()
   const nav = useNavigate()
   const messenger = useMessenger()
   const { confirm, setConfirm, done } = useDayDone()
-  const [before, setBefore] = useState(false)
   const count = daysDone(state)
   const finished = count === DAYS.length
   const guide = useGuide('hamon')
@@ -71,8 +70,6 @@ export default function Challenge() {
   const next: { icon: typeof Sprout; label: CopyKey; desc: CopyKey; run: () => void }[] = [
     { icon: BookOpen, label: 'hamon.n_habit', desc: 'hamon.n_habit_d', run: () => nav('/learn') },
     { icon: Mic, label: 'hamon.n_mp2', desc: 'hamon.n_mp2_d', run: () => nav('/talks') },
-    { icon: Store, label: 'hamon.n_stories', desc: 'hamon.n_stories_d', run: () => nav('/app/kwento') },
-    { icon: Sprout, label: 'hamon.n_kasosyo', desc: 'hamon.n_kasosyo_d', run: () => setBefore(true) },
   ]
 
   return (
@@ -86,7 +83,7 @@ export default function Challenge() {
         <div data-tour="tally" className="pixel mt-4 bg-[#10263f] p-4 text-white">
           <div className="flex items-end justify-between">
             <span className="text-[13px] font-bold">{t('hamon.tally_label')}</span>
-            <span className="font-display text-[28px] font-extrabold text-[#ffcf02]">{count} <span className="text-[15px] text-white">/ 7</span></span>
+            <span className="font-display text-[28px] font-extrabold text-[#ffcf02]">{count} <span className="text-[15px] text-white">/ {DAYS.length}</span></span>
           </div>
           <div className="mt-1 flex gap-1">{DAYS.map(d => <span key={d.id} className={`h-3 flex-1 border-2 border-black ${state.lessonsDone.includes(d.lesson) ? 'bg-[#7ed321]' : 'bg-black/40'}`} />)}</div>
           <p className="mt-2 text-[12.5px] leading-snug text-white/85">{t('hamon.wallet_note')}</p>
@@ -133,10 +130,11 @@ export default function Challenge() {
           })}
         </ol>
 
-        {/* after seven days: four equal next steps, KaSosyo only one of them, and only through the seminar */}
+        {/* after four weeks: the four badges, then the next topic path or the live */}
         {finished && (
           <div className="mt-6">
             <h2 className="text-[20px] font-extrabold">{t('hamon.done_title')}</h2>
+            <ul className="my-2 grid grid-cols-4 gap-1.5">{DAYS.map(d => <li key={d.id} className="pixel grid place-items-center gap-1 bg-[#ffcf02] p-2 text-center text-[11px] font-extrabold leading-tight"><Footprints size={18} />{t(d.badge)}</li>)}</ul>
             <ShareButton text={t('side.share_done')} className="my-2" />
             <p className="text-[14px] text-muted">{t('hamon.next_title')} {t('hamon.next_sub')}</p>
             <ul className="mt-3 grid grid-cols-2 gap-2">
@@ -170,18 +168,6 @@ export default function Challenge() {
 
       <DaySheet confirm={confirm} onClose={() => setConfirm(null)} />
 
-      {/* KaSosyo's fees and risks, said upfront (SEDPI's own survey asked for this) */}
-      <Sheet open={before} onClose={() => setBefore(false)} title={t('hamon.before_title')}>
-        <ul className="grid gap-2">
-          {(['f1', 'f2', 'f3', 'f4', 'f5'] as const).map(k => (
-            <li key={k} className="pixel flex gap-2 bg-white p-3 text-[14px] leading-snug"><Check size={17} className="mt-0.5 shrink-0 text-[#00918f]" /> {t(`hamon.${k}`)}</li>
-          ))}
-        </ul>
-        <div className="mt-3 grid gap-2">
-          <button onClick={() => nav('/about/kasosyo')} className={`${btn} bg-[#ffb31a] text-[#14294a]`}>{t('hamon.before_cta')}</button>
-          <button onClick={messenger} className={`${btn} bg-white text-ink`}><MessageCircle size={17} /> {t('ui.message_zion')}</button>
-        </div>
-      </Sheet>
     </GameScreen>
   )
 }

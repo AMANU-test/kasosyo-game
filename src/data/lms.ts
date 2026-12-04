@@ -10,15 +10,12 @@ export const TOPICS: { id: string; title: CopyKey; desc: CopyKey; outcome: CopyK
 ]
 export const topicOf = (lessonId: string) => TOPICS.find(t => t.lessons.includes(lessonId))
 
-/** Unang Hakbang: 7 days, one short lesson and one small real-life step each. Habits, never amounts. */
-export const DAYS: { id: string; lesson: string; step: CopyKey }[] = [
-  { id: 'd1', lesson: '1-2', step: 'hamon.d1' },
-  { id: 'd2', lesson: '1-3', step: 'hamon.d2' },
-  { id: 'd3', lesson: '1-4', step: 'hamon.d3' },
-  { id: 'd4', lesson: '2-1', step: 'hamon.d4' },
-  { id: 'd5', lesson: '2-4', step: 'hamon.d5' },
-  { id: 'd6', lesson: '1-5', step: 'hamon.d6' },
-  { id: 'd7', lesson: '4-2', step: 'hamon.d7' },
+/** Unang Hakbang: 4 weeks in S, E, X, Y order, one 3-minute lesson a week, one badge each. Learning, never amounts. */
+export const DAYS: { id: string; lesson: string; step: CopyKey; badge: CopyKey }[] = [
+  { id: 'd1', lesson: '1-2', step: 'hamon.d1', badge: 'lx.b_w1' }, // S: is this a scam?
+  { id: 'd2', lesson: '2-2', step: 'hamon.d2', badge: 'lx.b_w2' }, // E: where to keep money you might need
+  { id: 'd3', lesson: '3-1', step: 'hamon.d3', badge: 'lx.b_w3' }, // X: money with a purpose
+  { id: 'd4', lesson: '4-2', step: 'hamon.d4', badge: 'lx.b_w4' }, // Y: no sure earnings
 ]
 export const dayOf = (lessonId: string) => DAYS.find(d => d.lesson === lessonId)
 

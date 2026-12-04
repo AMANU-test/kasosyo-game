@@ -351,14 +351,14 @@ export default function Hakbang() {
   const video = { sedpi: 'TP02AggWXGo', usapang: units[0].lessons[0].video, kanegosyo: '3tuHx6yZlEM', kasosyo: 'mwtleYBpgZs' }[place.id]
   const open = () => { setPop({ k: 'island' }); if (place.id === 'sedpi') set({ watched: true }) }
   const go = () => (action.sheet ? open() : nav(action.to))
-  const steps = [state.watched, state.lessonsDone.length > 1, state.rsvp.length > 0, daysDone(state) >= 7]
+  const steps = [state.watched, state.lessonsDone.length > 1, state.rsvp.length > 0, daysDone(state) >= DAYS.length]
   // KaNegosyo and KaSosyo show learning milestones, not money
   const kn = ['3-1', '3-2', '3-3'].filter(l => state.lessonsDone.includes(l)).length
-  const ks = [daysDone(state) >= 7, state.lessonsDone.includes('4-2'), stage >= 3].filter(Boolean).length
+  const ks = [daysDone(state) >= DAYS.length, state.lessonsDone.includes('4-2'), stage >= 3].filter(Boolean).length
   const lv = levelOf(state.lessonsDone.length)
   const bar = {
     sedpi: { value: steps.filter(Boolean).length / 4, left: t('arena.steps'), right: `${steps.filter(Boolean).length}/4` },
-    usapang: { value: daysDone(state) / 7, left: t('hamon.title'), right: `${daysDone(state)} / 7` },
+    usapang: { value: daysDone(state) / DAYS.length, left: t('hamon.title'), right: `${daysDone(state)} / ${DAYS.length}` },
     // KaNegosyo and KaSosyo grow in four steps: start, learn, join, invest
     kanegosyo: { value: kn / 3, left: t('side.kn_bar'), right: `${kn}/3` },
     kasosyo: { value: ks / 3, left: t('side.ks_bar'), right: `${ks}/3` },
@@ -371,7 +371,7 @@ export default function Hakbang() {
       { icon: Compass, label: t('lx.t_programs'), run: () => fly('kanegosyo'), done: steps[3] },
     ] },
     usapang: { colour: 'bg-[#274b7f]', items: [
-      { icon: Footprints, label: t('lx.t_hakbang'), to: '/hamon', done: daysDone(state) >= 7 },
+      { icon: Footprints, label: t('lx.t_hakbang'), to: '/hamon', done: daysDone(state) >= DAYS.length },
       { icon: BookOpen, label: t('lx.t_topics'), to: '/learn' },
       { icon: Tv, label: t('lx.t_talks'), to: '/talks' },
       { icon: Award, label: t('lx.t_progress'), to: '/progress' },
@@ -667,7 +667,7 @@ export default function Hakbang() {
                     <div className="mx-4 mt-4 overflow-hidden rounded-xl border-2 border-black">
                       <img src={thumb(l.video)} alt="" className="h-32 w-full object-cover" />
                     </div>
-                    <p className="px-5 pt-3 text-[12px] font-extrabold uppercase tracking-wide text-[#00918f]">{t('side.m_day')} {DAYS.indexOf(today) + 1} / 7 · Unang Hakbang</p>
+                    <p className="px-5 pt-3 text-[12px] font-extrabold uppercase tracking-wide text-[#00918f]">{t('side.m_day')} {DAYS.indexOf(today) + 1} / {DAYS.length} · Unang Hakbang</p>
                     <ol className="grid gap-2 px-4 pt-2">
                       <li className="pixel flex items-start gap-3 bg-white p-3"><Play size={18} className="mt-0.5 shrink-0 text-[#274b7f]" /><span><span className="block text-[11.5px] font-bold uppercase text-muted">{t('side.m_lesson')}</span><span className="text-[14.5px] font-bold leading-snug">{tx(l.title)}</span></span></li>
                       <li className="pixel flex items-start gap-3 bg-white p-3"><Footprints size={18} className="mt-0.5 shrink-0 text-[#00918f]" /><span><span className="block text-[11.5px] font-bold uppercase text-muted">{t('side.m_step')}</span><span className="text-[14.5px] font-bold leading-snug">{t(today.step)}</span></span></li>
